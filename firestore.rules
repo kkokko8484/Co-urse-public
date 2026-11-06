@@ -1,0 +1,80 @@
+rules_version = '2';
+
+// Co:urse Firestore 보안 규칙
+// - 로그인(익명 포함)한 사람만 읽고 쓴다.
+// - 내 정보·일정은 나만. 모임 코스는 그 모임 참여자도.
+// - 모임 확정은 대기실을 연 참여자 누구의 앱이든 할 수 있어서 (group_service.dart _confirm),
+//   참여자면 방장 이름으로 코스를 만들고 모두의 일정을 넣을 수 있게 한다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMe(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // 참여 기록 문서 id: "{모임 id}_{uid}" (models/group.dart GroupMember.docId)
+    function isMember(sessionId) {
+      return signedIn() && sessionId is string &&
+        exists(/databases/$(database)/documents/group_members/$(sessionId + '_' + request.auth.uid));
+    }
+
+    // 같은 요청(트랜잭션)에서 만드는 코스도 볼 수 있게 getAfter
+    function courseGroupAfter(courseId) {
+      return getAfter(/databases/$(database)/documents/courses/$(courseId)).data.get('groupSessionId', null);
+    }
+
+    match /users/{uid} {
+      allow read, write: if isMe(uid);
+    }
+
+    match /courses/{courseId} {
+      allow read: if isMe(resource.data.userId) ||
+        isMember(resource.data.get('groupSessionId', null));
+      allow create: if isMe(request.resource.data.userId) ||
+        isMember(request.resource.data.get('groupSessionId', null));
+      allow update, delete: if isMe(resource.data.userId);
+    }
+
+    // 일정 화면이 courseId로 장소를 모아 읽는다. (장소 이름·좌표뿐이라 로그인만 확인)
+    match /course_places/{placeId} {
+      allow read: if signedIn();
+      allow create: if isMe(request.resource.data.userId) ||
+        isMember(courseGroupAfter(request.resource.data.courseId));
+      allow update, delete: if isMe(resource.data.userId);
+    }
+
+    match /schedules/{scheduleId} {
+      allow read, update, delete: if isMe(resource.data.userId);
+      // 모임 확정 때 참여자 전원의 일정을 한 번에 넣는다.
+      allow create: if isMe(request.resource.data.userId) ||
+        isMember(courseGroupAfter(request.resource.data.courseId));
+    }
+
+    // 초대 코드로 모임을 찾아야 해서 읽기는 로그인만 확인
+    match /group_sessions/{sessionId} {
+      allow read: if signedIn();
+      allow create: if isMe(request.resource.data.hostId);
+      // 마감·투표·확정은 참여자 누구의 앱이든 진행한다.
+      allow update: if isMember(sessionId) || isMe(resource.data.hostId);
+      allow delete: if isMe(resource.data.hostId);
+    }
+
+    match /group_members/{memberId} {
+      allow read: if signedIn();
+      allow create: if isMe(request.resource.data.userId) &&
+        memberId == request.resource.data.sessionId + '_' + request.auth.uid;
+      allow update, delete: if isMe(resource.data.userId);
+    }
+
+    match /group_preferences/{prefId} {
+      allow read: if signedIn();
+      allow create, update: if isMe(request.resource.data.userId) &&
+        prefId == request.resource.data.sessionId + '_' + request.auth.uid;
+      allow delete: if isMe(resource.data.userId);
+    }
+  }
+}

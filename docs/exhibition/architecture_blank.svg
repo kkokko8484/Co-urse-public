@@ -1,0 +1,76 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" width="1400" height="760">
+  <defs>
+    <style>
+      @font-face { font-family: 'Pretendard'; font-weight: 400; src: url('../../assets/fonts/Pretendard-Regular.otf'); }
+      @font-face { font-family: 'Pretendard'; font-weight: 600; src: url('../../assets/fonts/Pretendard-SemiBold.otf'); }
+      @font-face { font-family: 'Pretendard'; font-weight: 700; src: url('../../assets/fonts/Pretendard-Bold.otf'); }
+      text { font-family: 'Pretendard', 'Malgun Gothic', sans-serif; fill: #191F28; }
+      .name { font-size: 24px; font-weight: 700; text-anchor: middle; }
+      .sub { font-size: 16px; font-weight: 400; fill: #6B7684; text-anchor: middle; }
+      .lbl { font-size: 17px; font-weight: 600; }
+      .line { fill: none; stroke: #191F28; stroke-width: 3; }
+      .dash { stroke-dasharray: 8 6; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#191F28"/>
+    </marker>
+    <linearGradient id="gemini" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#4796E3"/>
+      <stop offset="0.6" stop-color="#9177C7"/>
+      <stop offset="1" stop-color="#CA6673"/>
+    </linearGradient>
+    <linearGradient id="tmap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3F5BFF"/>
+      <stop offset="1" stop-color="#E5258C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="760" fill="#FFFFFF"/>
+
+  <!-- ── 왼쪽: Figma, 사용자 ── -->
+
+  <g transform="translate(150,398)" fill="none" stroke="#191F28" stroke-width="4">
+    <circle cx="0" cy="0" r="46"/>
+    <circle cx="0" cy="-12" r="14"/>
+    <path d="M-26,30 Q-26,8 0,8 Q26,8 26,30"/>
+  </g>
+
+  <!-- Figma → 앱 -->
+  <path class="line dash" d="M205,150 H370 V325 H535" marker-end="url(#arrow)"/>
+
+  <!-- 사용자 ↔ 앱 -->
+  <path class="line" d="M210,378 H535" marker-end="url(#arrow)"/>
+  <path class="line" d="M535,420 H210" marker-end="url(#arrow)"/>
+
+  <!-- ── 가운데: 앱 ── -->
+  <rect x="555" y="300" width="90" height="150" rx="14" fill="#FF7A29" stroke="#191F28" stroke-width="4"/>
+  <line x1="588" y1="436" x2="612" y2="436" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <text x="600" y="382" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#FFFFFF;letter-spacing:0.2px">Co:urse</text>
+
+  <!-- ── 위: Firebase ── -->
+
+  <path class="line" d="M580,284 V204" marker-end="url(#arrow)"/>
+  <path class="line" d="M620,204 V284" marker-end="url(#arrow)"/>
+
+  <!-- ── 아래: Gemini ── -->
+  <path class="line" d="M580,522 V590" marker-end="url(#arrow)"/>
+  <path class="line" d="M620,590 V522" marker-end="url(#arrow)"/>
+
+  <!-- ── 오른쪽: 외부 API ── -->
+  <!-- 모으는 선 → 앱 -->
+  <path class="line" d="M890,120 V600"/>
+  <path class="line" d="M890,375 H657" marker-end="url(#arrow)"/>
+
+  <path class="line" d="M1150,120 H890"/>
+  <path class="line" d="M1150,280 H890"/>
+  <path class="line" d="M1150,440 H890"/>
+  <path class="line" d="M1150,600 H890"/>
+
+  <!-- 카카오맵 -->
+
+  <!-- 네이버 -->
+
+  <!-- Google Places -->
+
+  <!-- TMAP -->
+</svg>

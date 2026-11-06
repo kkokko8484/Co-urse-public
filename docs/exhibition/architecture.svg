@@ -1,0 +1,128 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" width="1400" height="760">
+  <defs>
+    <style>
+      @font-face { font-family: 'Pretendard'; font-weight: 400; src: url('../../assets/fonts/Pretendard-Regular.otf'); }
+      @font-face { font-family: 'Pretendard'; font-weight: 600; src: url('../../assets/fonts/Pretendard-SemiBold.otf'); }
+      @font-face { font-family: 'Pretendard'; font-weight: 700; src: url('../../assets/fonts/Pretendard-Bold.otf'); }
+      text { font-family: 'Pretendard', 'Malgun Gothic', sans-serif; fill: #191F28; }
+      .name { font-size: 24px; font-weight: 700; text-anchor: middle; }
+      .sub { font-size: 16px; font-weight: 400; fill: #6B7684; text-anchor: middle; }
+      .lbl { font-size: 17px; font-weight: 600; }
+      .line { fill: none; stroke: #191F28; stroke-width: 3; }
+      .dash { stroke-dasharray: 8 6; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#191F28"/>
+    </marker>
+    <linearGradient id="gemini" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#4796E3"/>
+      <stop offset="0.6" stop-color="#9177C7"/>
+      <stop offset="1" stop-color="#CA6673"/>
+    </linearGradient>
+    <linearGradient id="tmap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3F5BFF"/>
+      <stop offset="1" stop-color="#E5258C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="760" fill="#FFFFFF"/>
+
+  <!-- ── 왼쪽: Figma, 사용자 ── -->
+  <g transform="translate(150,150) scale(1.5)">
+    <path d="M0,-30 H-10 A10,10 0 0 0 -10,-10 H0 Z" fill="#F24E1E"/>
+    <path d="M0,-30 H10 A10,10 0 0 1 10,-10 H0 Z" fill="#FF7262"/>
+    <path d="M0,-10 H-10 A10,10 0 0 0 -10,10 H0 Z" fill="#A259FF"/>
+    <circle cx="10" cy="0" r="10" fill="#1ABCFE"/>
+    <path d="M0,10 H-10 A10,10 0 1 0 0,20 Z" fill="#0ACF83"/>
+  </g>
+  <text class="name" x="150" y="228">Figma</text>
+  <text class="sub" x="150" y="252">화면 설계</text>
+
+  <g transform="translate(150,398)" fill="none" stroke="#191F28" stroke-width="4">
+    <circle cx="0" cy="0" r="46"/>
+    <circle cx="0" cy="-12" r="14"/>
+    <path d="M-26,30 Q-26,8 0,8 Q26,8 26,30"/>
+  </g>
+  <text class="name" x="150" y="478">사용자</text>
+
+  <!-- Figma → 앱 -->
+  <path class="line dash" d="M205,150 H370 V325 H535" marker-end="url(#arrow)"/>
+  <text class="lbl" x="250" y="138">UI · UX 디자인</text>
+
+  <!-- 사용자 ↔ 앱 -->
+  <path class="line" d="M210,378 H535" marker-end="url(#arrow)"/>
+  <text class="lbl" x="250" y="366">취향 · 상황 입력</text>
+  <path class="line" d="M535,420 H210" marker-end="url(#arrow)"/>
+  <text class="lbl" x="250" y="446">맞춤 코스 · 길 안내</text>
+
+  <!-- ── 가운데: 앱 ── -->
+  <rect x="555" y="300" width="90" height="150" rx="14" fill="#FFFFFF" stroke="#191F28" stroke-width="4"/>
+  <line x1="588" y1="436" x2="612" y2="436" stroke="#191F28" stroke-width="4" stroke-linecap="round"/>
+  <text x="600" y="382" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#FF7A29">Co:urse</text>
+  <text class="name" x="600" y="484">Co:urse 앱</text>
+  <text class="sub" x="600" y="508">Flutter · Dart</text>
+
+  <!-- ── 위: Firebase ── -->
+  <g transform="translate(600,92) scale(1.2)">
+    <path d="M-20,26 L-10,-28 L2,-6 L10,-20 L20,26 Q0,36 -20,26 Z" fill="#FFCA28"/>
+    <path d="M-20,26 L-10,-28 L2,-6 Z" fill="#FFA000"/>
+    <path d="M-20,26 L10,-20 L20,26 Q0,36 -20,26 Z" fill="#F57C00"/>
+  </g>
+  <text class="name" x="600" y="160">Firebase</text>
+  <text class="sub" x="600" y="184">Authentication · Cloud Firestore</text>
+
+  <path class="line" d="M580,284 V204" marker-end="url(#arrow)"/>
+  <text class="lbl" x="566" y="250" text-anchor="end">로그인 · 일정 · 모임 저장</text>
+  <path class="line" d="M620,204 V284" marker-end="url(#arrow)"/>
+  <text class="lbl" x="634" y="250">모임 투표 실시간 공유</text>
+
+  <!-- ── 아래: Gemini ── -->
+  <path class="line" d="M580,522 V590" marker-end="url(#arrow)"/>
+  <text class="lbl" x="566" y="562" text-anchor="end">설문 답 · 후보 장소</text>
+  <path class="line" d="M620,590 V522" marker-end="url(#arrow)"/>
+  <text class="lbl" x="634" y="562">코스 기획 · 장소 선택 · 후기 요약</text>
+
+  <path transform="translate(600,640) scale(1.1)" d="M0,-32 C2,-12 12,-2 32,0 C12,2 2,12 0,32 C-2,12 -12,2 -32,0 C-12,-2 -2,-12 0,-32 Z" fill="url(#gemini)"/>
+  <text class="name" x="600" y="704">Gemini API</text>
+  <text class="sub" x="600" y="728">Firebase AI Logic</text>
+
+  <!-- ── 오른쪽: 외부 API ── -->
+  <!-- 모으는 선 → 앱 -->
+  <path class="line" d="M890,120 V600"/>
+  <path class="line" d="M890,375 H657" marker-end="url(#arrow)"/>
+  <text class="lbl" x="774" y="362" text-anchor="middle">장소 · 경로 정보</text>
+
+  <path class="line" d="M1150,120 H890"/>
+  <text class="lbl" x="1020" y="106" text-anchor="middle">주변 장소 검색 · 블로그 검색</text>
+  <path class="line" d="M1150,280 H890"/>
+  <text class="lbl" x="1020" y="266" text-anchor="middle">장소 검색 보완 · 블로그 후기</text>
+  <path class="line" d="M1150,440 H890"/>
+  <text class="lbl" x="1020" y="426" text-anchor="middle">평점 · 영업시간 · 리뷰</text>
+  <path class="line" d="M1150,600 H890"/>
+  <text class="lbl" x="1020" y="586" text-anchor="middle">도보 경로 · 길 안내 지도</text>
+
+  <!-- 카카오맵 -->
+  <rect x="1168" y="88" width="64" height="64" rx="16" fill="#FEE500"/>
+  <text x="1200" y="126" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#3C1E1E">kakao</text>
+  <text class="name" x="1248" y="118" style="text-anchor:start">카카오맵</text>
+  <text class="sub" x="1248" y="142" style="text-anchor:start">Local · 블로그 검색</text>
+
+  <!-- 네이버 -->
+  <rect x="1168" y="248" width="64" height="64" rx="16" fill="#03C75A"/>
+  <text x="1200" y="294" text-anchor="middle" style="font-size:34px;font-weight:700;fill:#FFFFFF">N</text>
+  <text class="name" x="1248" y="278" style="text-anchor:start">네이버</text>
+  <text class="sub" x="1248" y="302" style="text-anchor:start">검색 API · 블로그</text>
+
+  <!-- Google Places -->
+  <rect x="1168" y="408" width="64" height="64" rx="16" fill="#FFFFFF" stroke="#DADCE0" stroke-width="2"/>
+  <path d="M1200,416 C1188,416 1180,425 1180,436 C1180,450 1200,466 1200,466 C1200,466 1220,450 1220,436 C1220,425 1212,416 1200,416 Z" fill="#4285F4"/>
+  <circle cx="1200" cy="436" r="7" fill="#FFFFFF"/>
+  <text class="name" x="1248" y="438" style="text-anchor:start">Google</text>
+  <text class="sub" x="1248" y="462" style="text-anchor:start">Places API</text>
+
+  <!-- TMAP -->
+  <rect x="1168" y="568" width="64" height="64" rx="16" fill="url(#tmap)"/>
+  <text x="1200" y="613" text-anchor="middle" style="font-size:32px;font-weight:700;fill:#FFFFFF">T</text>
+  <text class="name" x="1248" y="598" style="text-anchor:start">TMAP</text>
+  <text class="sub" x="1248" y="622" style="text-anchor:start">보행자 경로 API</text>
+</svg>
