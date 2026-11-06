@@ -231,24 +231,17 @@ class _CourseScreenState extends State<CourseScreen> {
         }
       }
 
-      // 위치 없이 가게 이름으로 검색하면 어디 근처인지 알 수 없어 동네부터 고르게 한다.
-      if (location == null) {
-        if (!mounted) return;
-        setState(() {
-          _places = [];
-          _loading = false;
-        });
-        return;
-      }
-
-      Future<List<KakaoPlace>> search(String query, int size) =>
-          _kakao.searchKeyword(
-            query,
-            size: size,
-            x: location.x,
-            y: location.y,
-            radius: 5000,
-          );
+      // 기준 동네가 없으면 가게 이름을 전국에서 찾는다. (예전에는 아무것도 안 보여서 검색이 안 되는 것처럼 보였다)
+      // 둘러보기(검색어 없음)는 위에서 이미 동네 고르기 안내를 띄웠다.
+      Future<List<KakaoPlace>> search(String query, int size) => location == null
+          ? _kakao.searchKeyword(query, size: size)
+          : _kakao.searchKeyword(
+              query,
+              size: size,
+              x: location.x,
+              y: location.y,
+              radius: 5000,
+            );
 
       if (keyword.isNotEmpty) {
         results = await search(keyword, 15);
@@ -547,7 +540,8 @@ class _CourseScreenState extends State<CourseScreen> {
                     const SizedBox(height: 10),
                     _buildCategoryChips(),
                     const SizedBox(height: 20),
-                    if (location == null)
+                    // 동네를 안 골랐어도 검색했으면 결과를 보여 준다.
+                    if (location == null && !searching)
                       _buildNoLocation()
                     else ...[
                     Text(

@@ -6,6 +6,7 @@ import '../services/group_service.dart';
 import '../widgets/primary_button.dart';
 import 'group_candidate_detail_screen.dart';
 import 'home_screen.dart';
+import 'login_required.dart';
 
 /// 대기실 투표 영역 ('괜찮아요' 승인 투표)
 /// 괜찮은 후보를 여러 개 고른 뒤 [투표하기]. '다 별로예요'는 바로 제출. 마감 전까지 다시 제출 가능.
@@ -384,15 +385,39 @@ class _CandidateCard extends StatelessWidget {
   }
 }
 
-/// 확정된 코스 + 일정 탭으로 이동
+/// 확정된 코스 + 코스 자세히 보기(게스트도) + 일정 탭으로 이동(회원만)
 class GroupConfirmedSection extends StatelessWidget {
   final GroupSession session;
 
-  const GroupConfirmedSection({super.key, required this.session});
+  /// 모임 참여자 (코스 상세의 멤버별 만족도·이유에 닉네임을 보여 준다)
+  final List<GroupMember> members;
+
+  const GroupConfirmedSection({super.key, required this.session, this.members = const []});
 
   void _openSchedules(BuildContext context) {
     Navigator.of(context).popUntil((route) => route.isFirst);
     HomeScreen.tabRequest.value = HomeScreen.scheduleTab;
+  }
+
+  /// 확정된 코스의 순서·지도·장소 정보. 일정 탭은 회원 전용이라 게스트는 여기서 본다.
+  void _openDetail(BuildContext context, GroupCandidate winner) {
+    final round = session.round;
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => GroupCandidateDetailScreen(
+          session: session,
+          candidate: winner,
+          nicknames: {for (final m in members) m.userId: m.nickname},
+          approvers: [
+            for (final m in members)
+              if ((m.votesIn(round) ?? const []).contains(winner.id)) m.nickname,
+          ],
+          selected: false,
+          canSelect: false,
+          confirmed: true,
+        ),
+      ),
+    );
   }
 
   @override
@@ -412,7 +437,10 @@ class GroupConfirmedSection extends StatelessWidget {
         children: [
           const Text('🎉 코스가 확정됐어요!', style: AppText.title3),
           const SizedBox(height: 4),
-          const Text('참여한 모두의 일정에 등록했어요', style: AppText.caption),
+          Text(
+            isMemberLoggedIn ? '참여한 모두의 일정에 등록했어요' : '코스 순서와 장소 정보를 자세히 볼 수 있어요',
+            style: AppText.caption,
+          ),
           if (session.confirmReason != null)
             Padding(
               padding: const EdgeInsets.only(top: 4),
@@ -435,13 +463,32 @@ class GroupConfirmedSection extends StatelessWidget {
               ),
           ],
           const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () => _openSchedules(context),
-              child: const Text('일정에서 보기'),
+          // 게스트는 일정 탭(회원 전용)에 못 들어가므로 코스 상세를 주 버튼으로
+          if (winner != null)
+            SizedBox(
+              width: double.infinity,
+              child: isMemberLoggedIn
+                  ? OutlinedButton.icon(
+                      onPressed: () => _openDetail(context, winner),
+                      icon: const Icon(Icons.map_outlined, size: 18),
+                      label: const Text('코스 자세히 보기'),
+                    )
+                  : ElevatedButton.icon(
+                      onPressed: () => _openDetail(context, winner),
+                      icon: const Icon(Icons.map_outlined, size: 18),
+                      label: const Text('코스 자세히 보기'),
+                    ),
             ),
-          ),
+          if (isMemberLoggedIn) ...[
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () => _openSchedules(context),
+                child: const Text('일정에서 보기'),
+              ),
+            ),
+          ],
         ],
       ),
     );

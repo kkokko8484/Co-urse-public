@@ -6,6 +6,7 @@ import '../models/models.dart';
 import '../services/course_api_service.dart';
 import '../widgets/course_timeline.dart';
 import '../widgets/primary_button.dart';
+import 'login_required.dart';
 import 'place_detail_screen.dart';
 
 /// 모임 투표 후보(A/B/C) 하나를 자세히 보는 화면.
@@ -26,6 +27,9 @@ class GroupCandidateDetailScreen extends StatefulWidget {
   /// 투표를 제출하는 중이면 false (선택을 바꿀 수 없다)
   final bool canSelect;
 
+  /// 확정된 코스를 보는 중이면 true (투표 버튼 없이 보기만). 게스트도 여기서 코스를 본다.
+  final bool confirmed;
+
   const GroupCandidateDetailScreen({
     super.key,
     required this.session,
@@ -34,6 +38,7 @@ class GroupCandidateDetailScreen extends StatefulWidget {
     required this.approvers,
     required this.selected,
     required this.canSelect,
+    this.confirmed = false,
   });
 
   @override
@@ -95,7 +100,7 @@ class _GroupCandidateDetailScreenState extends State<GroupCandidateDetailScreen>
           icon: const Icon(Icons.arrow_back_ios_new, size: 18),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: Text('${candidate.id} 코스'),
+        title: Text(widget.confirmed ? '확정된 코스' : '${candidate.id} 코스'),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -146,7 +151,21 @@ class _GroupCandidateDetailScreenState extends State<GroupCandidateDetailScreen>
           ),
         ),
       ),
-      bottomNavigationBar: SafeArea(
+      // 확정된 코스는 투표할 게 없다. 게스트에게는 일정 저장 안내만.
+      bottomNavigationBar: widget.confirmed
+          ? (isMemberLoggedIn
+              ? null
+              : const SafeArea(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(20, 8, 20, 12),
+                    child: Text(
+                      '회원가입하면 내 일정에 저장하고 도보 안내도 받을 수 있어요',
+                      textAlign: TextAlign.center,
+                      style: AppText.caption,
+                    ),
+                  ),
+                ))
+          : SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
           child: Column(

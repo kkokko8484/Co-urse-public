@@ -218,7 +218,7 @@ class _LobbyBody extends StatelessWidget {
           ),
         );
       case GroupStatus.confirmed:
-        return GroupConfirmedSection(session: session);
+        return GroupConfirmedSection(session: session, members: members);
       case GroupStatus.cancelled:
         return const _Notice(
           icon: Icons.event_busy,
