@@ -82,10 +82,19 @@ class ReviewSummary {
 class ReviewSummaryService {
   static final Map<String, ReviewSummary?> _cache = {};
 
+  /// 협찬·광고 표시. 검색 결과는 글 앞부분만 주고 표시는 보통 글 아래·이미지 배너에 있어서
+  /// 이 말들로는 일부만 걸러진다. 그래서 [_honestWords]가 있는 글을 앞에 두고, AI에게도 홍보 글은 근거로 덜 쓰게 한다.
   static const _adWords = [
-    '협찬', '제공받아', '제공 받아', '원고료', '체험단', '소정의', '업체로부터',
-    '광고', '서포터즈', '지원받아', '지원 받아',
+    '협찬', '제공받아', '제공 받아', '제공받았', '제공 받았', '원고료', '체험단', '소정의', '업체로부터',
+    '광고', '서포터즈', '지원받아', '지원 받아', '지원받았', '무상으로', '초대받아', '초청받아',
+    // 체험단·리뷰 플랫폼 이름 (글 첫머리에 배너 문구로 들어가는 경우)
+    // (가게 이름·지역 해시태그와 겹치는 짧은 이름은 넣지 않는다. 예: '강남맛집'은 일반 글에도 흔하다)
+    '슈퍼멤버스', '레뷰', '리뷰노트', '강남맛집체험단', '디너의여왕', '체리뷰',
+    '모두의블로그', '서울오빠', '포블로그', '놀러와체험단', '구구다스', '리뷰플레이스',
   ];
+
+  /// 직접 사서 쓴 글이라는 표시 (협찬 아닐 가능성이 높아 앞에 둔다)
+  static const _honestWords = ['내돈내산', '내 돈 내 산', '재방문', '또 방문', '자주 가는', '단골', '솔직후기', '솔직 후기'];
 
   /// 주제 → 블로그 검색에 붙일 말
   static const _topicQueries = {
@@ -278,8 +287,12 @@ class ReviewSummaryService {
       return sameShop && recent && !ad;
     }).toList();
 
-    // 동네 이름이 들어간 글 먼저, 그다음 최신 순
+    // 직접 사서 쓴 글(내돈내산·재방문) 먼저, 그다음 동네 이름이 들어간 글, 그다음 최신 순
+    bool honest(BlogPost p) => _honestWords.any('${p.title} ${p.contents}'.contains);
     posts.sort((a, b) {
+      final ah = honest(a) ? 0 : 1;
+      final bh = honest(b) ? 0 : 1;
+      if (ah != bh) return ah - bh;
       final ad = district.isNotEmpty && '${a.title}${a.contents}'.contains(district) ? 0 : 1;
       final bd = district.isNotEmpty && '${b.title}${b.contents}'.contains(district) ? 0 : 1;
       if (ad != bd) return ad - bd;
@@ -361,7 +374,9 @@ ${[for (var i = 0; i < posts.length; i++) '[${i + 1}] ${posts[i].blogName} / ${p
 규칙:
 - 가게 소개(위치, 역사, 메뉴 이름 나열)는 쓰지 마. 이 약속에 갈지 말지 정하는 데 도움 되는 내용만.
 - 서로 다른 글 2개 이상에서 나온 내용만 써. 근거 글 번호를 sources에 넣어.
-- 협찬·광고라고 밝힌 글은 이미 뺐어. 남은 글은 칭찬이 많아도 근거로 써도 돼.
+- 협찬·광고라고 밝힌 글은 뺐지만, 글 앞부분만 보여서 협찬 글이 섞여 있을 수 있어.
+  주소·전화·영업시간을 나열하고 칭찬만 하는 홍보 같은 글은 근거로 덜 믿고, "내돈내산"·"재방문"이라고 쓴 글과 아쉬운 점도 함께 쓴 글을 더 믿어.
+  홍보 같은 글끼리만 같은 말을 하면 그 내용은 쓰지 마.
 - 아쉬운 점(웨이팅, 좁음, 시끄러움 등)이 있으면 꼭 넣고 caution을 true로.
 - "~래요", "~라는 말이 많아요"처럼 전해 듣는 말투로. 가격 숫자와 영업시간은 쓰지 마.
 - 최대 4줄. 근거가 부족한 주제는 빼.

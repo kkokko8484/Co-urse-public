@@ -160,11 +160,25 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     super.dispose();
   }
 
-  List<_DemoSchedule> get _visibleSchedules => _schedules
-      .where((schedule) => schedule.isPast == !_showUpcoming)
-      .toList()
-  // 예정/지난 일정 모두 날짜 내림차순: 날짜가 더 늦은 일정이 위에 표시됩니다.
-    ..sort((a, b) => b.date.compareTo(a.date));
+  // 예정: 가까운 약속이 위 (날짜·시작 시간 빠른 순)
+  // 지난 일정: 최근에 다녀온 게 위 (날짜·시작 시간 늦은 순)
+  List<_DemoSchedule> get _visibleSchedules {
+    DateTime startOf(_DemoSchedule s) {
+      final parts = s.startTime.split(':');
+      return DateTime(
+        s.date.year,
+        s.date.month,
+        s.date.day,
+        int.tryParse(parts.first) ?? 0,
+        int.tryParse(parts.length > 1 ? parts[1] : '0') ?? 0,
+      );
+    }
+
+    return _schedules.where((schedule) => schedule.isPast == !_showUpcoming).toList()
+      ..sort((a, b) => _showUpcoming
+          ? startOf(a).compareTo(startOf(b))
+          : startOf(b).compareTo(startOf(a)));
+  }
 
   Future<void> _openDetail(_DemoSchedule schedule) async {
     await Navigator.of(context).push<void>(

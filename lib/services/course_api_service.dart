@@ -109,8 +109,9 @@ class CourseApiService {
   ) async {
     // 음식을 여러 개 골랐으면 한 음식으로만 채워지지 않게 섞는다.
     final mixFoods = slot == '식사' && _cuisines(data.foodTypes).length >= 2;
+    // 음식을 섞을 때는 음식마다 5곳씩 (3곳씩이면 영업시간·평점으로 거른 뒤 후보가 모자라 멀리까지 넓혀 찾게 됐다)
     var places = slot == '활동' || mixFoods
-        ? await _searchMixed(queries, location, radius: radius)
+        ? await _searchMixed(queries, location, radius: radius, perQuery: mixFoods ? 5 : 3)
         : await _searchWithFallbacks(queries, location, radius: radius);
 
     // 키즈카페는 아이와 함께일 때만, 카페 칸에서 (아이는 놀고 부모는 쉬는 곳)
@@ -139,9 +140,56 @@ class CourseApiService {
 
   /// 두 장소 사이를 TMAP 실제 도보 경로로 잰 시간(분). 조회 실패면 null (막지 않는다).
   /// 직선거리는 산·강·철길을 돌아가는 길을 모른다. (예: 원써드 → 더숲초소책방 직선 770m, 실제 30분)
-  Future<int?> _realWalkMinutes(KakaoPlace from, KakaoPlace to) async {
-    final a = _normalizeCoordinate(from.x, from.y);
-    final b = _normalizeCoordinate(to.x, to.y);
+  Future<int?> _realWalkMinutes(KakaoPlace from, KakaoPlace to) =>
+      _realWalkBetween(_normalizeCoordinate(from.x, from.y), _normalizeCoordinate(to.x, to.y));
+
+  /// 1번 장소는 만나는 곳에서 가까워야 한다 (docs/specs/course_distance_rules.md 1번).
+  /// [chosen]이 [nearMeters](13분) 밖인데 그 안에 다른 후보가 있으면 그중 좋은 순 첫 곳으로,
+  /// 실제 도보가 [maxWalk]분을 넘으면 가까운 후보 중 실제로 [maxWalk]분 안인 곳으로 바꾼다. 바꿀 곳이 없으면 그대로.
+  /// [all]: 이 칸 후보 (좋은 순), [used]: 이미 쓴 곳
+  Future<KakaoPlace> _keepFirstClose(
+    KakaoPlace chosen,
+    List<KakaoPlace> all,
+    SelectedLocation meeting, {
+    required int nearMeters,
+    required int maxWalk,
+    required Set<String> used,
+  }) async {
+    final origin = _normalizeCoordinate(meeting.x, meeting.y);
+    if (origin == null) return chosen;
+    double dist(KakaoPlace p) {
+      final c = _normalizeCoordinate(p.x, p.y);
+      return c == null ? double.infinity : _meters(origin, c);
+    }
+
+    final others = all.where((p) => _placeKey(p) != _placeKey(chosen) && !used.contains(_placeKey(p))).toList();
+    var best = chosen;
+    if (dist(best) > nearMeters) {
+      final near = others.where((p) => dist(p) <= nearMeters).firstOrNull;
+      if (near != null) {
+        debugPrint('1번이 만나는 곳에서 멀어서 ${best.name}(${dist(best).round()}m) → ${near.name}(${dist(near).round()}m)');
+        best = near;
+      }
+    }
+
+    final minutes = await _realWalkFromMeeting(meeting, best);
+    if (minutes == null || minutes <= maxWalk) return best;
+    final closer = others.where((p) => _placeKey(p) != _placeKey(best)).toList()
+      ..sort((a, b) => dist(a).compareTo(dist(b)));
+    for (final other in closer.take(3)) {
+      final m = await _realWalkFromMeeting(meeting, other);
+      if (m == null || m > maxWalk) continue;
+      debugPrint('만나는 곳에서 실제 도보 $minutes분이라 ${best.name} → ${other.name}($m분)');
+      return other;
+    }
+    return best;
+  }
+
+  /// 만나는 곳(좌표)에서 장소까지 실제 도보 시간(분)
+  Future<int?> _realWalkFromMeeting(SelectedLocation meeting, KakaoPlace to) =>
+      _realWalkBetween(_normalizeCoordinate(meeting.x, meeting.y), _normalizeCoordinate(to.x, to.y));
+
+  Future<int?> _realWalkBetween((double, double)? a, (double, double)? b) async {
     if (a == null || b == null) return null;
     final key = '${a.$1},${a.$2}>${b.$1},${b.$2}';
     if (_walkCache.containsKey(key)) return _walkCache[key];
@@ -406,8 +454,8 @@ class CourseApiService {
       // 13분(700m) 먼저, 최대 20분(1km). '걷는 거리가 먼 곳'을 피하면 8분(400m) 먼저, 최대 10분(500m)
       final avoidWalk = data.avoidFactors.contains('걷는 거리가 먼 곳');
       final maxHop = avoidWalk ? 500 : 1000;
-      // 1번만 후보가 부족하면 넓혀서 찾는다.
-      final firstRadii = avoidWalk ? const [500, 1000] : const [1000, 1500, 2000];
+      // 1번(만나는 곳 → 1번)은 13분(700m) 안을 먼저, 후보가 부족할 때만 20분 → 넓혀서 찾는다.
+      final firstRadii = avoidWalk ? const [400, 500, 1000] : const [700, 1000, 1500, 2000];
       final plannedTimes = timeSlotsFor(data, order);
 
       final usedInCourse = <String>{};
@@ -514,6 +562,27 @@ class CourseApiService {
           near: _normalizeCoordinate(location.x, location.y),
           maxMeters: usedRadius,
         );
+
+        // 1번이 만나는 곳에서 멀면 가까운 후보로 바꾼다 (13분 안 우선, 실제 도보 20분 안).
+        if (chosen.isNotEmpty) {
+          final (slot, place, reason) = chosen.first;
+          final closer = await _keepFirstClose(
+            place,
+            found.all,
+            location,
+            nearMeters: firstRadii.first,
+            maxWalk: avoidWalk ? 10 : 20,
+            used: usedInCourse,
+          );
+          if (!identical(closer, place)) {
+            usedInCourse
+              ..remove(_placeKey(place))
+              ..add(_placeKey(closer));
+            _shownPlaceKeys.add(_placeKey(closer));
+            // AI가 쓴 이유는 바뀐 장소와 맞지 않으므로 지운다. (뒤에서 AI가 다시 쓴다)
+            chosen[0] = (slot, closer, closer.name == place.name ? reason : '');
+          }
+        }
 
         // 넓혀서 찾았더라도 실제로 고른 곳이 가까우면 안내하지 않는다.
         final first = chosen.isEmpty ? null : _normalizeCoordinate(chosen.first.$2.x, chosen.first.$2.y);
@@ -779,8 +848,10 @@ class CourseApiService {
 
       // ── 1번: 만나는 곳 기준. 후보가 적으면 넓히고, 다 닫았으면 기본 검색어로 ──
       final first = order.first;
-      var radius = maxHop;
-      for (final r in [maxHop, (maxHop * 1.5).round(), 2000]) {
+      // 만나는 곳 → 1번은 13분(700m) 안을 먼저 (방장이 정한 시간이 더 짧으면 그 안)
+      final near = math.min(700, maxHop);
+      var radius = near;
+      for (final r in {near, maxHop, (maxHop * 1.5).round(), 2000}) {
         radius = r;
         foundBySlot[first] = await find(first, location, r, times.first, '만나는 곳에서');
         if (foundBySlot[first]!.shortlist.length >= 3) break;
@@ -797,6 +868,22 @@ class CourseApiService {
       summary = pick1?.summary ?? '';
       settle(first, pick1, _normalizeCoordinate(location.x, location.y), radius);
       if (stops.isEmpty) return null;
+
+      // 1번이 만나는 곳에서 멀면 가까운 후보로 바꾼다 (13분 안 우선, 실제 도보 [maxWalkMinutes] 안)
+      final closer = await _keepFirstClose(
+        stops.first.place,
+        foundBySlot[first]!.all,
+        location,
+        nearMeters: near,
+        maxWalk: maxWalkMinutes,
+        used: usedHere,
+      );
+      if (!identical(closer, stops.first.place)) {
+        usedHere
+          ..remove(_placeKey(stops.first.place))
+          ..add(_placeKey(closer));
+        stops[0] = GroupBuiltStop(slot: first, place: closer, reason: '', verified: '');
+      }
 
       // ── 2·3번: 1번 장소 기준 [maxWalkMinutes] 안에서 ──
       final rest = order.skip(1).toList();
