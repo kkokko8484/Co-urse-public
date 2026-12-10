@@ -1,0 +1,1807 @@
+[
+ {
+  "id": "S01",
+  "desc": "2명 · 미식가 vs 가성비(~1만원)",
+  "location": {
+   "name": "성수역",
+   "x": 127.05595,
+   "y": 37.54457
+  },
+  "date": "2026-11-28",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "가벼운 모임",
+  "slots": [],
+  "walk": 20,
+  "honoree": null,
+  "members": [
+   {
+    "id": "jihoon",
+    "nick": "지훈",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "moods": [
+      "고급스러운"
+     ],
+     "activities": [
+      "전시"
+     ],
+     "priorities": [
+      "맛집",
+      "분위기"
+     ],
+     "budget": "3~5만원",
+     "avoid": [
+      "시끄러운 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "minsu",
+    "nick": "민수",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식",
+      "분식"
+     ],
+     "moods": [
+      "캐주얼한"
+     ],
+     "activities": [
+      "게임·오락"
+     ],
+     "priorities": [
+      "가성비"
+     ],
+     "budget": "~1만원",
+     "avoid": [
+      "너무 비싼 곳"
+     ]
+    },
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "S02",
+  "desc": "2명 · 술 좋아함 vs 술자리 피함",
+  "location": {
+   "name": "을지로3가역",
+   "x": 126.99254,
+   "y": 37.56636
+  },
+  "date": "2026-11-27",
+  "start": "19:00",
+  "hours": 3,
+  "situation": "가벼운 모임",
+  "slots": [
+   "식사",
+   "술집"
+  ],
+  "walk": 15,
+  "honoree": null,
+  "members": [
+   {
+    "id": "seojin",
+    "nick": "서진",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "야경"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "3~5만원"
+    },
+    "note": "2차로 술 한잔 하고 싶어요"
+   },
+   {
+    "id": "yuna",
+    "nick": "유나",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "moods": [
+      "아늑한"
+     ],
+     "activities": [
+      "체험·공방"
+     ],
+     "priorities": [
+      "사진 명소"
+     ],
+     "budget": "2~3만원",
+     "avoid": [
+      "술자리",
+      "시끄러운 곳"
+     ]
+    },
+    "note": "디저트 맛집 가고 싶어요"
+   }
+  ]
+ },
+ {
+  "id": "S03",
+  "desc": "3명 · 생일(주인공 다은)",
+  "location": {
+   "name": "합정역",
+   "x": 126.91385,
+   "y": 37.5495
+  },
+  "date": "2026-11-28",
+  "start": "13:00",
+  "hours": 4,
+  "situation": "생일",
+  "slots": [],
+  "walk": 20,
+  "honoree": "daeun",
+  "members": [
+   {
+    "id": "soyeon",
+    "nick": "소연",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "샐러드",
+      "아시아"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "산책",
+      "독서"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "1~2만원",
+     "avoid": [
+      "사람이 많은 곳"
+     ]
+    },
+    "note": "고기는 별로 안 좋아해요"
+   },
+   {
+    "id": "daeun",
+    "nick": "다은",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "아시아",
+      "양식"
+     ],
+     "moods": [
+      "힙한"
+     ],
+     "activities": [
+      "전시",
+      "쇼핑"
+     ],
+     "priorities": [
+      "사진 명소",
+      "특별한 경험"
+     ],
+     "budget": "2~3만원"
+    },
+    "note": ""
+   },
+   {
+    "id": "taehyun",
+    "nick": "태현",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "게임·오락",
+      "야경"
+     ],
+     "priorities": [
+      "특별한 경험"
+     ],
+     "budget": "2~3만원"
+    },
+    "note": "회는 싫어요"
+   }
+  ]
+ },
+ {
+  "id": "S04",
+  "desc": "3명 · 갑각류·해산물 / 매운 음식 / 회 싫음(메모)",
+  "location": {
+   "name": "강남역",
+   "x": 127.02761,
+   "y": 37.49794
+  },
+  "date": "2026-12-02",
+  "start": "19:00",
+  "hours": 2,
+  "situation": "가벼운 모임",
+  "slots": [],
+  "walk": 20,
+  "honoree": null,
+  "members": [
+   {
+    "id": "haneul",
+    "nick": "하늘",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "중식",
+      "한식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "쇼핑"
+     ],
+     "priorities": [
+      "맛집"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "갑각류",
+      "해산물"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "junho",
+    "nick": "준호",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "독서"
+     ],
+     "priorities": [
+      "프라이버시"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "매운 음식"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "taehyun",
+    "nick": "태현",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "게임·오락",
+      "야경"
+     ],
+     "priorities": [
+      "특별한 경험"
+     ],
+     "budget": "2~3만원"
+    },
+    "note": "회는 싫어요"
+   }
+  ]
+ },
+ {
+  "id": "S05",
+  "desc": "4명 · 걷기 싫음 + 아무거나",
+  "location": {
+   "name": "연남동",
+   "x": 126.9247,
+   "y": 37.5606
+  },
+  "date": "2026-11-29",
+  "start": "12:00",
+  "hours": 4,
+  "situation": "여가 / 힐링",
+  "slots": [
+   "식사",
+   "카페",
+   "활동"
+  ],
+  "walk": 20,
+  "honoree": null,
+  "members": [
+   {
+    "id": "jihoon",
+    "nick": "지훈",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "moods": [
+      "고급스러운"
+     ],
+     "activities": [
+      "전시"
+     ],
+     "priorities": [
+      "맛집",
+      "분위기"
+     ],
+     "budget": "3~5만원",
+     "avoid": [
+      "시끄러운 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "soyeon",
+    "nick": "소연",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "샐러드",
+      "아시아"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "산책",
+      "독서"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "1~2만원",
+     "avoid": [
+      "사람이 많은 곳"
+     ]
+    },
+    "note": "고기는 별로 안 좋아해요"
+   },
+   {
+    "id": "cheolsu",
+    "nick": "철수",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "moods": [],
+     "activities": [
+      "공연·영화"
+     ],
+     "priorities": [
+      "접근성"
+     ],
+     "budget": "1~2만원",
+     "avoid": [
+      "걷는 거리가 먼 곳",
+      "웨이팅이 긴 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "subin",
+    "nick": "수빈",
+    "host": false,
+    "prefs": {},
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "S06",
+  "desc": "4명 · 섞임",
+  "location": {
+   "name": "잠실역",
+   "x": 127.10007,
+   "y": 37.51326
+  },
+  "date": "2026-11-28",
+  "start": "17:00",
+  "hours": 4,
+  "situation": "활동적인 날",
+  "slots": [
+   "식사",
+   "활동",
+   "카페"
+  ],
+  "walk": 20,
+  "honoree": null,
+  "members": [
+   {
+    "id": "minsu",
+    "nick": "민수",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "한식",
+      "분식"
+     ],
+     "moods": [
+      "캐주얼한"
+     ],
+     "activities": [
+      "게임·오락"
+     ],
+     "priorities": [
+      "가성비"
+     ],
+     "budget": "~1만원",
+     "avoid": [
+      "너무 비싼 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "haneul",
+    "nick": "하늘",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "중식",
+      "한식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "쇼핑"
+     ],
+     "priorities": [
+      "맛집"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "갑각류",
+      "해산물"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "yuna",
+    "nick": "유나",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "moods": [
+      "아늑한"
+     ],
+     "activities": [
+      "체험·공방"
+     ],
+     "priorities": [
+      "사진 명소"
+     ],
+     "budget": "2~3만원",
+     "avoid": [
+      "술자리",
+      "시끄러운 곳"
+     ]
+    },
+    "note": "디저트 맛집 가고 싶어요"
+   },
+   {
+    "id": "seojin",
+    "nick": "서진",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "야경"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "3~5만원"
+    },
+    "note": "2차로 술 한잔 하고 싶어요"
+   }
+  ]
+ },
+ {
+  "id": "S07",
+  "desc": "5명 · 취향 최대한 다양",
+  "location": {
+   "name": "종로3가역",
+   "x": 126.99183,
+   "y": 37.57042
+  },
+  "date": "2026-11-27",
+  "start": "18:30",
+  "hours": 3,
+  "situation": "가벼운 모임",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "members": [
+   {
+    "id": "jihoon",
+    "nick": "지훈",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "moods": [
+      "고급스러운"
+     ],
+     "activities": [
+      "전시"
+     ],
+     "priorities": [
+      "맛집",
+      "분위기"
+     ],
+     "budget": "3~5만원",
+     "avoid": [
+      "시끄러운 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "minsu",
+    "nick": "민수",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식",
+      "분식"
+     ],
+     "moods": [
+      "캐주얼한"
+     ],
+     "activities": [
+      "게임·오락"
+     ],
+     "priorities": [
+      "가성비"
+     ],
+     "budget": "~1만원",
+     "avoid": [
+      "너무 비싼 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "soyeon",
+    "nick": "소연",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "샐러드",
+      "아시아"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "산책",
+      "독서"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "1~2만원",
+     "avoid": [
+      "사람이 많은 곳"
+     ]
+    },
+    "note": "고기는 별로 안 좋아해요"
+   },
+   {
+    "id": "haneul",
+    "nick": "하늘",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "중식",
+      "한식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "쇼핑"
+     ],
+     "priorities": [
+      "맛집"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "갑각류",
+      "해산물"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "yuna",
+    "nick": "유나",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "moods": [
+      "아늑한"
+     ],
+     "activities": [
+      "체험·공방"
+     ],
+     "priorities": [
+      "사진 명소"
+     ],
+     "budget": "2~3만원",
+     "avoid": [
+      "술자리",
+      "시끄러운 곳"
+     ]
+    },
+    "note": "디저트 맛집 가고 싶어요"
+   }
+  ]
+ },
+ {
+  "id": "S08",
+  "desc": "5명 · 술집 포함 밤",
+  "location": {
+   "name": "건대입구역",
+   "x": 127.07018,
+   "y": 37.54042
+  },
+  "date": "2026-11-28",
+  "start": "20:00",
+  "hours": 3,
+  "situation": "활동적인 날",
+  "slots": [
+   "식사",
+   "활동",
+   "술집"
+  ],
+  "walk": 15,
+  "honoree": null,
+  "members": [
+   {
+    "id": "taehyun",
+    "nick": "태현",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "게임·오락",
+      "야경"
+     ],
+     "priorities": [
+      "특별한 경험"
+     ],
+     "budget": "2~3만원"
+    },
+    "note": "회는 싫어요"
+   },
+   {
+    "id": "seojin",
+    "nick": "서진",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "야경"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "3~5만원"
+    },
+    "note": "2차로 술 한잔 하고 싶어요"
+   },
+   {
+    "id": "minsu",
+    "nick": "민수",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식",
+      "분식"
+     ],
+     "moods": [
+      "캐주얼한"
+     ],
+     "activities": [
+      "게임·오락"
+     ],
+     "priorities": [
+      "가성비"
+     ],
+     "budget": "~1만원",
+     "avoid": [
+      "너무 비싼 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "cheolsu",
+    "nick": "철수",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "moods": [],
+     "activities": [
+      "공연·영화"
+     ],
+     "priorities": [
+      "접근성"
+     ],
+     "budget": "1~2만원",
+     "avoid": [
+      "걷는 거리가 먼 곳",
+      "웨이팅이 긴 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "subin",
+    "nick": "수빈",
+    "host": false,
+    "prefs": {},
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "S09",
+  "desc": "6명 · 다양",
+  "location": {
+   "name": "신촌역",
+   "x": 126.9369,
+   "y": 37.55513
+  },
+  "date": "2026-11-28",
+  "start": "14:00",
+  "hours": 4,
+  "situation": "가벼운 모임",
+  "slots": [],
+  "walk": 20,
+  "honoree": null,
+  "members": [
+   {
+    "id": "daeun",
+    "nick": "다은",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "아시아",
+      "양식"
+     ],
+     "moods": [
+      "힙한"
+     ],
+     "activities": [
+      "전시",
+      "쇼핑"
+     ],
+     "priorities": [
+      "사진 명소",
+      "특별한 경험"
+     ],
+     "budget": "2~3만원"
+    },
+    "note": ""
+   },
+   {
+    "id": "jihoon",
+    "nick": "지훈",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "moods": [
+      "고급스러운"
+     ],
+     "activities": [
+      "전시"
+     ],
+     "priorities": [
+      "맛집",
+      "분위기"
+     ],
+     "budget": "3~5만원",
+     "avoid": [
+      "시끄러운 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "minsu",
+    "nick": "민수",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식",
+      "분식"
+     ],
+     "moods": [
+      "캐주얼한"
+     ],
+     "activities": [
+      "게임·오락"
+     ],
+     "priorities": [
+      "가성비"
+     ],
+     "budget": "~1만원",
+     "avoid": [
+      "너무 비싼 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "soyeon",
+    "nick": "소연",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "샐러드",
+      "아시아"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "산책",
+      "독서"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "1~2만원",
+     "avoid": [
+      "사람이 많은 곳"
+     ]
+    },
+    "note": "고기는 별로 안 좋아해요"
+   },
+   {
+    "id": "haneul",
+    "nick": "하늘",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "중식",
+      "한식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "쇼핑"
+     ],
+     "priorities": [
+      "맛집"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "갑각류",
+      "해산물"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "yuna",
+    "nick": "유나",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "moods": [
+      "아늑한"
+     ],
+     "activities": [
+      "체험·공방"
+     ],
+     "priorities": [
+      "사진 명소"
+     ],
+     "budget": "2~3만원",
+     "avoid": [
+      "술자리",
+      "시끄러운 곳"
+     ]
+    },
+    "note": "디저트 맛집 가고 싶어요"
+   }
+  ]
+ },
+ {
+  "id": "S10",
+  "desc": "6명 · 생일(주인공 유나) · 못 먹는 것 많음",
+  "location": {
+   "name": "서울숲역",
+   "x": 127.0446,
+   "y": 37.5436
+  },
+  "date": "2026-11-29",
+  "start": "11:00",
+  "hours": 3,
+  "situation": "생일",
+  "slots": [
+   "카페",
+   "식사",
+   "활동"
+  ],
+  "walk": 20,
+  "honoree": "yuna",
+  "members": [
+   {
+    "id": "mina",
+    "nick": "미나",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "한식",
+      "일식"
+     ],
+     "moods": [
+      "아늑한"
+     ],
+     "activities": [
+      "산책"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "1~2만원",
+     "dietary": [
+      "유제품",
+      "밀가루"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "yuna",
+    "nick": "유나",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "moods": [
+      "아늑한"
+     ],
+     "activities": [
+      "체험·공방"
+     ],
+     "priorities": [
+      "사진 명소"
+     ],
+     "budget": "2~3만원",
+     "avoid": [
+      "술자리",
+      "시끄러운 곳"
+     ]
+    },
+    "note": "디저트 맛집 가고 싶어요"
+   },
+   {
+    "id": "gyuri",
+    "nick": "규리",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "아시아"
+     ],
+     "moods": [
+      "이국적인"
+     ],
+     "activities": [
+      "체험·공방"
+     ],
+     "priorities": [
+      "특별한 경험"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "고수",
+      "견과류"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "woojin",
+    "nick": "우진",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "공연·영화"
+     ],
+     "priorities": [
+      "프라이버시"
+     ],
+     "budget": "3~5만원",
+     "avoid": [
+      "사람이 많은 곳",
+      "웨이팅이 긴 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "junho",
+    "nick": "준호",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "독서"
+     ],
+     "priorities": [
+      "프라이버시"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "매운 음식"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "subin",
+    "nick": "수빈",
+    "host": false,
+    "prefs": {},
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "S11",
+  "desc": "2명 · 취향 똑같음",
+  "location": {
+   "name": "홍대입구역",
+   "x": 126.9237,
+   "y": 37.55721
+  },
+  "date": "2026-11-27",
+  "start": "20:00",
+  "hours": 3,
+  "situation": "가벼운 모임",
+  "slots": [],
+  "walk": 20,
+  "honoree": null,
+  "members": [
+   {
+    "id": "taehyun",
+    "nick": "태현",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "게임·오락",
+      "야경"
+     ],
+     "priorities": [
+      "특별한 경험"
+     ],
+     "budget": "2~3만원"
+    },
+    "note": "회는 싫어요"
+   },
+   {
+    "id": "donghyun",
+    "nick": "동현",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "게임·오락",
+      "야경"
+     ],
+     "priorities": [
+      "특별한 경험"
+     ],
+     "budget": "2~3만원"
+    },
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "S12",
+  "desc": "3명 · 조용한 / 활기찬 / 힙한",
+  "location": {
+   "name": "망원역",
+   "x": 126.9101,
+   "y": 37.556
+  },
+  "date": "2026-11-29",
+  "start": "15:00",
+  "hours": 3,
+  "situation": "가벼운 모임",
+  "slots": [],
+  "walk": 20,
+  "honoree": null,
+  "members": [
+   {
+    "id": "soyeon",
+    "nick": "소연",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "샐러드",
+      "아시아"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "산책",
+      "독서"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "1~2만원",
+     "avoid": [
+      "사람이 많은 곳"
+     ]
+    },
+    "note": "고기는 별로 안 좋아해요"
+   },
+   {
+    "id": "taehyun",
+    "nick": "태현",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "게임·오락",
+      "야경"
+     ],
+     "priorities": [
+      "특별한 경험"
+     ],
+     "budget": "2~3만원"
+    },
+    "note": "회는 싫어요"
+   },
+   {
+    "id": "daeun",
+    "nick": "다은",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "아시아",
+      "양식"
+     ],
+     "moods": [
+      "힙한"
+     ],
+     "activities": [
+      "전시",
+      "쇼핑"
+     ],
+     "priorities": [
+      "사진 명소",
+      "특별한 경험"
+     ],
+     "budget": "2~3만원"
+    },
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "S13",
+  "desc": "4명 · 못 먹는 것 8가지",
+  "location": {
+   "name": "혜화역",
+   "x": 127.00184,
+   "y": 37.58222
+  },
+  "date": "2026-11-28",
+  "start": "12:00",
+  "hours": 3,
+  "situation": "가벼운 모임",
+  "slots": [],
+  "walk": 20,
+  "honoree": null,
+  "members": [
+   {
+    "id": "haneul",
+    "nick": "하늘",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "중식",
+      "한식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "쇼핑"
+     ],
+     "priorities": [
+      "맛집"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "갑각류",
+      "해산물"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "mina",
+    "nick": "미나",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "한식",
+      "일식"
+     ],
+     "moods": [
+      "아늑한"
+     ],
+     "activities": [
+      "산책"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "1~2만원",
+     "dietary": [
+      "유제품",
+      "밀가루"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "junho",
+    "nick": "준호",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "독서"
+     ],
+     "priorities": [
+      "프라이버시"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "매운 음식"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "gyuri",
+    "nick": "규리",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "아시아"
+     ],
+     "moods": [
+      "이국적인"
+     ],
+     "activities": [
+      "체험·공방"
+     ],
+     "priorities": [
+      "특별한 경험"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "고수",
+      "견과류"
+     ]
+    },
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "S14",
+  "desc": "3명 · 걷기 싫음인데 방장 20분",
+  "location": {
+   "name": "여의도역",
+   "x": 126.9243,
+   "y": 37.5216
+  },
+  "date": "2026-11-27",
+  "start": "19:00",
+  "hours": 3,
+  "situation": "가벼운 모임",
+  "slots": [],
+  "walk": 20,
+  "honoree": null,
+  "members": [
+   {
+    "id": "cheolsu",
+    "nick": "철수",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "moods": [],
+     "activities": [
+      "공연·영화"
+     ],
+     "priorities": [
+      "접근성"
+     ],
+     "budget": "1~2만원",
+     "avoid": [
+      "걷는 거리가 먼 곳",
+      "웨이팅이 긴 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "woojin",
+    "nick": "우진",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "공연·영화"
+     ],
+     "priorities": [
+      "프라이버시"
+     ],
+     "budget": "3~5만원",
+     "avoid": [
+      "사람이 많은 곳",
+      "웨이팅이 긴 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "jihoon",
+    "nick": "지훈",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "moods": [
+      "고급스러운"
+     ],
+     "activities": [
+      "전시"
+     ],
+     "priorities": [
+      "맛집",
+      "분위기"
+     ],
+     "budget": "3~5만원",
+     "avoid": [
+      "시끄러운 곳"
+     ]
+    },
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "S15",
+  "desc": "5명 · 밤 9시",
+  "location": {
+   "name": "이태원역",
+   "x": 126.9945,
+   "y": 37.5345
+  },
+  "date": "2026-11-28",
+  "start": "21:00",
+  "hours": 3,
+  "situation": "가벼운 모임",
+  "slots": [],
+  "walk": 20,
+  "honoree": null,
+  "members": [
+   {
+    "id": "seojin",
+    "nick": "서진",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "야경"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "3~5만원"
+    },
+    "note": "2차로 술 한잔 하고 싶어요"
+   },
+   {
+    "id": "taehyun",
+    "nick": "태현",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "moods": [
+      "활기찬"
+     ],
+     "activities": [
+      "게임·오락",
+      "야경"
+     ],
+     "priorities": [
+      "특별한 경험"
+     ],
+     "budget": "2~3만원"
+    },
+    "note": "회는 싫어요"
+   },
+   {
+    "id": "daeun",
+    "nick": "다은",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "아시아",
+      "양식"
+     ],
+     "moods": [
+      "힙한"
+     ],
+     "activities": [
+      "전시",
+      "쇼핑"
+     ],
+     "priorities": [
+      "사진 명소",
+      "특별한 경험"
+     ],
+     "budget": "2~3만원"
+    },
+    "note": ""
+   },
+   {
+    "id": "minsu",
+    "nick": "민수",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식",
+      "분식"
+     ],
+     "moods": [
+      "캐주얼한"
+     ],
+     "activities": [
+      "게임·오락"
+     ],
+     "priorities": [
+      "가성비"
+     ],
+     "budget": "~1만원",
+     "avoid": [
+      "너무 비싼 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "gyuri",
+    "nick": "규리",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "아시아"
+     ],
+     "moods": [
+      "이국적인"
+     ],
+     "activities": [
+      "체험·공방"
+     ],
+     "priorities": [
+      "특별한 경험"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "고수",
+      "견과류"
+     ]
+    },
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "S16",
+  "desc": "6명 · 예산 ~1만원 + 걷기·웨이팅·매운 것",
+  "location": {
+   "name": "강남역",
+   "x": 127.02761,
+   "y": 37.49794
+  },
+  "date": "2026-11-29",
+  "start": "18:00",
+  "hours": 4,
+  "situation": "가벼운 모임",
+  "slots": [
+   "식사",
+   "카페",
+   "활동"
+  ],
+  "walk": 20,
+  "honoree": null,
+  "members": [
+   {
+    "id": "minsu",
+    "nick": "민수",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식",
+      "분식"
+     ],
+     "moods": [
+      "캐주얼한"
+     ],
+     "activities": [
+      "게임·오락"
+     ],
+     "priorities": [
+      "가성비"
+     ],
+     "budget": "~1만원",
+     "avoid": [
+      "너무 비싼 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "cheolsu",
+    "nick": "철수",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "moods": [],
+     "activities": [
+      "공연·영화"
+     ],
+     "priorities": [
+      "접근성"
+     ],
+     "budget": "1~2만원",
+     "avoid": [
+      "걷는 거리가 먼 곳",
+      "웨이팅이 긴 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "woojin",
+    "nick": "우진",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "공연·영화"
+     ],
+     "priorities": [
+      "프라이버시"
+     ],
+     "budget": "3~5만원",
+     "avoid": [
+      "사람이 많은 곳",
+      "웨이팅이 긴 곳"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "junho",
+    "nick": "준호",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "독서"
+     ],
+     "priorities": [
+      "프라이버시"
+     ],
+     "budget": "2~3만원",
+     "dietary": [
+      "매운 음식"
+     ]
+    },
+    "note": ""
+   },
+   {
+    "id": "soyeon",
+    "nick": "소연",
+    "host": false,
+    "prefs": {
+     "foods": [
+      "샐러드",
+      "아시아"
+     ],
+     "moods": [
+      "조용한"
+     ],
+     "activities": [
+      "산책",
+      "독서"
+     ],
+     "priorities": [
+      "분위기"
+     ],
+     "budget": "1~2만원",
+     "avoid": [
+      "사람이 많은 곳"
+     ]
+    },
+    "note": "고기는 별로 안 좋아해요"
+   },
+   {
+    "id": "jihoon",
+    "nick": "지훈",
+    "host": true,
+    "prefs": {
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "moods": [
+      "고급스러운"
+     ],
+     "activities": [
+      "전시"
+     ],
+     "priorities": [
+      "맛집",
+      "분위기"
+     ],
+     "budget": "3~5만원",
+     "avoid": [
+      "시끄러운 곳"
+     ]
+    },
+    "note": ""
+   }
+  ]
+ }
+]

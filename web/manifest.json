@@ -1,6 +1,6 @@
 {
-    "name": "course_app",
-    "short_name": "course_app",
+    "name": "Co:urse",
+    "short_name": "Co:urse",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

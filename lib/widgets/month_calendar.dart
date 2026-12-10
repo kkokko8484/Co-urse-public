@@ -9,11 +9,19 @@ class MonthCalendar extends StatefulWidget {
   /// 이 날짜보다 이전 날짜는 선택할 수 없다. (null이면 제한 없음)
   final DateTime? firstDate;
 
+  /// 이 날짜보다 이후 날짜는 선택할 수 없다. (null이면 제한 없음. 예: 행사 마지막 날)
+  final DateTime? lastDate;
+
+  /// 이 밖에 고를 수 없는 날 (예: 행사가 쉬는 요일). null이면 없음.
+  final bool Function(DateTime date)? isClosed;
+
   const MonthCalendar({
     super.key,
     required this.selectedDate,
     required this.onSelected,
     this.firstDate,
+    this.lastDate,
+    this.isClosed,
   });
 
   @override
@@ -43,6 +51,19 @@ class _MonthCalendarState extends State<MonthCalendar> {
     );
   }
 
+  /// 날짜 한 줄의 높이 (선택 동그라미 32 + 위아래 여백)
+  static const double _rowHeight = 36;
+
+  /// 이전·다음 달 화살표. 기본 IconButton(48)보다 낮게 36으로.
+  Widget _monthArrow(IconData icon, VoidCallback onPressed) => IconButton(
+        icon: Icon(icon),
+        iconSize: 22,
+        onPressed: onPressed,
+        padding: EdgeInsets.zero,
+        constraints: const BoxConstraints.tightFor(width: 36, height: 36),
+        style: const ButtonStyle(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+      );
+
   void _changeMonth(int delta) {
     setState(() {
       _visibleMonth = DateTime(
@@ -55,8 +76,10 @@ class _MonthCalendarState extends State<MonthCalendar> {
 
   bool _isDisabled(DateTime date) {
     final first = widget.firstDate;
-    if (first == null) return false;
-    return date.isBefore(DateTime(first.year, first.month, first.day));
+    if (first != null && date.isBefore(DateTime(first.year, first.month, first.day))) return true;
+    final last = widget.lastDate;
+    if (last != null && date.isAfter(DateTime(last.year, last.month, last.day))) return true;
+    return widget.isClosed?.call(date) ?? false;
   }
 
   @override
@@ -75,8 +98,9 @@ class _MonthCalendarState extends State<MonthCalendar> {
 
     final selected = widget.selectedDate;
 
+    // 화면을 너무 차지하지 않게 낮게: 날짜 줄 높이를 정사각형(폭만큼) 대신 [_rowHeight]로 고정
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
@@ -86,20 +110,15 @@ class _MonthCalendarState extends State<MonthCalendar> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              IconButton(
-                icon: const Icon(Icons.chevron_left),
-                onPressed: () => _changeMonth(-1),
-              ),
+              _monthArrow(Icons.chevron_left, () => _changeMonth(-1)),
               Text(
                 '${_visibleMonth.year}년 ${_visibleMonth.month}월',
                 style: AppText.bodyStrong,
               ),
-              IconButton(
-                icon: const Icon(Icons.chevron_right),
-                onPressed: () => _changeMonth(1),
-              ),
+              _monthArrow(Icons.chevron_right, () => _changeMonth(1)),
             ],
           ),
+          const SizedBox(height: 4),
           Row(
             children: _weekdayLabels
                 .map(
@@ -114,14 +133,14 @@ class _MonthCalendarState extends State<MonthCalendar> {
             )
                 .toList(),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: daysInMonth + firstWeekday,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 7,
-              childAspectRatio: 1,
+              mainAxisExtent: _rowHeight,
             ),
             itemBuilder: (context, index) {
               if (index < firstWeekday) {
@@ -145,10 +164,10 @@ class _MonthCalendarState extends State<MonthCalendar> {
               return Center(
                 child: InkWell(
                   onTap: disabled ? null : () => widget.onSelected(date),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(16),
                   child: Container(
-                    width: 34,
-                    height: 34,
+                    width: 32,
+                    height: 32,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: isSelected

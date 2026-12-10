@@ -2,9 +2,12 @@ rules_version = '2';
 
 // Co:urse Firestore 보안 규칙
 // - 로그인(익명 포함)한 사람만 읽고 쓴다.
-// - 내 정보·일정은 나만. 모임 코스는 그 모임 참여자도.
+// - 내 정보·일정은 나만. 모임 코스·참여자·설문 응답은 그 모임 참여자만.
 // - 모임 확정은 대기실을 연 참여자 누구의 앱이든 할 수 있어서 (group_service.dart _confirm),
-//   참여자면 방장 이름으로 코스를 만들고 모두의 일정을 넣을 수 있게 한다.
+//   참여자면 방장 이름으로 코스를 만들고 참여자들의 일정을 넣을 수 있게 한다.
+// - 2026-12-08 보안 점검: 모임 목록 막기, 초대 코드를 아는 사람만 참여 (invite_codes), 동의 기록은 users 문서에.
+// - 2026-11-24 버그 점검 H10: 설문 응답·참여자·코스 장소를 아무나 읽던 것을 참여자·주인만 읽게 좁히고,
+//   참여자가 방장·초대 코드를 바꾸거나 일정 주인을 바꾸는 것을 막았다.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -22,58 +25,190 @@ service cloud.firestore {
         exists(/databases/$(database)/documents/group_members/$(sessionId + '_' + request.auth.uid));
     }
 
+    // id가 "{모임 id}_{내 uid}"인 내 문서. 아직 없는 내 문서를 읽어 확인할 때(참여 전·설문 전)도 허용하려고 id로 본다.
+    function isMyDocId(docId) {
+      return signedIn() && docId.matches('.+_' + request.auth.uid);
+    }
+
+    // 확정 코스를 읽는 사람 명단에 내가 있는지 (2026-12-09). 모임에서 나가거나 방장이 모임을 지워
+    // 참여 기록이 없어져도 일정이 남은 사람은 코스를 계속 본다. 확정할 때 앱이 적고, 예전 코스는 서버가 채운다.
+    function inMemberIds(course) {
+      return signedIn() && course.get('memberIds', null) is list &&
+        request.auth.uid in course.get('memberIds', []);
+    }
+
+    // 코스의 주인이거나, 읽는 사람 명단에 있거나, 모임 코스면 그 모임 참여자
+    // (코스 문서만 보고 판단해서 courseId로 거는 조회에도 쓸 수 있다)
+    function canReadCourse(courseId) {
+      let course = get(/databases/$(database)/documents/courses/$(courseId)).data;
+      return course.userId == request.auth.uid || inMemberIds(course) ||
+        isMember(course.get('groupSessionId', null));
+    }
+
     // 같은 요청(트랜잭션)에서 만드는 코스도 볼 수 있게 getAfter
     function courseGroupAfter(courseId) {
       return getAfter(/databases/$(database)/documents/courses/$(courseId)).data.get('groupSessionId', null);
     }
 
+    // 건강 정보(못 먹는 음식·알레르기·그 밖에 못 먹는 음식)가 비었는지 (2026-12-08 보안 점검)
+    function noHealthData(data) {
+      return data.get('dietaryRestrictions', []).size() == 0 &&
+        data.get('dietaryNote', '') == '' &&
+        data.get('dietaryStrict', false) == false;
+    }
+
+    // 지금 로그인한 사람이 건강 정보 수집에 동의했는지 (users/{uid}.consent.health, 회원·게스트 모두)
+    function myHealthConsent() {
+      let path = /databases/$(database)/documents/users/$(request.auth.uid);
+      return exists(path) && get(path).data.get('consent', {}).get('health', false) == true;
+    }
+
     match /users/{uid} {
-      allow read, write: if isMe(uid);
+      allow read, delete: if isMe(uid);
+      // 건강 정보는 동의(consent.health)한 사람만 취향에 남길 수 있다 (2026-12-08 보안 점검)
+      allow create, update: if isMe(uid) &&
+        (request.resource.data.get('consent', {}).get('health', false) == true ||
+          noHealthData(request.resource.data.get('preferences', {})));
     }
 
     match /courses/{courseId} {
-      allow read: if isMe(resource.data.userId) ||
+      allow read: if isMe(resource.data.userId) || inMemberIds(resource.data) ||
         isMember(resource.data.get('groupSessionId', null));
       allow create: if isMe(request.resource.data.userId) ||
         isMember(request.resource.data.get('groupSessionId', null));
-      allow update, delete: if isMe(resource.data.userId);
+      // 코스 주인은 바꿀 수 없다.
+      allow update: if isMe(resource.data.userId) &&
+        request.resource.data.userId == resource.data.userId;
+      allow delete: if isMe(resource.data.userId);
     }
 
-    // 일정 화면이 courseId로 장소를 모아 읽는다. (장소 이름·좌표뿐이라 로그인만 확인)
+    // 일정 화면이 courseId로 장소를 모아 읽는다. 누가 어디에 언제 가는지가 담겨 있어서 코스 주인·모임 참여자만 읽는다.
     match /course_places/{placeId} {
-      allow read: if signedIn();
+      allow read: if signedIn() &&
+        (isMe(resource.data.userId) || canReadCourse(resource.data.courseId));
       allow create: if isMe(request.resource.data.userId) ||
         isMember(courseGroupAfter(request.resource.data.courseId));
-      allow update, delete: if isMe(resource.data.userId);
+      allow update: if isMe(resource.data.userId) &&
+        request.resource.data.userId == resource.data.userId;
+      allow delete: if isMe(resource.data.userId);
     }
 
     match /schedules/{scheduleId} {
-      allow read, update, delete: if isMe(resource.data.userId);
-      // 모임 확정 때 참여자 전원의 일정을 한 번에 넣는다.
+      allow read, delete: if isMe(resource.data.userId);
+      // 일정 주인은 바꿀 수 없다.
+      allow update: if isMe(resource.data.userId) &&
+        request.resource.data.userId == resource.data.userId;
+      // 모임 확정 때 참여자 전원의 일정을 한 번에 넣는다. 넣는 사람과 받는 사람 모두 그 모임 참여자여야 한다.
       allow create: if isMe(request.resource.data.userId) ||
-        isMember(courseGroupAfter(request.resource.data.courseId));
+        (isMember(courseGroupAfter(request.resource.data.courseId)) &&
+          exists(/databases/$(database)/documents/group_members/$(courseGroupAfter(request.resource.data.courseId) + '_' + request.resource.data.userId)));
     }
 
-    // 초대 코드로 모임을 찾아야 해서 읽기는 로그인만 확인
+    // 2026-12-08 보안 점검: 전에는 초대 코드로 찾으려고 로그인만 하면 목록까지 읽혀서, 모든 모임(날짜·만나는 곳·초대 코드)이
+    // 보이고 아무 모임에나 참여 기록을 만들어 친구들의 알레르기까지 읽을 수 있었다.
+    // 이제 목록은 막고 id로만 읽는다 (id는 20자 무작위, 초대 코드 문서나 내 참여 기록으로만 안다).
     match /group_sessions/{sessionId} {
-      allow read: if signedIn();
+      allow get: if signedIn();
+      allow list: if false;
       allow create: if isMe(request.resource.data.hostId);
-      // 마감·투표·확정은 참여자 누구의 앱이든 진행한다.
-      allow update: if isMember(sessionId) || isMe(resource.data.hostId);
+      // 마감·투표·확정은 참여자 누구의 앱이든 진행한다. 방장과 초대 코드는 방장만 바꾼다.
+      allow update: if isMe(resource.data.hostId) ||
+        (isMember(sessionId) &&
+          request.resource.data.hostId == resource.data.hostId &&
+          request.resource.data.get('inviteCode', null) == resource.data.get('inviteCode', null));
       allow delete: if isMe(resource.data.hostId);
+
+      // 2026-12-03 모임 코스 짜기 최종 방식: 의견을 합칠 때 쓰는 재료(참여자별 취향·못 먹는 것 포함).
+      // 모임 문서는 로그인만 하면 읽을 수 있어서, 민감한 취향은 참여자만 읽고 쓰는 이 문서에 따로 둔다.
+      match /private/{docId} {
+        allow read, write: if isMember(sessionId);
+      }
     }
 
     match /group_members/{memberId} {
-      allow read: if signedIn();
+      // 내 참여 기록(없어도 확인 가능)과 같은 모임 참여자의 기록만 읽는다.
+      allow get: if isMyDocId(memberId) || isMe(resource.data.userId) ||
+        isMember(resource.data.sessionId);
+      allow list: if isMe(resource.data.userId) || isMember(resource.data.sessionId);
+      // 있는 모임에, 그 모임의 초대 코드를 아는 사람만 참여한다 (2026-12-08 보안 점검).
+      // 모임과 방장 참여 기록을 한 번에 만드는 경우도 있어서 getAfter.
       allow create: if isMe(request.resource.data.userId) &&
-        memberId == request.resource.data.sessionId + '_' + request.auth.uid;
-      allow update, delete: if isMe(resource.data.userId);
+        memberId == request.resource.data.sessionId + '_' + request.auth.uid &&
+        existsAfter(/databases/$(database)/documents/group_sessions/$(request.resource.data.sessionId)) &&
+        request.resource.data.get('inviteCode', '') ==
+          getAfter(/databases/$(database)/documents/group_sessions/$(request.resource.data.sessionId)).data.get('inviteCode', null);
+      // 내 기록만 고친다. 어느 모임·누구의 기록인지와 초대 코드는 바꾸지 못한다.
+      allow update: if isMe(resource.data.userId) &&
+        request.resource.data.userId == resource.data.userId &&
+        request.resource.data.sessionId == resource.data.sessionId &&
+        request.resource.data.get('inviteCode', null) == resource.data.get('inviteCode', null);
+      allow delete: if isMe(resource.data.userId);
     }
 
+    // 초대 코드 → 모임 id (2026-12-08 보안 점검). 코드를 아는 사람만 id로 읽는다 (목록은 못 본다).
+    // 방장이 모임을 만들 때 같이 만들고, 지울 때 같이 지운다. 고치기는 없다.
+    match /invite_codes/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() &&
+        request.resource.data.keys().hasOnly(['sessionId', 'hostId', 'createdAt']) &&
+        request.resource.data.hostId == request.auth.uid &&
+        request.resource.data.sessionId is string &&
+        getAfter(/databases/$(database)/documents/group_sessions/$(request.resource.data.sessionId)).data.hostId == request.auth.uid &&
+        getAfter(/databases/$(database)/documents/group_sessions/$(request.resource.data.sessionId)).data.inviteCode == code;
+      allow delete: if isMe(resource.data.hostId);
+    }
+
+    // 카톡 코스 카드의 짧은 링크 (2026-12-07, docs/specs/share.md 3절, services/course_share_service.dart).
+    // 링크를 받은 친구는 로그인하지 않고(웹 버전) 문서 id로만 읽는다 (목록은 못 본다).
+    // 로그인한 사람이 만들기만 하고 고치기·지우기는 없다 (expireAt이 지나면 TTL 정책으로 지운다).
+    // 담기는 것은 코스 코드 한 덩어리(코스 이름·날짜·시간·만나는 곳·장소 이름)뿐, 보낸 사람 정보는 담지 않는다.
+    match /shared_courses/{shareId} {
+      allow get: if true;
+      allow create: if signedIn() &&
+        request.resource.data.keys().hasOnly(['code', 'createdAt', 'expireAt']) &&
+        request.resource.data.code is string &&
+        request.resource.data.code.size() > 0 &&
+        request.resource.data.code.size() <= 4000 &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.expireAt is timestamp &&
+        request.resource.data.expireAt < request.time + duration.value(400, 'd');
+    }
+
+    // 푸시 알림 주소. 문서 id = 토큰, 누구의 폰인지(userId)만 둔다. (services/push_service.dart)
+    // 한 폰에서 계정을 바꾸면 새 계정이 덮어쓴다. 푸시를 보내는 서버 함수는 규칙과 상관없이 읽는다.
+    match /push_tokens/{token} {
+      allow read, delete: if isMe(resource.data.userId);
+      allow create, update: if isMe(request.resource.data.userId);
+    }
+
+    // 홈 '이번 주 근처 행사' (공공데이터, 서버 함수 nearbyEventsDaily가 매일 쓴다). 로그인 전에도 읽기만.
+    match /nearby_events/{cellId} {
+      allow read: if true;
+    }
+
+    // 홈 '요즘 뜨는 곳' (서버 함수 hotPlacesDaily가 동네마다 쓴다). 로그인 전에도 읽기만.
+    match /hot_places/{areaCode} {
+      allow read: if true;
+    }
+
+    // '정보가 달라요' 신고. 남기기만 하고 읽기·고치기는 없다 (서버 함수 hotPlaceReported가 2건이면 숨긴다).
+    match /hot_place_reports/{reportId} {
+      allow create: if signedIn() &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.keys().hasOnly(['areaCode', 'kakaoId', 'uid', 'createdAt']) &&
+        request.resource.data.areaCode is string && request.resource.data.areaCode.size() < 40 &&
+        request.resource.data.kakaoId is string && request.resource.data.kakaoId.size() < 40;
+    }
+
+    // 모임 설문 응답 (못 먹는 음식·알레르기·메모가 들어 있다). 내 응답과 같은 모임 참여자의 응답만 읽는다.
     match /group_preferences/{prefId} {
-      allow read: if signedIn();
+      allow get: if isMyDocId(prefId) || isMe(resource.data.userId) ||
+        isMember(resource.data.sessionId);
+      allow list: if isMe(resource.data.userId) || isMember(resource.data.sessionId);
+      // 건강 정보는 동의한 사람만 낸다 (2026-12-08 보안 점검)
       allow create, update: if isMe(request.resource.data.userId) &&
-        prefId == request.resource.data.sessionId + '_' + request.auth.uid;
+        prefId == request.resource.data.sessionId + '_' + request.auth.uid &&
+        (noHealthData(request.resource.data) || myHealthConsent());
       allow delete: if isMe(resource.data.userId);
     }
   }

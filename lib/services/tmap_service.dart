@@ -48,10 +48,30 @@ class TmapService {
   static const String _pedestrianUrl =
       'https://apis.openapi.sk.com/tmap/routes/pedestrian?version=1';
 
+  /// 요청 하나를 기다리는 최대 시간. 넘으면 실패(null)로 보고 부르는 쪽이 추정치를 쓴다.
+  /// (2026-11-24 버그 점검 H11: 와이파이가 끊기면 걷는 시간 확인·길찾기가 끝없이 멈췄다)
+  static const Duration timeout = Duration(seconds: 10);
+
   bool get isConfigured => ApiKeys.tmapAppKey.isNotEmpty;
+
+  /// 같은 구간을 여러 번 묻지 않도록 앱 전체가 함께 쓰는 기억.
+  /// 2026-11-25 발표회: 무료 한도(보행자 경로 하루 1,000건)를 아끼려고 넣었다.
+  /// 추천 엔진이 잰 구간을 추천·저장·일정·모임 화면이 열릴 때마다 다시 묻지 않는다.
+  /// TMAP 약관상 받은 데이터를 24시간 넘게 쓰지 않으므로 24시간이 지나면 다시 묻는다.
+  static final Map<String, (DateTime, TmapWalkRoute)> _remembered = {};
+
+  /// 같은 구간을 동시에 물으면(예: 화면 두 곳이 한꺼번에) 요청 하나만 보낸다.
+  static final Map<String, Future<TmapWalkRoute?>> _asking = {};
+
+  static const Duration _rememberFor = Duration(hours: 24);
+
+  /// 좌표를 소수 5자리(약 1m)로 맞춘 구간 이름. 방향이 다르면 다른 구간이다.
+  static String _segmentKey(double startX, double startY, double endX, double endY) =>
+      '${startX.toStringAsFixed(5)},${startY.toStringAsFixed(5)}>${endX.toStringAsFixed(5)},${endY.toStringAsFixed(5)}';
 
   /// 두 지점 사이의 실제 도보 경로 거리/시간을 조회합니다.
   /// 키가 없거나 요청이 실패하면 null 을 반환합니다. (호출하는 쪽에서 추정치로 대체)
+  /// 24시간 안에 같은 구간을 물은 적이 있으면 TMAP을 다시 부르지 않습니다. 실패는 기억하지 않습니다.
   Future<TmapWalkRoute?> pedestrianRoute({
     required double startX,
     required double startY,
@@ -65,6 +85,40 @@ class TmapService {
       return null;
     }
 
+    final key = _segmentKey(startX, startY, endX, endY);
+    final remembered = _remembered[key];
+    if (remembered != null && DateTime.now().difference(remembered.$1) < _rememberFor) {
+      return remembered.$2;
+    }
+    final asking = _asking[key];
+    if (asking != null) return asking;
+
+    final request = _request(
+      startX: startX,
+      startY: startY,
+      endX: endX,
+      endY: endY,
+      startName: startName,
+      endName: endName,
+    );
+    _asking[key] = request;
+    try {
+      final route = await request;
+      if (route != null) _remembered[key] = (DateTime.now(), route);
+      return route;
+    } finally {
+      _asking.remove(key);
+    }
+  }
+
+  Future<TmapWalkRoute?> _request({
+    required double startX,
+    required double startY,
+    required double endX,
+    required double endY,
+    required String startName,
+    required String endName,
+  }) async {
     try {
       final response = await http.post(
         Uri.parse(_pedestrianUrl),
@@ -85,7 +139,7 @@ class TmapService {
           'resCoordType': 'WGS84GEO',
           'searchOption': '0', // 0: 추천 경로
         }),
-      );
+      ).timeout(timeout);
 
       // 204: 경로를 찾지 못함 (출발/도착이 너무 멀거나 국내 도보 경로 범위 밖)
       if (response.statusCode == 204) {

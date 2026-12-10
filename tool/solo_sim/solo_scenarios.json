@@ -1,0 +1,1001 @@
+[
+ {
+  "id": "S01",
+  "desc": "혼자 · 홍대 토 14시 · 소품샵·서점, 카공",
+  "location": {
+   "name": "홍대입구역",
+   "x": 126.9246,
+   "y": 37.5571
+  },
+  "date": "2026-12-12",
+  "start": "14:00",
+  "hours": 4,
+  "with": [
+   "혼자"
+  ],
+  "situation": "평소처럼 편하게",
+  "situationNote": "",
+  "slots": [],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "한식",
+    "일식"
+   ],
+   "activities": [
+    "소품샵",
+    "서점"
+   ],
+   "conditions": [
+    "카페:콘센트·카공"
+   ],
+   "priorities": [],
+   "budget": "1~2만원",
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": true,
+  "swap": 1
+ },
+ {
+  "id": "S02",
+  "desc": "연인 · 성수 토 18시 기념일 · 파스타·전시, 웨이팅 싫음",
+  "location": {
+   "name": "성수역",
+   "x": 127.0557,
+   "y": 37.5446
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 4,
+  "with": [
+   "연인"
+  ],
+  "situation": "축하할 날",
+  "situationNote": "기념일",
+  "slots": [],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "파스타",
+    "일식"
+   ],
+   "activities": [
+    "전시·미술관"
+   ],
+   "conditions": [
+    "카페:디저트 맛집"
+   ],
+   "priorities": [],
+   "budget": "3~5만원",
+   "avoid": [
+    "웨이팅이 긴 곳"
+   ],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": 0
+ },
+ {
+  "id": "S03",
+  "desc": "친구 · 건대 금 19시 · 식사·활동·술집, 고기·방탈출",
+  "location": {
+   "name": "건대입구역",
+   "x": 127.0702,
+   "y": 37.5404
+  },
+  "date": "2026-12-11",
+  "start": "19:00",
+  "hours": 4,
+  "with": [
+   "친구"
+  ],
+  "situation": "신나게 놀기",
+  "situationNote": "",
+  "slots": [
+   "식사",
+   "활동",
+   "술집"
+  ],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "고기구이",
+    "중식"
+   ],
+   "activities": [
+    "방탈출",
+    "볼링"
+   ],
+   "conditions": [
+    "술집:왁자지껄"
+   ],
+   "priorities": [],
+   "budget": "2~3만원",
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S04",
+  "desc": "부모님 · 잠실 일 12시 자차 · 한식 룸·주차, 매운 것 X",
+  "location": {
+   "name": "잠실역",
+   "x": 127.1001,
+   "y": 37.5133
+  },
+  "date": "2026-12-13",
+  "start": "12:00",
+  "hours": 4,
+  "with": [
+   "부모님"
+  ],
+  "situation": "오랜만의 만남",
+  "situationNote": "",
+  "slots": [],
+  "walk": 15,
+  "transport": "car",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "한식"
+   ],
+   "activities": [
+    "산책·명소"
+   ],
+   "conditions": [
+    "식사:룸",
+    "주차"
+   ],
+   "priorities": [],
+   "budget": null,
+   "avoid": [
+    "시끄러운 곳"
+   ],
+   "dietary": [
+    "매운 음식"
+   ],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S05",
+  "desc": "혼자 · 망원 일 13시 · 카페·활동, 동네 카페·한강·독립서점",
+  "location": {
+   "name": "망원역",
+   "x": 126.9101,
+   "y": 37.556
+  },
+  "date": "2026-12-13",
+  "start": "13:00",
+  "hours": 3,
+  "with": [
+   "혼자"
+  ],
+  "situation": "여유롭게 쉬기",
+  "situationNote": "",
+  "slots": [
+   "카페",
+   "활동"
+  ],
+  "walk": 20,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": "동네",
+  "prefs": {
+   "foods": [],
+   "activities": [
+    "한강·큰 공원",
+    "독립서점"
+   ],
+   "conditions": [
+    "카페:넓은 자리"
+   ],
+   "priorities": [],
+   "budget": null,
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S06",
+  "desc": "친구 · 강남 금 18:30 걷기 10분 · 일식·양식, 갑각류 알레르기",
+  "location": {
+   "name": "강남역",
+   "x": 127.0276,
+   "y": 37.4979
+  },
+  "date": "2026-12-11",
+  "start": "18:30",
+  "hours": 3,
+  "with": [
+   "친구"
+  ],
+  "situation": "평소처럼 편하게",
+  "situationNote": "",
+  "slots": [],
+  "walk": 10,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "일식",
+    "양식"
+   ],
+   "activities": [
+    "보드게임"
+   ],
+   "conditions": [],
+   "priorities": [],
+   "budget": "2~3만원",
+   "avoid": [],
+   "dietary": [
+    "갑각류"
+   ],
+   "strict": true
+  },
+  "again": true,
+  "swap": null
+ },
+ {
+  "id": "S07",
+  "desc": "소개팅 · 신촌 토 13시 · 브런치·전시, 시끄러운 곳·웨이팅 X",
+  "location": {
+   "name": "신촌역",
+   "x": 126.9368,
+   "y": 37.5552
+  },
+  "date": "2026-12-12",
+  "start": "13:00",
+  "hours": 3,
+  "with": [
+   "소개팅"
+  ],
+  "situation": "평소처럼 편하게",
+  "situationNote": "",
+  "slots": [],
+  "walk": 10,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": "동네",
+  "prefs": {
+   "foods": [
+    "양식",
+    "브런치"
+   ],
+   "activities": [
+    "전시"
+   ],
+   "conditions": [],
+   "priorities": [],
+   "budget": "2~3만원",
+   "avoid": [
+    "시끄러운 곳",
+    "웨이팅이 긴 곳"
+   ],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S08",
+  "desc": "반려동물과 · 서울숲 일 11시 · 반려견 놀이터·공원",
+  "location": {
+   "name": "서울숲역",
+   "x": 127.0447,
+   "y": 37.5434
+  },
+  "date": "2026-12-13",
+  "start": "11:00",
+  "hours": 4,
+  "with": [
+   "반려동물과"
+  ],
+  "situation": "여유롭게 쉬기",
+  "situationNote": "",
+  "slots": [],
+  "walk": 20,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "양식",
+    "한식"
+   ],
+   "activities": [
+    "반려견 놀이터",
+    "한강·큰 공원"
+   ],
+   "conditions": [],
+   "priorities": [],
+   "budget": null,
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S09",
+  "desc": "아이와 함께 · 여의도 토 11시 대중교통 30분 · 아쿠아리움·체험관, 견과류 알레르기",
+  "location": {
+   "name": "여의도역",
+   "x": 126.9244,
+   "y": 37.5216
+  },
+  "date": "2026-12-12",
+  "start": "11:00",
+  "hours": 5,
+  "with": [
+   "아이와 함께"
+  ],
+  "situation": "축하할 날",
+  "situationNote": "아이 생일",
+  "slots": [],
+  "walk": 15,
+  "transport": "transit",
+  "reach": 30,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "한식",
+    "양식"
+   ],
+   "activities": [
+    "아쿠아리움",
+    "과학·체험관"
+   ],
+   "conditions": [],
+   "priorities": [],
+   "budget": null,
+   "avoid": [],
+   "dietary": [
+    "견과류"
+   ],
+   "strict": true
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S10",
+  "desc": "회사 동료 · 을지로 목 19시 · 식사·술집, 단체석·조용한 바",
+  "location": {
+   "name": "을지로3가역",
+   "x": 126.9919,
+   "y": 37.5663
+  },
+  "date": "2026-12-10",
+  "start": "19:00",
+  "hours": 3,
+  "with": [
+   "회사 동료"
+  ],
+  "situation": "평소처럼 편하게",
+  "situationNote": "",
+  "slots": [
+   "식사",
+   "술집"
+  ],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "한식",
+    "생선·해물"
+   ],
+   "activities": [],
+   "conditions": [
+    "식사:단체석",
+    "술집:조용한 바"
+   ],
+   "priorities": [],
+   "budget": "3~5만원",
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S11",
+  "desc": "혼자 · 종로 수 12시 2시간 걷기 10분 · 국물·면, 1~2만원",
+  "location": {
+   "name": "종로3가역",
+   "x": 126.9918,
+   "y": 37.5714
+  },
+  "date": "2026-12-09",
+  "start": "12:00",
+  "hours": 2,
+  "with": [
+   "혼자"
+  ],
+  "situation": "평소처럼 편하게",
+  "situationNote": "",
+  "slots": [],
+  "walk": 10,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "국물요리",
+    "면요리"
+   ],
+   "activities": [],
+   "conditions": [],
+   "priorities": [],
+   "budget": "1~2만원",
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S12",
+  "desc": "연인 · 이태원 금 21시 3시간 · 아시아·야경, 조용한 바",
+  "location": {
+   "name": "이태원역",
+   "x": 126.9945,
+   "y": 37.5345
+  },
+  "date": "2026-12-11",
+  "start": "21:00",
+  "hours": 3,
+  "with": [
+   "연인"
+  ],
+  "situation": "평소처럼 편하게",
+  "situationNote": "",
+  "slots": [],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "아시아",
+    "양식"
+   ],
+   "activities": [
+    "전망대·야경"
+   ],
+   "conditions": [
+    "술집:조용한 바"
+   ],
+   "priorities": [],
+   "budget": null,
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S13",
+  "desc": "친구 · 홍대 토 15시 6시간 · 노래방·오락실·셀프사진관, 술자리 X",
+  "location": {
+   "name": "홍대입구역",
+   "x": 126.9246,
+   "y": 37.5571
+  },
+  "date": "2026-12-12",
+  "start": "15:00",
+  "hours": 6,
+  "with": [
+   "친구"
+  ],
+  "situation": "신나게 놀기",
+  "situationNote": "",
+  "slots": [
+   "식사",
+   "카페",
+   "활동"
+  ],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "분식",
+    "양식"
+   ],
+   "activities": [
+    "노래방",
+    "오락실",
+    "셀프사진관"
+   ],
+   "conditions": [],
+   "priorities": [],
+   "budget": null,
+   "avoid": [
+    "술자리"
+   ],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": 2
+ },
+ {
+  "id": "S14",
+  "desc": "부모님 생신 · 광화문 일 12시 걷기 10분 · 한정식 룸·궁, 밀가루 주메뉴 X",
+  "location": {
+   "name": "광화문역",
+   "x": 126.9768,
+   "y": 37.571
+  },
+  "date": "2026-12-13",
+  "start": "12:00",
+  "hours": 4,
+  "with": [
+   "부모님"
+  ],
+  "situation": "축하할 날",
+  "situationNote": "부모님 생신",
+  "slots": [],
+  "walk": 10,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "백반·한정식",
+    "한식"
+   ],
+   "activities": [
+    "궁·한옥·성곽"
+   ],
+   "conditions": [
+    "식사:룸"
+   ],
+   "priorities": [],
+   "budget": null,
+   "avoid": [
+    "시끄러운 곳",
+    "웨이팅이 긴 곳"
+   ],
+   "dietary": [
+    "밀가루"
+   ],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S15",
+  "desc": "혼자 공부 · 혜화 수 14시 · 카페·식사, 프랜차이즈 카공, 김밥",
+  "location": {
+   "name": "혜화역",
+   "x": 127.0018,
+   "y": 37.5822
+  },
+  "date": "2026-12-09",
+  "start": "14:00",
+  "hours": 4,
+  "with": [
+   "혼자"
+  ],
+  "situation": "기타",
+  "situationNote": "시험 공부",
+  "slots": [
+   "카페",
+   "식사"
+  ],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": "프랜차이즈",
+  "prefs": {
+   "foods": [
+    "분식",
+    "김밥"
+   ],
+   "activities": [],
+   "conditions": [
+    "카페:콘센트·카공"
+   ],
+   "priorities": [],
+   "budget": "1~2만원",
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S16",
+  "desc": "친구 · 문래 토 17시 · 고기구이 왁자지껄·만들기",
+  "location": {
+   "name": "문래역",
+   "x": 126.8947,
+   "y": 37.518
+  },
+  "date": "2026-12-12",
+  "start": "17:00",
+  "hours": 4,
+  "with": [
+   "친구"
+  ],
+  "situation": "오랜만의 만남",
+  "situationNote": "",
+  "slots": [],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "고기구이"
+   ],
+   "activities": [
+    "만들기"
+   ],
+   "conditions": [
+    "식사:왁자지껄"
+   ],
+   "priorities": [],
+   "budget": null,
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S17",
+  "desc": "연인 · 안국 일 14시 걷기 20분 · 갤러리·한옥, 동네 디저트 카페, 사진 명소",
+  "location": {
+   "name": "안국역",
+   "x": 126.9855,
+   "y": 37.5765
+  },
+  "date": "2026-12-13",
+  "start": "14:00",
+  "hours": 4,
+  "with": [
+   "연인"
+  ],
+  "situation": "여유롭게 쉬기",
+  "situationNote": "",
+  "slots": [],
+  "walk": 20,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": "동네",
+  "prefs": {
+   "foods": [
+    "한식",
+    "양식"
+   ],
+   "activities": [
+    "갤러리",
+    "궁·한옥·성곽"
+   ],
+   "conditions": [
+    "카페:디저트 맛집"
+   ],
+   "priorities": [
+    "사진 명소"
+   ],
+   "budget": null,
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S18",
+  "desc": "혼자 · 노원 토 14시 · 클라이밍·볼링, 버거·분식",
+  "location": {
+   "name": "노원역",
+   "x": 127.0615,
+   "y": 37.6551
+  },
+  "date": "2026-12-12",
+  "start": "14:00",
+  "hours": 4,
+  "with": [
+   "혼자"
+  ],
+  "situation": "신나게 놀기",
+  "situationNote": "",
+  "slots": [],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "버거",
+    "분식"
+   ],
+   "activities": [
+    "클라이밍",
+    "볼링"
+   ],
+   "conditions": [],
+   "priorities": [],
+   "budget": null,
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": true,
+  "swap": null
+ },
+ {
+  "id": "S19",
+  "desc": "친구 · 신림 금 19시 · 양꼬치·마라, 고수 X, 노래방",
+  "location": {
+   "name": "신림역",
+   "x": 126.9297,
+   "y": 37.4842
+  },
+  "date": "2026-12-11",
+  "start": "19:00",
+  "hours": 3,
+  "with": [
+   "친구"
+  ],
+  "situation": "평소처럼 편하게",
+  "situationNote": "",
+  "slots": [],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "양꼬치",
+    "마라탕·훠궈"
+   ],
+   "activities": [
+    "노래방"
+   ],
+   "conditions": [],
+   "priorities": [],
+   "budget": null,
+   "avoid": [],
+   "dietary": [
+    "고수"
+   ],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S20",
+  "desc": "아이와 함께 · 목동 일 10시 택시 20분 · 브런치·박물관, 웨이팅 X",
+  "location": {
+   "name": "목동역",
+   "x": 126.8753,
+   "y": 37.526
+  },
+  "date": "2026-12-13",
+  "start": "10:00",
+  "hours": 5,
+  "with": [
+   "아이와 함께"
+  ],
+  "situation": "여유롭게 쉬기",
+  "situationNote": "",
+  "slots": [],
+  "walk": 15,
+  "transport": "taxi",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "브런치",
+    "한식"
+   ],
+   "activities": [
+    "박물관"
+   ],
+   "conditions": [],
+   "priorities": [],
+   "budget": null,
+   "avoid": [
+    "웨이팅이 긴 곳"
+   ],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S21",
+  "desc": "친구 · 왕십리 목 18시 · 일식인데 회·날것·해산물 알레르기",
+  "location": {
+   "name": "왕십리역",
+   "x": 127.0374,
+   "y": 37.5612
+  },
+  "date": "2026-12-10",
+  "start": "18:00",
+  "hours": 4,
+  "with": [
+   "친구"
+  ],
+  "situation": "평소처럼 편하게",
+  "situationNote": "",
+  "slots": [],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "일식"
+   ],
+   "activities": [
+    "영화"
+   ],
+   "conditions": [],
+   "priorities": [],
+   "budget": null,
+   "avoid": [],
+   "dietary": [
+    "회·날것",
+    "해산물"
+   ],
+   "strict": true
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S22",
+  "desc": "혼자 · 압구정로데오 토 18시 · 스테이크인데 1~2만원, 팝업",
+  "location": {
+   "name": "압구정로데오역",
+   "x": 127.0405,
+   "y": 37.5274
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "with": [
+   "혼자"
+  ],
+  "situation": "평소처럼 편하게",
+  "situationNote": "",
+  "slots": [],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "스테이크"
+   ],
+   "activities": [
+    "팝업"
+   ],
+   "conditions": [],
+   "priorities": [],
+   "budget": "1~2만원",
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S23",
+  "desc": "연인 · 잠실 크리스마스 18시 · 양식·야경·쇼핑, 웨이팅 X",
+  "location": {
+   "name": "잠실역",
+   "x": 127.1001,
+   "y": 37.5133
+  },
+  "date": "2026-12-25",
+  "start": "18:00",
+  "hours": 4,
+  "with": [
+   "연인"
+  ],
+  "situation": "축하할 날",
+  "situationNote": "크리스마스",
+  "slots": [],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [
+    "양식"
+   ],
+   "activities": [
+    "전망대·야경",
+    "구경·쇼핑"
+   ],
+   "conditions": [],
+   "priorities": [],
+   "budget": null,
+   "avoid": [
+    "웨이팅이 긴 곳"
+   ],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ },
+ {
+  "id": "S24",
+  "desc": "가족 · 연신내 토 18시 · 취향 거의 없음(누구와·상황만)",
+  "location": {
+   "name": "연신내역",
+   "x": 126.921,
+   "y": 37.619
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "with": [
+   "가족"
+  ],
+  "situation": "평소처럼 편하게",
+  "situationNote": "",
+  "slots": [],
+  "walk": 15,
+  "transport": "walk",
+  "reach": 20,
+  "cafeKind": null,
+  "prefs": {
+   "foods": [],
+   "activities": [],
+   "conditions": [],
+   "priorities": [],
+   "budget": null,
+   "avoid": [],
+   "dietary": [],
+   "strict": false
+  },
+  "again": false,
+  "swap": null
+ }
+]

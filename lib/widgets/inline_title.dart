@@ -72,9 +72,10 @@ class _InlineTitleState extends State<InlineTitle> {
     try {
       await widget.onSaved(text);
     } catch (e) {
+      debugPrint('제목 바꾸기 실패: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('제목을 바꾸지 못했어요.\n$e')),
+          const SnackBar(content: Text('제목을 바꾸지 못했어요. 잠시 후 다시 시도해 주세요.')),
         );
       }
     } finally {

@@ -1,0 +1,332 @@
+{
+ "kinds": {
+  "카페": {
+   "places": 40,
+   "conditions": {
+    "콘센트": {
+     "loose": 32,
+     "strict": 29,
+     "pos": 25,
+     "neg": 9,
+     "decided": 18
+    },
+    "카공": {
+     "loose": 34,
+     "strict": 23,
+     "pos": 19,
+     "neg": 2,
+     "decided": 21
+    },
+    "넓은": {
+     "loose": 37,
+     "strict": 36,
+     "pos": 32,
+     "neg": 7,
+     "decided": 25
+    },
+    "단체": {
+     "loose": 36,
+     "strict": 31,
+     "pos": 6,
+     "neg": 0,
+     "decided": 6
+    },
+    "조용": {
+     "loose": 36,
+     "strict": 35,
+     "pos": 35,
+     "neg": 5,
+     "decided": 30
+    },
+    "주차": {
+     "loose": 36,
+     "strict": 35,
+     "pos": 15,
+     "neg": 28,
+     "decided": 27
+    },
+    "화장실": {
+     "loose": 36,
+     "strict": 34,
+     "pos": 21,
+     "neg": 11,
+     "decided": 24
+    },
+    "부모님": {
+     "loose": 28,
+     "strict": 19,
+     "pos": 19,
+     "neg": 0,
+     "decided": 19
+    },
+    "아이랑": {
+     "loose": 21,
+     "strict": 13,
+     "pos": 12,
+     "neg": 1,
+     "decided": 13
+    },
+    "데이트": {
+     "loose": 36,
+     "strict": 36,
+     "pos": 36,
+     "neg": 0,
+     "decided": 36
+    }
+   },
+   "amenityLine": {
+    "places": 4,
+    "words": {
+     "단체": 3,
+     "주차": 1,
+     "무선": 2,
+     "화장실": 2,
+     "반려": 1,
+     "예약": 2,
+     "포장": 3
+    }
+   }
+  },
+  "식사": {
+   "places": 40,
+   "conditions": {
+    "단체석": {
+     "loose": 32,
+     "strict": 30,
+     "pos": 16,
+     "neg": 2,
+     "decided": 16
+    },
+    "룸": {
+     "loose": 28,
+     "strict": 20,
+     "pos": 14,
+     "neg": 2,
+     "decided": 14
+    },
+    "조용": {
+     "loose": 31,
+     "strict": 29,
+     "pos": 28,
+     "neg": 7,
+     "decided": 23
+    },
+    "시끌벅적": {
+     "loose": 24,
+     "strict": 21,
+     "pos": 21,
+     "neg": 0,
+     "decided": 21
+    },
+    "주차": {
+     "loose": 39,
+     "strict": 39,
+     "pos": 25,
+     "neg": 26,
+     "decided": 27
+    },
+    "화장실": {
+     "loose": 37,
+     "strict": 37,
+     "pos": 22,
+     "neg": 13,
+     "decided": 23
+    },
+    "부모님": {
+     "loose": 34,
+     "strict": 31,
+     "pos": 29,
+     "neg": 0,
+     "decided": 29
+    },
+    "아이랑": {
+     "loose": 21,
+     "strict": 17,
+     "pos": 17,
+     "neg": 0,
+     "decided": 17
+    },
+    "데이트": {
+     "loose": 40,
+     "strict": 38,
+     "pos": 38,
+     "neg": 0,
+     "decided": 38
+    }
+   },
+   "amenityLine": {
+    "places": 7,
+    "words": {
+     "단체": 7,
+     "주차": 2,
+     "무선": 2,
+     "화장실": 3,
+     "반려": 2,
+     "유아": 2,
+     "예약": 1,
+     "포장": 6,
+     "배달": 2,
+     "대기": 1
+    }
+   }
+  }
+ },
+ "google": {
+  "카페": {
+   "places": 40,
+   "found": 37,
+   "fields": {
+    "goodForGroups": {
+     "has": 15,
+     "true": 15,
+     "false": 0
+    },
+    "parkingOptions": {
+     "has": 1,
+     "true": 1,
+     "false": 0
+    },
+    "restroom": {
+     "has": 33,
+     "true": 33,
+     "false": 0
+    },
+    "reservable": {
+     "has": 10,
+     "true": 0,
+     "false": 10
+    },
+    "outdoorSeating": {
+     "has": 14,
+     "true": 4,
+     "false": 10
+    },
+    "goodForChildren": {
+     "has": 9,
+     "true": 0,
+     "false": 9
+    },
+    "allowsDogs": {
+     "has": 10,
+     "true": 3,
+     "false": 7
+    },
+    "servesDessert": {
+     "has": 27,
+     "true": 27,
+     "false": 0
+    },
+    "servesCoffee": {
+     "has": 31,
+     "true": 31,
+     "false": 0
+    },
+    "paymentOptions": {
+     "has": 35,
+     "true": 35,
+     "false": 0
+    },
+    "accessibilityOptions": {
+     "has": 25,
+     "true": 1,
+     "false": 24
+    }
+   }
+  },
+  "식사": {
+   "places": 40,
+   "found": 40,
+   "fields": {
+    "goodForGroups": {
+     "has": 32,
+     "true": 32,
+     "false": 0
+    },
+    "parkingOptions": {
+     "has": 17,
+     "true": 15,
+     "false": 2
+    },
+    "restroom": {
+     "has": 39,
+     "true": 38,
+     "false": 1
+    },
+    "reservable": {
+     "has": 27,
+     "true": 17,
+     "false": 10
+    },
+    "outdoorSeating": {
+     "has": 30,
+     "true": 1,
+     "false": 29
+    },
+    "goodForChildren": {
+     "has": 24,
+     "true": 6,
+     "false": 18
+    },
+    "allowsDogs": {
+     "has": 36,
+     "true": 2,
+     "false": 34
+    },
+    "servesDessert": {
+     "has": 34,
+     "true": 5,
+     "false": 29
+    },
+    "servesCoffee": {
+     "has": 36,
+     "true": 3,
+     "false": 33
+    },
+    "paymentOptions": {
+     "has": 39,
+     "true": 39,
+     "false": 0
+    },
+    "accessibilityOptions": {
+     "has": 34,
+     "true": 4,
+     "false": 30
+    }
+   }
+  }
+ },
+ "agree": {
+  "카페-단체": {
+   "both": 1,
+   "same": 1
+  },
+  "식사-단체석": {
+   "both": 14,
+   "same": 14
+  },
+  "카페-주차": {
+   "both": 1,
+   "same": 1
+  },
+  "식사-주차": {
+   "both": 13,
+   "same": 8
+  },
+  "카페-화장실": {
+   "both": 19,
+   "same": 13
+  },
+  "식사-화장실": {
+   "both": 22,
+   "same": 15
+  },
+  "카페-아이랑": {
+   "both": 5,
+   "same": 1
+  },
+  "식사-아이랑": {
+   "both": 10,
+   "same": 4
+  }
+ }
+}

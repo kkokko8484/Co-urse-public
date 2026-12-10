@@ -1,0 +1,1019 @@
+{
+ "measuredAt": "2026-12-02",
+ "brands": {
+  "김영모과자점": {
+   "matched": 6,
+   "capped": false,
+   "total": 7,
+   "group": "FD6"
+  },
+  "하이디라오": {
+   "matched": 14,
+   "capped": false,
+   "total": 15,
+   "group": "FD6"
+  },
+  "강강술래": {
+   "matched": 12,
+   "capped": false,
+   "total": 13,
+   "group": "FD6"
+  },
+  "테라로사": {
+   "matched": 36,
+   "capped": false,
+   "total": 40,
+   "group": "CE7"
+  },
+  "모던샤브하우스": {
+   "matched": 6,
+   "capped": false,
+   "total": 6,
+   "group": "FD6"
+  },
+  "파리크라상": {
+   "matched": 25,
+   "capped": false,
+   "total": 47,
+   "group": "FD6"
+  },
+  "노랑통닭": {
+   "matched": 45,
+   "capped": false,
+   "total": 914,
+   "group": "FD6"
+  },
+  "고피자": {
+   "matched": 44,
+   "capped": false,
+   "total": 47,
+   "group": "FD6"
+  },
+  "고메스퀘어": {
+   "matched": 42,
+   "capped": false,
+   "total": 42,
+   "group": "FD6"
+  },
+  "달빛에구운고등어": {
+   "matched": 45,
+   "capped": false,
+   "total": 95,
+   "group": "FD6"
+  },
+  "애슐리": {
+   "matched": 45,
+   "capped": false,
+   "total": 127,
+   "group": "FD6"
+  },
+  "서울호떡": {
+   "matched": 19,
+   "capped": false,
+   "total": 98,
+   "group": "FD6"
+  },
+  "빕스": {
+   "matched": 39,
+   "capped": false,
+   "total": 39,
+   "group": "FD6"
+  },
+  "샤브20": {
+   "matched": 45,
+   "capped": false,
+   "total": 76,
+   "group": "FD6"
+  },
+  "올웨이즈샤브": {
+   "matched": 4,
+   "capped": false,
+   "total": 4,
+   "group": "FD6"
+  },
+  "할리스": {
+   "matched": 45,
+   "capped": false,
+   "total": 420,
+   "group": "CE7"
+  },
+  "샤브올데이": {
+   "matched": 45,
+   "capped": false,
+   "total": 159,
+   "group": "FD6"
+  },
+  "소담촌": {
+   "matched": 45,
+   "capped": false,
+   "total": 112,
+   "group": "FD6"
+  },
+  "명인갈비": {
+   "matched": 13,
+   "capped": false,
+   "total": 49,
+   "group": "FD6"
+  },
+  "봄담아": {
+   "matched": 32,
+   "capped": false,
+   "total": 33,
+   "group": "FD6"
+  },
+  "수유리우동집": {
+   "matched": 45,
+   "capped": false,
+   "total": 122,
+   "group": "FD6"
+  },
+  "오늘통닭": {
+   "matched": 45,
+   "capped": false,
+   "total": 127,
+   "group": "FD6"
+  },
+  "편편집": {
+   "matched": 38,
+   "capped": false,
+   "total": 39,
+   "group": "FD6"
+  },
+  "둘둘치킨": {
+   "matched": 45,
+   "capped": false,
+   "total": 77,
+   "group": "FD6"
+  },
+  "후라이드참잘하는집": {
+   "matched": 45,
+   "capped": false,
+   "total": 285,
+   "group": "FD6"
+  },
+  "일일미미": {
+   "matched": 3,
+   "capped": false,
+   "total": 3,
+   "group": "FD6"
+  },
+  "60계치킨": {
+   "matched": 45,
+   "capped": false,
+   "total": 631,
+   "group": "FD6"
+  },
+  "송추가마골": {
+   "matched": 22,
+   "capped": false,
+   "total": 22,
+   "group": "FD6"
+  },
+  "에이바우트커피": {
+   "matched": 42,
+   "capped": false,
+   "total": 69,
+   "group": "CE7"
+  },
+  "등촌샤브칼국수": {
+   "matched": 45,
+   "capped": false,
+   "total": 356,
+   "group": "FD6"
+  },
+  "콩두주백": {
+   "matched": 19,
+   "capped": false,
+   "total": 19,
+   "group": "FD6"
+  },
+  "파스쿠찌": {
+   "matched": 45,
+   "capped": false,
+   "total": 458,
+   "group": "CE7"
+  },
+  "짬뽕지존": {
+   "matched": 45,
+   "capped": false,
+   "total": 88,
+   "group": "FD6"
+  },
+  "온정돈까스": {
+   "matched": 20,
+   "capped": false,
+   "total": 21,
+   "group": "FD6"
+  },
+  "엔제리너스": {
+   "matched": 45,
+   "capped": false,
+   "total": 199,
+   "group": "CE7"
+  },
+  "사과당": {
+   "matched": 45,
+   "capped": false,
+   "total": 83,
+   "group": "CE7"
+  },
+  "팀홀튼": {
+   "matched": 0,
+   "capped": false,
+   "total": 0,
+   "group": ""
+  },
+  "청와옥": {
+   "matched": 9,
+   "capped": false,
+   "total": 9,
+   "group": "FD6"
+  },
+  "신선설농탕": {
+   "matched": 29,
+   "capped": false,
+   "total": 30,
+   "group": "FD6"
+  },
+  "탐앤탐스": {
+   "matched": 45,
+   "capped": false,
+   "total": 157,
+   "group": "CE7"
+  },
+  "바르미": {
+   "matched": 40,
+   "capped": false,
+   "total": 41,
+   "group": "FD6"
+  },
+  "보난자커피": {
+   "matched": 30,
+   "capped": false,
+   "total": 31,
+   "group": "CE7"
+  },
+  "보배반점": {
+   "matched": 45,
+   "capped": false,
+   "total": 211,
+   "group": "FD6"
+  },
+  "쥬씨": {
+   "matched": 45,
+   "capped": false,
+   "total": 136,
+   "group": "CE7"
+  },
+  "참조은순대국전문점": {
+   "matched": 1,
+   "capped": false,
+   "total": 1,
+   "group": "FD6"
+  },
+  "썬더치킨": {
+   "matched": 45,
+   "capped": false,
+   "total": 121,
+   "group": "FD6"
+  },
+  "샤브연리지": {
+   "matched": 43,
+   "capped": false,
+   "total": 43,
+   "group": "FD6"
+  },
+  "양은이네": {
+   "matched": 45,
+   "capped": false,
+   "total": 184,
+   "group": "FD6"
+  },
+  "브런치빈": {
+   "matched": 45,
+   "capped": false,
+   "total": 56,
+   "group": "CE7"
+  },
+  "폴바셋": {
+   "matched": 45,
+   "capped": false,
+   "total": 165,
+   "group": "CE7"
+  },
+  "샤브향": {
+   "matched": 45,
+   "capped": false,
+   "total": 93,
+   "group": "FD6"
+  },
+  "응큼떡볶이": {
+   "matched": 30,
+   "capped": false,
+   "total": 30,
+   "group": "FD6"
+  },
+  "식물원김밥": {
+   "matched": 24,
+   "capped": false,
+   "total": 25,
+   "group": "FD6"
+  },
+  "바르다김선생": {
+   "matched": 45,
+   "capped": false,
+   "total": 85,
+   "group": "FD6"
+  },
+  "채선당": {
+   "matched": 39,
+   "capped": false,
+   "total": 163,
+   "group": "FD6"
+  },
+  "불로만치킨바베큐": {
+   "matched": 45,
+   "capped": false,
+   "total": 89,
+   "group": "FD6"
+  },
+  "커피사피엔스": {
+   "matched": 45,
+   "capped": false,
+   "total": 61,
+   "group": "CE7"
+  },
+  "호코": {
+   "matched": 7,
+   "capped": false,
+   "total": 7,
+   "group": "FD6"
+  },
+  "명륜진사갈비": {
+   "matched": 45,
+   "capped": false,
+   "total": 437,
+   "group": "FD6"
+  },
+  "스시이안앤": {
+   "matched": 44,
+   "capped": false,
+   "total": 71,
+   "group": "FD6"
+  },
+  "매드포갈릭": {
+   "matched": 39,
+   "capped": false,
+   "total": 39,
+   "group": "FD6"
+  },
+  "노티드": {
+   "matched": 28,
+   "capped": false,
+   "total": 28,
+   "group": "CE7"
+  },
+  "전민규의황제누룽지탕": {
+   "matched": 2,
+   "capped": false,
+   "total": 2,
+   "group": "FD6"
+  },
+  "피자알볼로": {
+   "matched": 44,
+   "capped": false,
+   "total": 215,
+   "group": "FD6"
+  },
+  "더카페": {
+   "matched": 45,
+   "capped": false,
+   "total": 554,
+   "group": "CE7"
+  },
+  "투파인드피터": {
+   "matched": 30,
+   "capped": false,
+   "total": 30,
+   "group": "FD6"
+  },
+  "코지하우스": {
+   "matched": 45,
+   "capped": false,
+   "total": 87,
+   "group": "FD6"
+  },
+  "경복궁": {
+   "matched": 15,
+   "capped": false,
+   "total": 192,
+   "group": "FD6"
+  },
+  "삿뽀로": {
+   "matched": 40,
+   "capped": false,
+   "total": 92,
+   "group": "FD6"
+  },
+  "노브랜드버거": {
+   "matched": 45,
+   "capped": false,
+   "total": 273,
+   "group": "FD6"
+  },
+  "프랭크버거": {
+   "matched": 45,
+   "capped": false,
+   "total": 479,
+   "group": "FD6"
+  },
+  "더노벰버라운지": {
+   "matched": 24,
+   "capped": false,
+   "total": 24,
+   "group": "CE7"
+  },
+  "한촌설렁탕": {
+   "matched": 45,
+   "capped": false,
+   "total": 141,
+   "group": "FD6"
+  },
+  "마루샤브": {
+   "matched": 6,
+   "capped": false,
+   "total": 14,
+   "group": "FD6"
+  },
+  "쟝블랑제리": {
+   "matched": 5,
+   "capped": false,
+   "total": 6,
+   "group": "FD6"
+  },
+  "삼형제김밥": {
+   "matched": 44,
+   "capped": false,
+   "total": 56,
+   "group": "FD6"
+  },
+  "옥소반": {
+   "matched": 20,
+   "capped": false,
+   "total": 20,
+   "group": "FD6"
+  },
+  "커피니": {
+   "matched": 45,
+   "capped": false,
+   "total": 67,
+   "group": "CE7"
+  },
+  "방배김밥": {
+   "matched": 31,
+   "capped": false,
+   "total": 39,
+   "group": "FD6"
+  },
+  "로운샤브샤브": {
+   "matched": 15,
+   "capped": false,
+   "total": 17,
+   "group": "FD6"
+  },
+  "마루샤브스카이": {
+   "matched": 1,
+   "capped": false,
+   "total": 1,
+   "group": "FD6"
+  },
+  "소호정": {
+   "matched": 15,
+   "capped": false,
+   "total": 15,
+   "group": "FD6"
+  },
+  "홍루이젠": {
+   "matched": 45,
+   "capped": false,
+   "total": 71,
+   "group": "FD6"
+  },
+  "서오릉피자": {
+   "matched": 45,
+   "capped": false,
+   "total": 66,
+   "group": "FD6"
+  },
+  "깐부치킨": {
+   "matched": 45,
+   "capped": false,
+   "total": 167,
+   "group": "FD6"
+  },
+  "치폴레": {
+   "matched": 3,
+   "capped": false,
+   "total": 18,
+   "group": "FD6"
+  },
+  "최가네샤브버섯칼국수": {
+   "matched": 1,
+   "capped": false,
+   "total": 4,
+   "group": "FD6"
+  },
+  "김가네": {
+   "matched": 45,
+   "capped": false,
+   "total": 632,
+   "group": "FD6"
+  },
+  "오발탄": {
+   "matched": 16,
+   "capped": false,
+   "total": 17,
+   "group": "FD6"
+  },
+  "해논미역": {
+   "matched": 7,
+   "capped": false,
+   "total": 7,
+   "group": "FD6"
+  },
+  "채선당자연한가득": {
+   "matched": 30,
+   "capped": false,
+   "total": 30,
+   "group": "FD6"
+  },
+  "목동만복순대국": {
+   "matched": 7,
+   "capped": false,
+   "total": 7,
+   "group": "FD6"
+  },
+  "원조양평신내서울해장국": {
+   "matched": 3,
+   "capped": false,
+   "total": 7,
+   "group": "FD6"
+  },
+  "바른치킨": {
+   "matched": 45,
+   "capped": false,
+   "total": 113,
+   "group": "FD6"
+  },
+  "엉터리생고기 무한대패": {
+   "matched": 45,
+   "capped": false,
+   "total": 109,
+   "group": "FD6"
+  },
+  "금화왕돈까스": {
+   "matched": 45,
+   "capped": false,
+   "total": 55,
+   "group": "FD6"
+  },
+  "락희안": {
+   "matched": 5,
+   "capped": false,
+   "total": 6,
+   "group": "FD6"
+  },
+  "서가앤쿡": {
+   "matched": 36,
+   "capped": false,
+   "total": 36,
+   "group": "FD6"
+  },
+  "대박곱창": {
+   "matched": 21,
+   "capped": false,
+   "total": 50,
+   "group": "FD6"
+  },
+  "샤브토랑": {
+   "matched": 20,
+   "capped": false,
+   "total": 20,
+   "group": "FD6"
+  },
+  "보드람치킨": {
+   "matched": 45,
+   "capped": false,
+   "total": 260,
+   "group": "FD6"
+  },
+  "드롭탑": {
+   "matched": 45,
+   "capped": false,
+   "total": 99,
+   "group": "CE7"
+  },
+  "한스": {
+   "matched": 39,
+   "capped": false,
+   "total": 121,
+   "group": "FD6"
+  },
+  "이촌동면옥": {
+   "matched": 3,
+   "capped": false,
+   "total": 3,
+   "group": "FD6"
+  },
+  "잠수교집": {
+   "matched": 11,
+   "capped": false,
+   "total": 11,
+   "group": "FD6"
+  },
+  "용암돌솥해물누룽지탕": {
+   "matched": 5,
+   "capped": false,
+   "total": 5,
+   "group": "FD6"
+  },
+  "원할머니보쌈족발": {
+   "matched": 41,
+   "capped": false,
+   "total": 232,
+   "group": "FD6"
+  },
+  "홍익돈까스": {
+   "matched": 45,
+   "capped": false,
+   "total": 87,
+   "group": "FD6"
+  },
+  "과일에반하다 프루타": {
+   "matched": 45,
+   "capped": false,
+   "total": 47,
+   "group": "CE7"
+  },
+  "백억커피": {
+   "matched": 45,
+   "capped": false,
+   "total": 294,
+   "group": "CE7"
+  },
+  "스타벅스": {
+   "matched": 45,
+   "capped": false,
+   "total": 2121,
+   "group": "CE7"
+  },
+  "이디야": {
+   "matched": 45,
+   "capped": false,
+   "total": 2255,
+   "group": "CE7"
+  },
+  "투썸플레이스": {
+   "matched": 45,
+   "capped": false,
+   "total": 1765,
+   "group": "CE7"
+  },
+  "메가커피": {
+   "matched": 0,
+   "capped": false,
+   "total": 0,
+   "group": ""
+  },
+  "메가MGC": {
+   "matched": 45,
+   "capped": false,
+   "total": 4466,
+   "group": "CE7"
+  },
+  "빽다방": {
+   "matched": 45,
+   "capped": false,
+   "total": 1838,
+   "group": "CE7"
+  },
+  "컴포즈커피": {
+   "matched": 45,
+   "capped": false,
+   "total": 3167,
+   "group": "CE7"
+  },
+  "커피빈": {
+   "matched": 45,
+   "capped": false,
+   "total": 188,
+   "group": "CE7"
+  },
+  "더벤티": {
+   "matched": 45,
+   "capped": false,
+   "total": 1346,
+   "group": "CE7"
+  },
+  "매머드커피": {
+   "matched": 2,
+   "capped": false,
+   "total": 890,
+   "group": "CE7"
+  },
+  "커피에반하다": {
+   "matched": 45,
+   "capped": false,
+   "total": 305,
+   "group": "CE7"
+  },
+  "공차": {
+   "matched": 45,
+   "capped": false,
+   "total": 855,
+   "group": "CE7"
+  },
+  "설빙": {
+   "matched": 45,
+   "capped": false,
+   "total": 601,
+   "group": "CE7"
+  },
+  "배스킨라빈스": {
+   "matched": 45,
+   "capped": false,
+   "total": 1734,
+   "group": "FD6"
+  },
+  "던킨": {
+   "matched": 45,
+   "capped": false,
+   "total": 640,
+   "group": "FD6"
+  },
+  "크리스피크림": {
+   "matched": 45,
+   "capped": false,
+   "total": 135,
+   "group": "FD6"
+  },
+  "파리바게뜨": {
+   "matched": 44,
+   "capped": false,
+   "total": 3300,
+   "group": "FD6"
+  },
+  "뚜레쥬르": {
+   "matched": 45,
+   "capped": false,
+   "total": 1269,
+   "group": "FD6"
+  },
+  "맥도날드": {
+   "matched": 45,
+   "capped": false,
+   "total": 412,
+   "group": "FD6"
+  },
+  "버거킹": {
+   "matched": 45,
+   "capped": false,
+   "total": 584,
+   "group": "FD6"
+  },
+  "롯데리아": {
+   "matched": 45,
+   "capped": false,
+   "total": 1293,
+   "group": "FD6"
+  },
+  "맘스터치": {
+   "matched": 45,
+   "capped": false,
+   "total": 1517,
+   "group": "FD6"
+  },
+  "KFC": {
+   "matched": 45,
+   "capped": false,
+   "total": 279,
+   "group": "FD6"
+  },
+  "도미노피자": {
+   "matched": 45,
+   "capped": false,
+   "total": 492,
+   "group": "FD6"
+  },
+  "서브웨이": {
+   "matched": 0,
+   "capped": false,
+   "total": 0,
+   "group": ""
+  },
+  "피자헛": {
+   "matched": 45,
+   "capped": false,
+   "total": 244,
+   "group": "FD6"
+  },
+  "미스터피자": {
+   "matched": 45,
+   "capped": false,
+   "total": 110,
+   "group": "FD6"
+  },
+  "아웃백": {
+   "matched": 45,
+   "capped": false,
+   "total": 105,
+   "group": "FD6"
+  },
+  "VIPS": {
+   "matched": 0,
+   "capped": false,
+   "total": 0,
+   "group": ""
+  },
+  "TGI": {
+   "matched": 0,
+   "capped": false,
+   "total": 0,
+   "group": ""
+  },
+  "자연별곡": {
+   "matched": 4,
+   "capped": false,
+   "total": 4,
+   "group": "FD6"
+  },
+  "계절밥상": {
+   "matched": 6,
+   "capped": false,
+   "total": 20,
+   "group": "FD6"
+  },
+  "쿠우쿠우": {
+   "matched": 45,
+   "capped": false,
+   "total": 93,
+   "group": "FD6"
+  },
+  "등촌샤브": {
+   "matched": 45,
+   "capped": false,
+   "total": 355,
+   "group": "FD6"
+  },
+  "교촌치킨": {
+   "matched": 45,
+   "capped": false,
+   "total": 1373,
+   "group": "FD6"
+  },
+  "BBQ": {
+   "matched": 41,
+   "capped": false,
+   "total": 2261,
+   "group": "FD6"
+  },
+  "BHC": {
+   "matched": 45,
+   "capped": false,
+   "total": 2209,
+   "group": "FD6"
+  },
+  "굽네치킨": {
+   "matched": 45,
+   "capped": false,
+   "total": 1236,
+   "group": "FD6"
+  },
+  "처갓집": {
+   "matched": 41,
+   "capped": false,
+   "total": 1265,
+   "group": "FD6"
+  },
+  "네네치킨": {
+   "matched": 45,
+   "capped": false,
+   "total": 761,
+   "group": "FD6"
+  },
+  "본죽": {
+   "matched": 45,
+   "capped": false,
+   "total": 1690,
+   "group": "FD6"
+  },
+  "본도시락": {
+   "matched": 45,
+   "capped": false,
+   "total": 399,
+   "group": "FD6"
+  },
+  "고봉민김밥": {
+   "matched": 45,
+   "capped": false,
+   "total": 335,
+   "group": "FD6"
+  },
+  "신전떡볶이": {
+   "matched": 45,
+   "capped": false,
+   "total": 597,
+   "group": "FD6"
+  },
+  "김밥천국": {
+   "matched": 45,
+   "capped": false,
+   "total": 1083,
+   "group": "FD6"
+  },
+  "엽기떡볶이": {
+   "matched": 0,
+   "capped": false,
+   "total": 0,
+   "group": ""
+  },
+  "두끼": {
+   "matched": 45,
+   "capped": false,
+   "total": 260,
+   "group": "FD6"
+  },
+  "이삭토스트": {
+   "matched": 45,
+   "capped": false,
+   "total": 882,
+   "group": "FD6"
+  },
+  "원할머니": {
+   "matched": 45,
+   "capped": false,
+   "total": 241,
+   "group": "FD6"
+  },
+  "놀부": {
+   "matched": 37,
+   "capped": false,
+   "total": 247,
+   "group": "FD6"
+  },
+  "새마을식당": {
+   "matched": 44,
+   "capped": false,
+   "total": 64,
+   "group": "FD6"
+  },
+  "홍콩반점": {
+   "matched": 45,
+   "capped": false,
+   "total": 282,
+   "group": "FD6"
+  },
+  "백채김치찌개": {
+   "matched": 45,
+   "capped": false,
+   "total": 170,
+   "group": "FD6"
+  },
+  "역전우동": {
+   "matched": 45,
+   "capped": false,
+   "total": 216,
+   "group": "FD6"
+  },
+  "한솥": {
+   "matched": 45,
+   "capped": false,
+   "total": 839,
+   "group": "FD6"
+  },
+  "생활맥주": {
+   "matched": 45,
+   "capped": false,
+   "total": 179,
+   "group": "FD6"
+  },
+  "역전할머니맥주": {
+   "matched": 45,
+   "capped": false,
+   "total": 917,
+   "group": "FD6"
+  },
+  "봉구비어": {
+   "matched": 45,
+   "capped": false,
+   "total": 126,
+   "group": "FD6"
+  },
+  "한신포차": {
+   "matched": 44,
+   "capped": false,
+   "total": 107,
+   "group": "FD6"
+  }
+ }
+}

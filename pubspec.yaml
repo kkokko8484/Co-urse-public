@@ -22,14 +22,39 @@ dependencies:
     url_launcher: ^6.3.3
     share_plus: ^13.3.1
     firebase_ai: ^4.0.0
+    firebase_messaging: ^16.7.1
+    kakao_flutter_sdk_share: ^2.1.0
+    cloud_functions: ^6.5.1
+    sensors_plus: ^7.1.1
+    image_picker: ^1.2.4
 
 dev_dependencies:
     flutter_test:
         sdk: flutter
     flutter_lints: ^3.0.0
+    flutter_launcher_icons: 0.13.1
 
 flutter:
     uses-material-design: true
+    # 홈 '검증된 동네 맛집' 데이터 (analysis/verified_places: 서울은 make_app_asset.mjs, 나머지 시도는 build_region.mjs로 매달 다시 만든다)
+    assets:
+      - assets/data/verified_places_seoul.json
+      - assets/data/verified_places_busan.json
+      - assets/data/verified_places_daegu.json
+      - assets/data/verified_places_incheon.json
+      - assets/data/verified_places_gwangju.json
+      - assets/data/verified_places_daejeon.json
+      - assets/data/verified_places_ulsan.json
+      - assets/data/verified_places_sejong.json
+      - assets/data/verified_places_gyeonggi.json
+      - assets/data/verified_places_gangwon.json
+      - assets/data/verified_places_chungbuk.json
+      - assets/data/verified_places_chungnam.json
+      - assets/data/verified_places_jeonbuk.json
+      - assets/data/verified_places_jeonnam.json
+      - assets/data/verified_places_gyeongbuk.json
+      - assets/data/verified_places_gyeongnam.json
+      - assets/data/verified_places_jeju.json
     # 앱 글꼴: Pretendard (SIL Open Font License, assets/fonts/LICENSE.txt)
     fonts:
       - family: Pretendard
@@ -42,3 +67,13 @@ flutter:
             weight: 600
           - asset: assets/fonts/Pretendard-Bold.otf
             weight: 700
+
+# App icon: generated with dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: false
+  image_path: "assets/icon/app_icon.png"
+  # 안드로이드 8 이상: 주황 배경 + 글자(투명 바탕)를 따로 둬서, 폰이 동그랗게·둥근 네모로 잘라도 글자가 안 잘리게
+  # (글자는 가운데 안전 영역 안: 지름 66/108 원)
+  adaptive_icon_background: "#FF7A29"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"

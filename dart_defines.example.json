@@ -1,6 +1,10 @@
 {
   "KAKAO_REST_API_KEY": "",
   "KAKAO_NATIVE_APP_KEY": "",
+  "KAKAO_JS_APP_KEY": "",
   "TMAP_APP_KEY": "",
+  "GEMINI_API_KEY": "",
+  "NAVER_CLIENT_ID": "",
+  "NAVER_CLIENT_SECRET": "",
   "GOOGLE_PLACES_API_KEY": ""
 }

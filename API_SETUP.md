@@ -1,56 +1,55 @@
-# Co:urse API 설정
+# API 키 설정
 
-기존 UI 파일은 수정하지 않고 API 연결에 필요한 파일만 추가했습니다.
+키는 저장소에 올리지 않습니다. 앱 키는 `dart_defines.json`(`.gitignore`에 들어 있음)에, 서버 키는 Google Secret Manager에 둡니다.
 
-## 카카오 REST API
+## 앱 (`dart_defines.json`)
 
-실행할 때 REST API 키를 `--dart-define`으로 전달합니다.
-
-```bash
-flutter run --dart-define=KAKAO_REST_API_KEY=여기에_카카오_REST_API_키
-```
-
-키를 코드나 GitHub에 저장하지 않습니다.
-
-## 네이버
-
-네이버 검색 API를 사용할 경우:
-
-```bash
-flutter run --dart-define=KAKAO_REST_API_KEY=카카오키 --dart-define=NAVER_CLIENT_ID=네이버클라이언트ID --dart-define=NAVER_CLIENT_SECRET=네이버클라이언트시크릿
-```
-
-현재 실제 코스 검색은 카카오 Local API를 사용합니다. 네이버 서비스 코드는 추가되어 있으며 키가 없으면 호출하지 않습니다.
-
-## 구글 Places API (New)
-
-구글 클라우드 프로젝트 `course-80961`에서 Places API (New)를 사용 설정하고, API 제한을 Places API (New)로 건 키를 사용합니다.
-
-키가 많아졌으므로 파일로 한 번에 넘기는 방식을 권장합니다.
-
-1. 키는 `dart_defines.json`에 들어 있습니다. 저장소가 비공개라 이 파일도 커밋합니다. **저장소를 다시 공개로 바꾸기 전에는 이 파일을 지우고 키를 새로 발급받아야 합니다.**
-2. 실행:
+`dart_defines.example.json`을 복사해 `dart_defines.json`을 만들고 값을 채운 뒤 실행합니다.
 
 ```bash
 flutter run --dart-define-from-file=dart_defines.json
 ```
 
-코드는 `lib/services/google_places_service.dart`에 있으며, 키가 없으면 호출하지 않고 빈 결과를 돌려줍니다.
+| 키 | 쓰는 곳 | 발급 |
+|---|---|---|
+| `KAKAO_REST_API_KEY` | 장소·블로그 검색, 주차장 찾기, 자동차 길찾기 (코스 추천에 꼭 필요) | [카카오 디벨로퍼스](https://developers.kakao.com) |
+| `KAKAO_NATIVE_APP_KEY` | 카카오 로그인·카카오톡 공유 (안드로이드) | 카카오 디벨로퍼스 |
+| `KAKAO_JS_APP_KEY` | 카카오 로그인·카카오톡 공유 (웹) | 카카오 디벨로퍼스 |
+| `TMAP_APP_KEY` | 도보 경로·길안내 | [SK open API](https://openapi.sk.com) |
+| `GEMINI_API_KEY` | (선택) Gemini API를 직접 부를 때. 없으면 Firebase AI Logic을 씁니다. | [Google AI Studio](https://aistudio.google.com) |
+| `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET` | (선택) 카카오 검색 결과가 없을 때만 씁니다. | [네이버 개발자센터](https://developers.naver.com) |
+| `GOOGLE_PLACES_API_KEY` | (선택) 장소 정보 보완 | Google Cloud에서 Places API (New) 사용 설정 |
 
-## 변경 범위
+- 키가 없으면 그 기능만 빈 결과를 돌려주고 앱은 실행됩니다.
+- 안드로이드 카카오 로그인을 직접 만든 키로 쓰려면 `android/app/src/main/AndroidManifest.xml`의 `kakao<네이티브 앱 키>` 스킴 두 곳도 같은 키로 바꿔야 합니다.
 
-기존 UI 위젯/화면은 수정하지 않았습니다.
+### 빌드 설정 (선택)
 
-추가:
-- `lib/config/api_keys.dart`
-- `lib/services/kakao_local_service.dart`
-- `lib/services/naver_search_service.dart`
-- `lib/services/course_api_service.dart`
-- `lib/screens/api_course_recommend_screen.dart`
-- `API_SETUP.md`
+바꿀 때만 넣습니다. 빈 값으로 넣으면 기본값 대신 빈 값이 쓰입니다.
 
-API 연결을 위한 기존 코드의 최소 변경:
-- `pubspec.yaml`: `http` 의존성 추가
-- `lib/screens/analyzing_screen.dart`: API 추천 화면으로 이동하도록 import/화면 클래스만 변경
+| 이름 | 기본값 | 내용 |
+|---|---|---|
+| `GEMINI_MODEL` | `gemini-3.1-flash-lite` | 코스 기획·선택에 쓰는 모델 |
+| `GEMINI_FREE_MODEL` | `gemini-3.5-flash-lite` | `GEMINI_API_KEY`로 물을 때 쓰는 모델 |
+| `GEMINI_FREE_FIRST` | `false` | `true`면 `GEMINI_API_KEY`를 먼저 씁니다. |
+| `GEMINI_BACKEND` | Gemini Developer API | `agent`면 Agent Platform(구 Vertex AI)을 씁니다. |
 
-기존 `preference_screen.dart`, `option_grid.dart`, `selectable_chip.dart`, `who_with_screen.dart`, `situation_screen.dart`, `avoid_screen.dart`, `course_recommend_screen.dart` 등 UI 파일은 변경하지 않았습니다.
+## 서버 함수 (`functions/`)
+
+비밀 값은 Secret Manager에 넣습니다.
+
+```bash
+firebase functions:secrets:set 이름
+```
+
+| 이름 | 쓰는 곳 |
+|---|---|
+| `KAKAO_REST_API_KEY` | 웹 카카오 로그인, 홈 '요즘 뜨는 곳'의 장소·블로그 검색 |
+| `KAKAO_CLIENT_SECRET` | 웹 카카오 로그인 |
+| `SEOUL_SUBWAY_KEY` | 서울 지하철 실시간 도착 (서울 열린데이터광장) |
+| `BUS_API_KEY` | 서울 버스 도착 정보 (공공데이터포털) |
+| `TAGO_API_KEY` | 서울 밖 버스 도착 정보 (국토교통부 TAGO) |
+| `SEOUL_API_KEY`, `TOUR_API_KEY` | 근처 문화행사 (서울시, 한국관광공사 TourAPI) |
+| `GOOGLE_PLACES_API_KEY` | (선택) '요즘 뜨는 곳' 제보 장소 확인. `none`으로 두면 사람이 확인합니다. |
+
+`functions/.env.course-80961`에는 비밀이 아닌 카카오 앱 ID만 들어 있습니다.

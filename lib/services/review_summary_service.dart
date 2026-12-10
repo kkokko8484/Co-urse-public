@@ -8,6 +8,9 @@ import 'package:http/http.dart' as http;
 import '../config/api_keys.dart';
 import '../models/models.dart';
 import 'gemini_service.dart';
+import 'place_conditions.dart';
+import 'sponsored_posts.dart';
+import '../utils/kst.dart';
 
 /// 블로그 글 하나 (카카오(다음) 블로그 검색 결과)
 class BlogPost {
@@ -33,21 +36,32 @@ class BlogPost {
           '${date!.day.toString().padLeft(2, '0')}';
 }
 
-/// 요약 한 줄: [분위기] 조용하고 테이블 간격이 넓대요 (윤쏘s +2)
+/// 요약 한 줄: 칩 [아늑한 분위기 3] → "조용하고 테이블 간격이 넓대요" (윤쏘s 외 2명)
 class ReviewPoint {
   final String topic;
   final String text;
 
-  /// 아쉬운 점이거나 사용자가 피하고 싶다고 한 주제면 true (빨갛게 표시)
+  /// 칩에 쓰는 짧은 말 (예: 아늑한 분위기, 웨이팅 있음). AI가 안 줬으면 빈 문자열.
+  final String keyword;
+
+  /// 아쉬운 점이거나 사용자가 피하고 싶다고 한 주제면 true (주황 칩으로 표시)
   final bool caution;
   final List<BlogPost> sources;
 
   const ReviewPoint({
     required this.topic,
     required this.text,
+    this.keyword = '',
     required this.caution,
     required this.sources,
   });
+
+  /// 칩 글자: 키워드가 없으면 주제 이름
+  String get label => keyword.isEmpty ? topic : keyword;
+
+  /// 이 말을 한 서로 다른 블로거 수
+  int get writerCount =>
+      sources.map((p) => p.blogName.isEmpty ? p.url : p.blogName).toSet().length;
 }
 
 class ReviewSummary {
@@ -82,16 +96,9 @@ class ReviewSummary {
 class ReviewSummaryService {
   static final Map<String, ReviewSummary?> _cache = {};
 
-  /// 협찬·광고 표시. 검색 결과는 글 앞부분만 주고 표시는 보통 글 아래·이미지 배너에 있어서
-  /// 이 말들로는 일부만 걸러진다. 그래서 [_honestWords]가 있는 글을 앞에 두고, AI에게도 홍보 글은 근거로 덜 쓰게 한다.
-  static const _adWords = [
-    '협찬', '제공받아', '제공 받아', '제공받았', '제공 받았', '원고료', '체험단', '소정의', '업체로부터',
-    '광고', '서포터즈', '지원받아', '지원 받아', '지원받았', '무상으로', '초대받아', '초청받아',
-    // 체험단·리뷰 플랫폼 이름 (글 첫머리에 배너 문구로 들어가는 경우)
-    // (가게 이름·지역 해시태그와 겹치는 짧은 이름은 넣지 않는다. 예: '강남맛집'은 일반 글에도 흔하다)
-    '슈퍼멤버스', '레뷰', '리뷰노트', '강남맛집체험단', '디너의여왕', '체리뷰',
-    '모두의블로그', '서울오빠', '포블로그', '놀러와체험단', '구구다스', '리뷰플레이스',
-  ];
+  // 협찬·광고 표시는 [SponsoredPosts]에 있다 ('요즘 인기' 블로그 글 수에서도 같이 뺀다).
+  // 검색 결과는 글 앞부분만 주고 표시는 보통 글 아래·이미지 배너에 있어서 일부만 걸러진다.
+  // 그래서 [_honestWords]가 있는 글을 앞에 두고, AI에게도 홍보 글은 근거로 덜 쓰게 한다.
 
   /// 직접 사서 쓴 글이라는 표시 (협찬 아닐 가능성이 높아 앞에 둔다)
   static const _honestWords = ['내돈내산', '내 돈 내 산', '재방문', '또 방문', '자주 가는', '단골', '솔직후기', '솔직 후기'];
@@ -110,7 +117,28 @@ class ReviewSummaryService {
     '예약': '예약',
     '사진': '포토존',
     '소요시간': '소요시간',
+    // 2026-12-03 칸별 자리 조건으로 더한 주제
+    '콘센트': '콘센트',
+    '주차': '주차',
+    '화장실': '화장실',
   };
+
+  /// 칸별 자리 조건 → 먼저 볼 주제 (2026-12-03 설문 바꾸기 3단계: 분위기 대신)
+  static const _conditionTopics = {
+    '단체석': '좌석',
+    '룸': '좌석',
+    '넓은 자리': '좌석',
+    '콘센트·카공': '콘센트',
+    '디저트 맛집': '맛',
+    '왁자지껄': '분위기',
+    '조용한 바': '분위기',
+    '주차': '주차',
+    '매장 안 화장실': '화장실',
+  };
+
+  /// 공통 자리 조건(주차·매장 안 화장실)에서 온 주제. 주제 목록 맨 뒤에 둔다: 블로그를 이 말로 찾거나
+  /// 요약을 이 얘기로 시작하지 않게 (2026-12-07 사용자 의견: 장소마다 AI 요약이 화장실 얘기만 나왔다)
+  static const _minorTopics = {'주차', '화장실'};
 
   static const _avoidTopics = {
     '웨이팅이 긴 곳': '웨이팅',
@@ -135,7 +163,7 @@ class ReviewSummaryService {
 
     // 실패(검색·AI 오류, 시간 초과)는 저장하지 않고 화면에 알려서 다시 시도할 수 있게 한다.
     try {
-      final focus = _focusTopics(ctx, stop.category);
+      final focus = focusTopics(ctx, stop.category);
       final posts = await _collectPosts(stop, focus);
       debugPrint('후기 요약 (${stop.name}): 걸러낸 뒤 글 ${posts.length}개, 주제 $focus');
       final summary = posts.length < 3 ? null : await _summarize(stop, ctx, focus, posts);
@@ -147,7 +175,7 @@ class ReviewSummaryService {
     }
   }
 
-  /// 모임 코스면 모두의 설문 답(피할 것, 분위기)을 합친다.
+  /// 모임 코스면 모두의 설문 답(피할 것, 자리 조건)을 합친다.
   Future<ReviewContext> _withGroupAnswers(ReviewContext ctx) async {
     final id = ctx.groupSessionId;
     if (id == null) return ctx;
@@ -157,16 +185,16 @@ class ReviewSummaryService {
           .where('sessionId', isEqualTo: id)
           .get();
       final avoid = {...ctx.avoidFactors};
-      final moods = {...ctx.moods};
+      final conditions = {...ctx.conditions};
       for (final doc in snapshot.docs) {
         final data = doc.data();
         avoid.addAll((data['avoidFactors'] as List? ?? const []).map((e) => e.toString()));
-        moods.addAll((data['moods'] as List? ?? const []).map((e) => e.toString()));
+        conditions.addAll((data['conditions'] as List? ?? const []).map((e) => e.toString()));
       }
       return ReviewContext(
         withWhom: ctx.withWhom,
         situation: ctx.situation,
-        moods: moods.toList(),
+        conditions: conditions.toList(),
         priorities: ctx.priorities,
         avoidFactors: avoid.toList(),
         groupSessionId: id,
@@ -177,8 +205,11 @@ class ReviewSummaryService {
     }
   }
 
-  /// 설문 답으로 먼저 볼 주제를 정한다. 피하고 싶다고 한 주제가 가장 앞.
-  static List<String> _focusTopics(ReviewContext ctx, String category) {
+  /// 상황 라벨에서 상황 이름만 (메모가 괄호로 붙어 있으면 괄호 앞). 예: "생일 (엄마)" → "생일", null → ""
+  static String situationKind(String? label) => (label ?? '').split('(').first.trim();
+
+  /// 설문 답으로 먼저 볼 주제를 정한다. 피하고 싶다고 한 주제가 가장 앞, 공통 조건(주차·화장실)은 가장 뒤.
+  static List<String> focusTopics(ReviewContext ctx, String category) {
     final topics = <String>[];
     void add(String t) {
       if (!topics.contains(t)) topics.add(t);
@@ -187,6 +218,17 @@ class ReviewSummaryService {
     for (final a in ctx.avoidFactors) {
       final t = _avoidTopics[a];
       if (t != null) add(t);
+    }
+    // 고른 자리 조건 (이 장소 칸의 조건과 식사·카페·술집 공통 조건). 공통 조건 주제는 맨 뒤에 붙인다 ([_minorTopics])
+    final minor = <String>[];
+    for (final label in PlaceConditions.labelsFor(ctx.conditions, category == '디저트' ? '카페' : category)) {
+      final t = _conditionTopics[label];
+      if (t == null) continue;
+      if (_minorTopics.contains(t)) {
+        minor.add(t);
+      } else {
+        add(t);
+      }
     }
     for (final w in ctx.withWhom) {
       switch (w) {
@@ -205,15 +247,13 @@ class ReviewSummaryService {
           add('좌석');
       }
     }
-    final situation = ctx.situation ?? '';
-    if (['기념일', '생일', '특별한 날'].contains(situation)) {
+    // 2026-11-24 버그 점검: 상황에 메모가 붙어 와도("생일 (엄마)", "기타 (동호회 정모)") 괄호 앞 상황 이름으로 본다
+    final situation = situationKind(ctx.situation);
+    // 2026-12-03 상황 목록을 바꿔 축하할 날로 합쳤다 (예전에 저장한 일정은 생일·기념일·특별한 날 그대로 올 수 있다)
+    if (['축하할 날', '기념일', '생일', '특별한 날'].contains(situation)) {
       add('분위기');
       add('예약');
       add('사진');
-    }
-    for (final m in ctx.moods) {
-      if (m == '조용한' || m == '아늑한' || m == '고급스러운') add('분위기');
-      if (m == '힙한') add('사진');
     }
     for (final p in ctx.priorities) {
       switch (p) {
@@ -240,14 +280,15 @@ class ReviewSummaryService {
     for (final t in ['분위기', '웨이팅', '좌석', '추천']) {
       add(t);
     }
+    minor.forEach(add);
     return topics;
   }
 
-  /// 화면 위쪽 태그: 누구와, 분위기, 피할 것 중 앞의 몇 개
+  /// 화면 위쪽 태그: 누구와, 칸 자리 조건(공통 조건인 주차·화장실은 태그로 쓰지 않는다), 피할 것 중 앞의 몇 개
   static List<String> _tags(ReviewContext ctx) => [
         ...ctx.withWhom.take(1).map((w) => w == '단체 모임' ? '모임' : w),
         if (ctx.situation != null && ctx.situation != '기타') ctx.situation!,
-        ...ctx.moods.take(1),
+        ...ctx.conditions.where((v) => PlaceConditions.slotOf(v) != null).take(1).map(PlaceConditions.labelOf),
         ...ctx.avoidFactors.take(2).map((a) => _avoidLabels[a] ?? a),
       ];
 
@@ -277,15 +318,26 @@ class ReviewSummaryService {
     String norm(String s) => s.replaceAll(RegExp(r'\s'), '').toLowerCase();
     final name = norm(stop.name);
     final firstWord = norm(stop.name.split(' ').first);
-    final yearAgo = DateTime.now().subtract(const Duration(days: 365));
+    final yearAgo = Kst.now().subtract(const Duration(days: 365));
+    final halfYearAgo = Kst.now().subtract(const Duration(days: 183));
 
-    final posts = byUrl.values.where((p) {
-      final text = norm('${p.title} ${p.contents}');
-      final sameShop = text.contains(name) || (firstWord.length >= 2 && text.contains(firstWord));
+    // 그 가게에 대한 글: 제목에 이름이 있거나, 미리보기에 이름이 두 번 이상 (2026-11-25 사용 테스트 S14:
+    // 다른 가게 후기에 "근처에 뚝섬미술관…"처럼 이름만 지나간 글이 섞였다)
+    bool about(BlogPost p) {
+      final title = norm(p.title);
+      if (title.contains(name) || (firstWord.length >= 2 && title.contains(firstWord))) return true;
+      final body = norm(p.contents);
+      return name.allMatches(body).length >= 2 || (firstWord.length >= 2 && firstWord.allMatches(body).length >= 2);
+    }
+
+    var posts = byUrl.values.where((p) {
       final recent = p.date == null || p.date!.isAfter(yearAgo);
-      final ad = _adWords.any((w) => '${p.title} ${p.contents}'.contains(w));
-      return sameShop && recent && !ad;
+      final ad = SponsoredPosts.looksSponsored('${p.title} ${p.contents}');
+      return about(p) && recent && !ad;
     }).toList();
+    // 최근 6개월 글이 4개 이상이면 그 글만 쓴다 (끝난 전시·바뀐 메뉴 얘기가 요약에 섞이지 않게, S14)
+    final fresh = posts.where((p) => p.date != null && p.date!.isAfter(halfYearAgo)).toList();
+    if (fresh.length >= 4) posts = fresh;
 
     // 직접 사서 쓴 글(내돈내산·재방문) 먼저, 그다음 동네 이름이 들어간 글, 그다음 최신 순
     bool honest(BlogPost p) => _honestWords.any('${p.title} ${p.contents}'.contains);
@@ -306,10 +358,11 @@ class ReviewSummaryService {
     final uri = Uri.parse('https://dapi.kakao.com/v2/search/blog').replace(
       queryParameters: {'query': query, 'size': '20', 'sort': 'accuracy'},
     );
+    // 2026-11-24 버그 점검 H11: 시간 제한 (넘으면 예외로 부르는 쪽의 오류 처리를 탄다)
     final response = await http.get(
       uri,
       headers: {'Authorization': 'KakaoAK ${ApiKeys.kakaoRestApiKey}'},
-    );
+    ).timeout(const Duration(seconds: 10));
     if (response.statusCode != 200) {
       throw Exception('Kakao blog search error: ${response.statusCode}');
     }
@@ -334,7 +387,7 @@ class ReviewSummaryService {
           contents: clean(d['contents']?.toString() ?? ''),
           url: d['url']?.toString() ?? '',
           blogName: clean(d['blogname']?.toString() ?? ''),
-          date: DateTime.tryParse(d['datetime']?.toString() ?? '')?.toLocal(),
+          date: Kst.tryParse(d['datetime']?.toString()),
         ),
     ].where((p) => p.url.isNotEmpty).toList();
   }
@@ -350,7 +403,8 @@ class ReviewSummaryService {
       'points': Schema.array(
         items: Schema.object(properties: {
           'topic': Schema.enumString(enumValues: topics),
-          'text': Schema.string(description: '전해 듣는 말투 한 문장, 40자 이내'),
+          'keyword': Schema.string(description: '이 내용을 줄인 칩 글자, 8자 안팎 (예: 아늑한 분위기, 웨이팅 있음)'),
+          'text': Schema.string(description: '전해 듣는 말투 한 문장, 30자 이내'),
           'caution': Schema.boolean(description: '아쉬운 점이면 true'),
           'sources': Schema.array(items: Schema.integer(), description: '근거 글 번호'),
         }),
@@ -363,7 +417,7 @@ class ReviewSummaryService {
 약속: ${[
       if (ctx.withWhom.isNotEmpty) '누구와 ${ctx.withWhom.join(', ')}',
       if (ctx.situation != null) '상황 ${ctx.situation}',
-      if (ctx.moods.isNotEmpty) '원하는 분위기 ${ctx.moods.join(', ')}',
+      if (ctx.conditions.isNotEmpty) '자리 조건 ${PlaceConditions.describeShown(ctx.conditions)}',
       if (ctx.avoidFactors.isNotEmpty) '피하고 싶은 것 ${ctx.avoidFactors.join(', ')}',
     ].join(' / ')}
 볼 주제 (앞일수록 중요): ${topics.join(', ')}
@@ -378,7 +432,10 @@ ${[for (var i = 0; i < posts.length; i++) '[${i + 1}] ${posts[i].blogName} / ${p
   주소·전화·영업시간을 나열하고 칭찬만 하는 홍보 같은 글은 근거로 덜 믿고, "내돈내산"·"재방문"이라고 쓴 글과 아쉬운 점도 함께 쓴 글을 더 믿어.
   홍보 같은 글끼리만 같은 말을 하면 그 내용은 쓰지 마.
 - 아쉬운 점(웨이팅, 좁음, 시끄러움 등)이 있으면 꼭 넣고 caution을 true로.
-- "~래요", "~라는 말이 많아요"처럼 전해 듣는 말투로. 가격 숫자와 영업시간은 쓰지 마.
+- 전시·팝업·계절 메뉴처럼 기간이 있는 내용은 최근 3개월 안의 글에서 나온 것만 써 (끝난 전시를 지금 얘기처럼 쓰지 마).
+- text는 "~래요", "~라는 말이 많아요"처럼 전해 듣는 말투로, 30자 이내 한 문장. 가격 숫자와 영업시간은 쓰지 마.
+- keyword는 text를 줄인 8자 안팎의 짧은 말 (예: "아늑한 분위기", "가성비 좋음", "웨이팅 있음", "좌석 좁음").
+  화면에 칩으로 보여 주니 문장으로 쓰지 말고, 줄마다 서로 다르게.
 - 최대 4줄. 근거가 부족한 주제는 빼.
 ''';
 
@@ -401,6 +458,8 @@ ${[for (var i = 0; i < posts.length; i++) '[${i + 1}] ${posts[i].blogName} / ${p
       final topic = item['topic']?.toString() ?? '';
       final text = item['text']?.toString().trim() ?? '';
       if (!topics.contains(topic) || text.isEmpty) continue;
+      // 칩에 안 들어갈 만큼 길면 주제 이름으로 대신한다.
+      final keyword = item['keyword']?.toString().trim() ?? '';
 
       // 근거 확인: 실제 있는 글, 서로 다른 블로거 2명 이상
       final sources = <BlogPost>[];
@@ -416,6 +475,7 @@ ${[for (var i = 0; i < posts.length; i++) '[${i + 1}] ${posts[i].blogName} / ${p
       points.add(ReviewPoint(
         topic: topic,
         text: text,
+        keyword: keyword.length > 12 ? '' : keyword,
         caution: item['caution'] == true || avoidTopics.contains(topic),
         sources: sources,
       ));

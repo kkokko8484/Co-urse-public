@@ -1,0 +1,1969 @@
+[
+ {
+  "id": "D01",
+  "desc": "3명 · 시연 기본: 겹치는 한식·전시",
+  "location": {
+   "name": "합정역",
+   "x": 126.9139,
+   "y": 37.5495
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "양식"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "일식"
+     ],
+     "activities": [
+      "방탈출"
+     ],
+     "conditions": [
+      "카페:콘센트·카공"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "전시·미술관",
+      "소품샵"
+     ],
+     "conditions": [
+      "카페:넓은 자리"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D02",
+  "desc": "3명 · 생일(주인공 서연)·축하할 날",
+  "location": {
+   "name": "성수역",
+   "x": 127.0557,
+   "y": 37.5446
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "축하할 날",
+  "slots": [],
+  "walk": 15,
+  "honoree": "c",
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "방탈출"
+     ],
+     "conditions": [],
+     "budget": "2~3만원",
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "activities": [
+      "보드게임"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "향수",
+      "반지"
+     ],
+     "conditions": [
+      "식사:룸",
+      "카페:디저트 맛집"
+     ],
+     "budget": "3~5만원",
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D03",
+  "desc": "2명 · 연인 같은 데이트",
+  "location": {
+   "name": "홍대입구역",
+   "x": 126.9237,
+   "y": 37.5563
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "지훈",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "activities": [
+      "셀프사진관"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "하은",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식",
+      "아시아"
+     ],
+     "activities": [
+      "소품샵",
+      "셀프사진관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D04",
+  "desc": "4명 · 오랜만의 만남, 식사·카페·술집",
+  "location": {
+   "name": "강남역",
+   "x": 127.0276,
+   "y": 37.4979
+  },
+  "date": "2026-12-12",
+  "start": "18:30",
+  "hours": 4,
+  "situation": "오랜만의 만남",
+  "slots": [
+   "식사",
+   "카페",
+   "술집"
+  ],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "도윤",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [],
+     "conditions": [
+      "식사:단체석"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "수아",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "activities": [],
+     "conditions": [
+      "술집:조용한 바"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "시우",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "d",
+    "nick": "예린",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "양식"
+     ],
+     "activities": [],
+     "conditions": [
+      "카페:넓은 자리"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D05",
+  "desc": "3명 · 신나게 놀기(놀이 아무거나)",
+  "location": {
+   "name": "건대입구역",
+   "x": 127.0703,
+   "y": 37.5404
+  },
+  "date": "2026-12-12",
+  "start": "15:00",
+  "hours": 4,
+  "situation": "신나게 놀기",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "현우",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "분식",
+      "한식"
+     ],
+     "activities": [
+      "놀이"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "지아",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "노래방",
+      "오락실"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "태민",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "중식",
+      "분식"
+     ],
+     "activities": [
+      "볼링"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D06",
+  "desc": "3명 · 여유롭게 쉬기·동네 카페",
+  "location": {
+   "name": "망원역",
+   "x": 126.9105,
+   "y": 37.556
+  },
+  "date": "2026-12-12",
+  "start": "13:00",
+  "hours": 4,
+  "situation": "여유롭게 쉬기",
+  "slots": [],
+  "walk": 20,
+  "honoree": null,
+  "cafeKind": "동네",
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "유나",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식",
+      "샐러드"
+     ],
+     "activities": [
+      "산책·명소"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "도현",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "서점"
+     ],
+     "conditions": [
+      "카페:콘센트·카공"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "소율",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "아시아"
+     ],
+     "activities": [
+      "산책·명소"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D07",
+  "desc": "3명 · 음식·활동 전혀 안 겹침",
+  "location": {
+   "name": "홍대입구역",
+   "x": 126.9237,
+   "y": 37.5563
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [
+      "카페:넓은 자리"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "방탈출"
+     ],
+     "conditions": [
+      "카페:콘센트·카공"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "도자기"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D08",
+  "desc": "3명 · 안 겹침 + 카페 조건 없음",
+  "location": {
+   "name": "잠실역",
+   "x": 127.1,
+   "y": 37.5133
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "도윤",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "중식"
+     ],
+     "activities": [
+      "보드게임"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "수아",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "분식"
+     ],
+     "activities": [
+      "소품샵"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "시우",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "아시아"
+     ],
+     "activities": [
+      "셀프사진관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D09",
+  "desc": "4명 · 넷 다 다른 음식·활동",
+  "location": {
+   "name": "신촌역",
+   "x": 126.9368,
+   "y": 37.5551
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "현우",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "노래방"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "지아",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "태민",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "서점"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "d",
+    "nick": "하린",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "샐러드"
+     ],
+     "activities": [
+      "향수"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D10",
+  "desc": "3명 · 안 겹침 + 주인공(준호)",
+  "location": {
+   "name": "성수역",
+   "x": 127.0557,
+   "y": 37.5446
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "축하할 날",
+  "slots": [],
+  "walk": 15,
+  "honoree": "b",
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "방탈출"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "도자기"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D11",
+  "desc": "3명 · 알레르기(갑각류·조금도 안 됨)+매운 음식",
+  "location": {
+   "name": "을지로3가역",
+   "x": 126.99254,
+   "y": 37.56636
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "유나",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "아시아"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [
+      "갑각류"
+     ],
+     "strict": true
+    }
+   },
+   {
+    "id": "b",
+    "nick": "도현",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "activities": [
+      "보드게임"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [
+      "매운 음식"
+     ],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "소율",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "갤러리"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D12",
+  "desc": "3명 · 예산 다름 (1~2만원 vs 5만원~)",
+  "location": {
+   "name": "강남역",
+   "x": 127.0276,
+   "y": 37.4979
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "지훈",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식",
+      "일식"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": "5만원~",
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "하은",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "분식",
+      "한식"
+     ],
+     "activities": [
+      "보드게임"
+     ],
+     "conditions": [],
+     "budget": "1~2만원",
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "민수",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "방탈출"
+     ],
+     "conditions": [],
+     "budget": "2~3만원",
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D13",
+  "desc": "3명 · 술자리 피함 + 시끄러운 곳 피함",
+  "location": {
+   "name": "종로3가역",
+   "x": 126.9918,
+   "y": 37.5714
+  },
+  "date": "2026-12-12",
+  "start": "17:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "서준",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "산책·명소"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [
+      "술자리",
+      "시끄러운 곳"
+     ],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "채원",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "지호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "노래방"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D14",
+  "desc": "3명 · 웨이팅 싫음·평일 저녁",
+  "location": {
+   "name": "성수역",
+   "x": 127.0557,
+   "y": 37.5446
+  },
+  "date": "2026-12-10",
+  "start": "19:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "예준",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "소품샵"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [
+      "웨이팅이 긴 곳"
+     ],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "다은",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "구경·쇼핑"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [
+      "웨이팅이 긴 곳"
+     ],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "은우",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D15",
+  "desc": "3명 · 회·날것·해산물 못 먹음 + 일식 좋아함 충돌",
+  "location": {
+   "name": "합정역",
+   "x": 126.9139,
+   "y": 37.5495
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "지민",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "셀프사진관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "유진",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "일식"
+     ],
+     "activities": [
+      "소품샵"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [
+      "회·날것",
+      "해산물"
+     ],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "하준",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "보드게임"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D16",
+  "desc": "3명 · 아무것도 안 고른 사람 섞임",
+  "location": {
+   "name": "신촌역",
+   "x": 126.9368,
+   "y": 37.5551
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "서윤",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "방탈출"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "민재",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [],
+     "activities": [],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "지우",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D17",
+  "desc": "3명 · 식사만+활동 (카페 없음)",
+  "location": {
+   "name": "혜화역",
+   "x": 127.0019,
+   "y": 37.5822
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [
+   "식사",
+   "활동"
+  ],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "나연",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "건우",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "중식"
+     ],
+     "activities": [
+      "보드게임"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "수빈",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "방탈출"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D18",
+  "desc": "3명 · 대중교통 20분, 식사·카페·활동",
+  "location": {
+   "name": "을지로3가역",
+   "x": 126.99254,
+   "y": 37.56636
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "transit",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "미디어아트"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "클라이밍"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "향수"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D19",
+  "desc": "3명 · 점심 약속 12시",
+  "location": {
+   "name": "종로3가역",
+   "x": 126.9918,
+   "y": 37.5714
+  },
+  "date": "2026-12-12",
+  "start": "12:00",
+  "hours": 4,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "도윤",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "박물관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "수아",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "분식"
+     ],
+     "activities": [
+      "산책·명소"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "시우",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "중식"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D20",
+  "desc": "3명 · 밤 늦게 21시 2시간",
+  "location": {
+   "name": "홍대입구역",
+   "x": 126.9237,
+   "y": 37.5563
+  },
+  "date": "2026-12-12",
+  "start": "21:00",
+  "hours": 2,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "현우",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "노래방"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "지아",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "보드게임"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "태민",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "오락실"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D21",
+  "desc": "3명 · 식사·카페·활동·술집 4칸",
+  "location": {
+   "name": "건대입구역",
+   "x": 127.0703,
+   "y": 37.5404
+  },
+  "date": "2026-12-12",
+  "start": "16:00",
+  "hours": 6,
+  "situation": "평소처럼 편하게",
+  "slots": [
+   "식사",
+   "카페",
+   "활동",
+   "술집"
+  ],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "예린",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "볼링"
+     ],
+     "conditions": [
+      "술집:왁자지껄"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "시우",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "중식"
+     ],
+     "activities": [
+      "노래방"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "하린",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "보드게임"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D22",
+  "desc": "2명 · 둘이 완전히 다름",
+  "location": {
+   "name": "이태원역",
+   "x": 126.9945,
+   "y": 37.5345
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "지훈",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "갤러리"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": "5만원~",
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "하은",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "분식"
+     ],
+     "activities": [
+      "노래방"
+     ],
+     "conditions": [],
+     "budget": "1~2만원",
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D23",
+  "desc": "4명 · 가족 같은 모임(주차·화장실)",
+  "location": {
+   "name": "잠실역",
+   "x": 127.1,
+   "y": 37.5133
+  },
+  "date": "2026-12-12",
+  "start": "12:00",
+  "hours": 4,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "car",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "아빠",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "산책·명소"
+     ],
+     "conditions": [
+      "주차",
+      "매장 안 화장실"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "엄마",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [
+      "매장 안 화장실"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "딸",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "소품샵"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "d",
+    "nick": "아들",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "오락실"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ },
+ {
+  "id": "D24",
+  "desc": "3명 · 메모로 먹고 싶은 것(마라탕)",
+  "location": {
+   "name": "건대입구역",
+   "x": 127.0703,
+   "y": 37.5404
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "서준",
+    "host": true,
+    "note": "마라탕 먹고 싶어요",
+    "prefs": {
+     "foods": [
+      "중식"
+     ],
+     "activities": [
+      "방탈출"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "채원",
+    "host": false,
+    "note": "오이 못 먹어요",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "보드게임"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "지호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "분식"
+     ],
+     "activities": [
+      "노래방"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ]
+ }
+]

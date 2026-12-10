@@ -1,0 +1,22 @@
+{
+  "raw_rows": 2535,
+  "merged_places": 1990,
+  "representative": 232,
+  "stations": 308,
+  "walk_10_m": 515,
+  "walk_20_m": 1031,
+  "stations_with_famous_20": {
+    "1": "52%",
+    "3": "20%",
+    "5": "15%"
+  },
+  "stations_with_listed_20": {
+    "1": "98%",
+    "3": "92%",
+    "5": "78%"
+  },
+  "median_famous_20": 1.0,
+  "median_listed_20": 9.0,
+  "stations_without_famous_20": 148,
+  "stations_without_any_20": 5
+}

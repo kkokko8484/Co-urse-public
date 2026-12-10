@@ -45,5 +45,16 @@ app.*.map.json
 /android/app/release
 
 
-# API Ű (dart_defines.example.json�� �����ؼ� �����)
+# Firebase 서버 함수
+functions/node_modules/
+firebase-debug.log
+
+# 파이썬 분석 (analysis/). AI Hub 원본 데이터는 저장소 밖에 둔다.
+analysis/.venv/
+__pycache__/
+
+# Firebase 배포 캐시 (firebase deploy가 만든다)
+.firebase/
+
+# API 키 (dart_defines.example.json을 복사해서 만든다)
 dart_defines.json

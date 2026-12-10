@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 푸시 알림 아이콘 색 (앱 주황, lib/app_colors.dart AppColors.primary) -->
+    <color name="notification_color">#FF7A29</color>
+	<color name="ic_launcher_background">#FF7A29</color>
+</resources>

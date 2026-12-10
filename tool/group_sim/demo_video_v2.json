@@ -1,0 +1,680 @@
+[
+ {
+  "id": "W1",
+  "desc": "종로3가역 3호선 · 칸 순위(각자 1순위 다르게) · 유진 양보 요청",
+  "location": {
+   "name": "종로3가역 3호선",
+   "x": 126.9918757981544,
+   "y": 37.571563287751246
+  },
+  "date": "2026-12-12",
+  "start": "12:00",
+  "hours": 4,
+  "situation": "축하할 날",
+  "slots": [],
+  "walk": 15,
+  "honoree": "b",
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "도윤",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "일식",
+      "한식"
+     ],
+     "activities": [
+      "방탈출",
+      "노래방"
+     ],
+     "slotRanks": [
+      "식사",
+      "활동",
+      "카페"
+     ]
+    }
+   },
+   {
+    "id": "b",
+    "nick": "하린",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "activities": [
+      "방탈출",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "카페",
+      "활동",
+      "식사"
+     ]
+    }
+   },
+   {
+    "id": "c",
+    "nick": "유진",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [],
+     "budget": null,
+     "avoid": [
+      "시끄러운 곳"
+     ],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "양식",
+      "아시아"
+     ],
+     "activities": [
+      "전시·미술관",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "활동",
+      "식사",
+      "카페"
+     ]
+    }
+   }
+  ],
+  "requests": [
+   {
+    "user": "a",
+    "text": "점심은 돈가스로 바꾸고 싶어요"
+   },
+   {
+    "user": "c",
+    "text": "돈가스 좋아요. 하린이 생일이니까 활동은 방탈출도 괜찮아요"
+   }
+  ]
+ },
+ {
+  "id": "W2",
+  "desc": "성수역 2호선 · 칸 순위(각자 1순위 다르게) · 유진 양보 요청",
+  "location": {
+   "name": "성수역 2호선",
+   "x": 127.056066999327,
+   "y": 37.5445888153751
+  },
+  "date": "2026-12-12",
+  "start": "12:00",
+  "hours": 4,
+  "situation": "축하할 날",
+  "slots": [],
+  "walk": 15,
+  "honoree": "b",
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "도윤",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "일식",
+      "한식"
+     ],
+     "activities": [
+      "방탈출",
+      "노래방"
+     ],
+     "slotRanks": [
+      "식사",
+      "활동",
+      "카페"
+     ]
+    }
+   },
+   {
+    "id": "b",
+    "nick": "하린",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "activities": [
+      "방탈출",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "카페",
+      "활동",
+      "식사"
+     ]
+    }
+   },
+   {
+    "id": "c",
+    "nick": "유진",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [],
+     "budget": null,
+     "avoid": [
+      "시끄러운 곳"
+     ],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "양식",
+      "아시아"
+     ],
+     "activities": [
+      "전시·미술관",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "활동",
+      "식사",
+      "카페"
+     ]
+    }
+   }
+  ],
+  "requests": [
+   {
+    "user": "a",
+    "text": "점심은 돈가스로 바꾸고 싶어요"
+   },
+   {
+    "user": "c",
+    "text": "돈가스 좋아요. 하린이 생일이니까 활동은 방탈출도 괜찮아요"
+   }
+  ]
+ },
+ {
+  "id": "W3",
+  "desc": "홍대입구역 2호선 · 칸 순위(각자 1순위 다르게) · 유진 양보 요청",
+  "location": {
+   "name": "홍대입구역 2호선",
+   "x": 126.923778562273,
+   "y": 37.5568707448873
+  },
+  "date": "2026-12-12",
+  "start": "12:00",
+  "hours": 4,
+  "situation": "축하할 날",
+  "slots": [],
+  "walk": 15,
+  "honoree": "b",
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "도윤",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "일식",
+      "한식"
+     ],
+     "activities": [
+      "방탈출",
+      "노래방"
+     ],
+     "slotRanks": [
+      "식사",
+      "활동",
+      "카페"
+     ]
+    }
+   },
+   {
+    "id": "b",
+    "nick": "하린",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "activities": [
+      "방탈출",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "카페",
+      "활동",
+      "식사"
+     ]
+    }
+   },
+   {
+    "id": "c",
+    "nick": "유진",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [],
+     "budget": null,
+     "avoid": [
+      "시끄러운 곳"
+     ],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "양식",
+      "아시아"
+     ],
+     "activities": [
+      "전시·미술관",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "활동",
+      "식사",
+      "카페"
+     ]
+    }
+   }
+  ],
+  "requests": [
+   {
+    "user": "a",
+    "text": "점심은 돈가스로 바꾸고 싶어요"
+   },
+   {
+    "user": "c",
+    "text": "돈가스 좋아요. 하린이 생일이니까 활동은 방탈출도 괜찮아요"
+   }
+  ]
+ },
+ {
+  "id": "W4",
+  "desc": "안국역 3호선 · 칸 순위(각자 1순위 다르게) · 유진 양보 요청",
+  "location": {
+   "name": "안국역 3호선",
+   "x": 126.98542143228659,
+   "y": 37.57650192060523
+  },
+  "date": "2026-12-12",
+  "start": "12:00",
+  "hours": 4,
+  "situation": "축하할 날",
+  "slots": [],
+  "walk": 15,
+  "honoree": "b",
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "도윤",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "일식",
+      "한식"
+     ],
+     "activities": [
+      "방탈출",
+      "노래방"
+     ],
+     "slotRanks": [
+      "식사",
+      "활동",
+      "카페"
+     ]
+    }
+   },
+   {
+    "id": "b",
+    "nick": "하린",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "activities": [
+      "방탈출",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "카페",
+      "활동",
+      "식사"
+     ]
+    }
+   },
+   {
+    "id": "c",
+    "nick": "유진",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [],
+     "budget": null,
+     "avoid": [
+      "시끄러운 곳"
+     ],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "양식",
+      "아시아"
+     ],
+     "activities": [
+      "전시·미술관",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "활동",
+      "식사",
+      "카페"
+     ]
+    }
+   }
+  ],
+  "requests": [
+   {
+    "user": "a",
+    "text": "점심은 돈가스로 바꾸고 싶어요"
+   },
+   {
+    "user": "c",
+    "text": "돈가스 좋아요. 하린이 생일이니까 활동은 방탈출도 괜찮아요"
+   }
+  ]
+ },
+ {
+  "id": "W5",
+  "desc": "을지로3가역 2호선 · 칸 순위(각자 1순위 다르게) · 유진 양보 요청",
+  "location": {
+   "name": "을지로3가역 2호선",
+   "x": 126.99098443539428,
+   "y": 37.56629149790628
+  },
+  "date": "2026-12-12",
+  "start": "12:00",
+  "hours": 4,
+  "situation": "축하할 날",
+  "slots": [],
+  "walk": 15,
+  "honoree": "b",
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "도윤",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "일식",
+      "한식"
+     ],
+     "activities": [
+      "방탈출",
+      "노래방"
+     ],
+     "slotRanks": [
+      "식사",
+      "활동",
+      "카페"
+     ]
+    }
+   },
+   {
+    "id": "b",
+    "nick": "하린",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "activities": [
+      "방탈출",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "카페",
+      "활동",
+      "식사"
+     ]
+    }
+   },
+   {
+    "id": "c",
+    "nick": "유진",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [],
+     "budget": null,
+     "avoid": [
+      "시끄러운 곳"
+     ],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "양식",
+      "아시아"
+     ],
+     "activities": [
+      "전시·미술관",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "활동",
+      "식사",
+      "카페"
+     ]
+    }
+   }
+  ],
+  "requests": [
+   {
+    "user": "a",
+    "text": "점심은 돈가스로 바꾸고 싶어요"
+   },
+   {
+    "user": "c",
+    "text": "돈가스 좋아요. 하린이 생일이니까 활동은 방탈출도 괜찮아요"
+   }
+  ]
+ },
+ {
+  "id": "Q1",
+  "desc": "종로3가역 3호선 · 처음부터 방탈출 나오게(유진 활동 3순위) · 유진 소품샵 요청",
+  "location": {
+   "name": "종로3가역 3호선",
+   "x": 126.9918757981544,
+   "y": 37.571563287751246
+  },
+  "date": "2026-12-12",
+  "start": "12:00",
+  "hours": 4,
+  "situation": "축하할 날",
+  "slots": [],
+  "walk": 15,
+  "honoree": "b",
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "도윤",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "한식",
+      "일식"
+     ],
+     "activities": [
+      "방탈출",
+      "노래방"
+     ],
+     "slotRanks": [
+      "활동",
+      "식사",
+      "카페"
+     ]
+    }
+   },
+   {
+    "id": "b",
+    "nick": "하린",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "activities": [
+      "방탈출",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "카페",
+      "활동",
+      "식사"
+     ]
+    }
+   },
+   {
+    "id": "c",
+    "nick": "유진",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false,
+     "foods": [
+      "양식",
+      "일식"
+     ],
+     "activities": [
+      "전시·미술관",
+      "소품샵"
+     ],
+     "slotRanks": [
+      "식사",
+      "카페",
+      "활동"
+     ]
+    }
+   }
+  ],
+  "requests": [
+   {
+    "user": "a",
+    "text": "점심은 돈가스로 바꾸고 싶어요"
+   },
+   {
+    "user": "c",
+    "text": "돈가스 좋아요. 활동은 소품샵 가고 싶어요"
+   }
+  ]
+ }
+]

@@ -45,7 +45,11 @@ class DefaultFirebaseOptions {
     appId: '1:743864649990:web:cd5e4d7df0e1c28eb67687',
     messagingSenderId: '743864649990',
     projectId: 'course-80961',
-    authDomain: 'course-80961.firebaseapp.com',
+    // 2026-12-09: 앱이 올라간 주소(web.app)와 같게. 폰 브라우저의 구글 로그인은 이 탭에서 구글 로그인 화면에 다녀오는데
+    // (services/google_web_login.dart), 사파리는 다른 주소(firebaseapp.com)의 저장소를 막아서 돌아온 앱이 결과를 못 받는다.
+    // Google Cloud OAuth 웹 클라이언트에 https://course-80961.web.app/__/auth/handler를 리디렉션 URI로 넣어 두었다.
+    // flutterfire configure로 이 파일을 다시 만들면 이 줄을 다시 web.app으로 바꿔야 한다.
+    authDomain: 'course-80961.web.app',
     storageBucket: 'course-80961.firebasestorage.app',
     measurementId: 'G-Z15TXCC78J',
   );

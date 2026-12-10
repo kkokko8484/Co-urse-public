@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Co:urse 카카오 로그인</title>
+  <style>
+    body { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: #333; background: #fff; text-align: center; }
+    p { margin: 0 24px; line-height: 1.5; }
+    #back { display: none; margin-top: 20px; padding: 12px 24px; border-radius: 12px; background: #FF7A29;
+            color: #fff; font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <p id="msg">로그인 확인 중…</p>
+  <a id="back" href="/">Co:urse로 돌아가기</a>
+  <script>
+    // 카카오 로그인 창이 여기로 돌아온다 (lib/web/web_bridge_web.dart openLoginPopup).
+    // 받은 값을 앱 창에 두 가지로 알리고 이 창을 닫는다.
+    // 창이 안 닫히면 [Co:urse로 돌아가기]를 보인다: 이 탭에서 앱을 열면 앱이 남겨 둔 '로그인 중' 표시와
+    // 여기서 적은 결과로 로그인을 마저 끝낸다 (lib/services/kakao_web_login.dart, 2026-12-09).
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var result = { type: 'kakao-login' };
+      ['code', 'state', 'error', 'error_description'].forEach(function (k) {
+        if (p.get(k)) result[k] = p.get(k);
+      });
+      try { localStorage.setItem('kakao-login', JSON.stringify(result)); } catch (e) {}
+      // 팝업을 못 열어 앱 탭이 그대로 로그인 창으로 왔으면(카카오톡 안 브라우저 등) 바로 앱으로 돌아간다.
+      // 앱이 다시 열리면서 위에서 적은 결과로 로그인을 마저 끝낸다.
+      // (표시 이름은 lib/services/kakao_web_login.dart의 sameTabKey와 같아야 한다, 2026-12-09)
+      var sameTab = null;
+      try {
+        sameTab = sessionStorage.getItem('course_app.kakao_same_tab');
+        sessionStorage.removeItem('course_app.kakao_same_tab');
+      } catch (e) {}
+      if (sameTab) {
+        location.replace('/');
+        return;
+      }
+      try { if (window.opener) window.opener.postMessage(result, location.origin); } catch (e) {}
+      setTimeout(function () {
+        window.close();
+        document.getElementById('msg').textContent = '로그인 확인이 끝났어요. 이 창을 닫거나 아래 버튼을 눌러 Co:urse로 돌아가 주세요.';
+        document.getElementById('back').style.display = 'inline-block';
+      }, 300);
+    })();
+  </script>
+</body>
+</html>

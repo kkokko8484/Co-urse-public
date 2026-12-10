@@ -87,5 +87,15 @@ void main() {
     test('이미 시작한 일정은 빼기', () {
       expect(notes(DateTime(2026, 11, 5, 14)), isEmpty);
     });
+
+    // 2026-11-24 버그 점검 L12: 날짜만으로 며칠 뒤인지 센다 (달이 바뀌어도)
+    test('달이 바뀌어도 다음 날 일정은 내일 일정', () {
+      final n = NotificationService.fromSchedules(
+        [(id: 'd2', title: '연말 모임', start: DateTime(2026, 12, 1, 9))],
+        DateTime(2026, 11, 30, 22),
+      );
+      expect(n.single.title, '내일 일정이 있어요');
+      expect(n.single.id, 's:d2:tomorrow');
+    });
   });
 }

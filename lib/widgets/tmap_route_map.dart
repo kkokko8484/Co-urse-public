@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../config/api_keys.dart';
+import '../web/web_bridge.dart';
 
 /// 지도에 찍을 장소 하나
 class TmapMapStop {
@@ -38,12 +39,22 @@ class TmapRouteMap extends StatefulWidget {
   final double height;
   final Widget fallback;
 
+  /// 아래쪽에서 다른 화면(예: 둥근 시트)이 덮는 높이. 지도는 그 위에서 끝나서
+  /// TMAP 로고·축척이 가려지지 않는다. 덮이는 자리는 지도 바탕색으로 채운다.
+  final double coveredBottom;
+
+  /// 위쪽에 떠 있는 버튼(뒤로·공유 등)이 덮는 높이. 번호 핀이 그 아래에 오도록 지도를 맞출 때 위 여백을 늘린다.
+  /// (2026-12-05 기기 확인: 탈것 구간으로 장소가 멀리 떨어지면 맨 위 장소 핀이 뒤로 버튼 뒤에 가려졌다)
+  final double coveredTop;
+
   const TmapRouteMap({
     super.key,
     required this.stops,
     required this.routes,
     required this.fallback,
     this.height = 258,
+    this.coveredBottom = 0,
+    this.coveredTop = 0,
   });
 
   @override
@@ -55,6 +66,8 @@ class _TmapRouteMapState extends State<TmapRouteMap> {
   static const _primary = AppColors.primary;
 
   WebViewController? _controller;
+  // 웹(아이폰 사파리 등)에서는 WebView 대신 iframe으로 띄운다 (lib/web/web_bridge.dart)
+  HtmlFrame? _frame;
   Timer? _timeout;
   bool _isReady = false;
   bool _failed = false;
@@ -66,11 +79,22 @@ class _TmapRouteMapState extends State<TmapRouteMap> {
       _failed = true;
       return;
     }
+    _start(first: true);
+  }
 
+  /// 지도 페이지를 (다시) 띄운다. [first]면 initState 안이라 setState를 부르지 않는다.
+  void _start({bool first = false}) {
+    _timeout?.cancel();
+    if (kIsWeb) {
+      final old = _frame;
+      _frame = HtmlFrame(html: _buildHtml(), onMessage: _onText);
+      old?.dispose();
+      if (!first && mounted) setState(() {});
+    } else {
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(_background)
-      ..addJavaScriptChannel('FlutterMap', onMessageReceived: _onMessage)
+      ..addJavaScriptChannel('FlutterMap', onMessageReceived: (m) => _onText(m.message))
     // 지도 안에서 난 JavaScript 경고/오류를 터미널에 출력합니다. (문제 확인용)
       ..setOnConsoleMessage((message) {
         if (message.level == JavaScriptLogLevel.error ||
@@ -85,35 +109,56 @@ class _TmapRouteMapState extends State<TmapRouteMap> {
         },
       ))
       ..loadHtmlString(_buildHtml(), baseUrl: 'https://localhost/');
+    }
 
-    // 15초 안에 지도가 준비되지 않으면 기존 그림 지도로 대체합니다.
+    // 15초 안에 지도가 준비되지 않으면 한 번 더 띄워 보고, 그래도 안 되면 [fallback]
     _timeout = Timer(const Duration(seconds: 15), () {
       if (!_isReady) _fail('지도 로딩 시간 초과');
     });
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // 웹: 이 화면 위에 메뉴·대화상자가 떠 있으면 지도(iframe)가 터치를 가져가지 않게 한다
+    // (2026-12-09, 일정 상세의 더보기 메뉴가 지도 위에 열려 안 눌렸다. 지도 위 버튼은 AboveFrame으로 감싼다)
+    _frame?.acceptsTouch = ModalRoute.isCurrentOf(context) ?? true;
+  }
+
+  @override
   void dispose() {
     _timeout?.cancel();
+    _frame?.dispose();
     super.dispose();
   }
 
-  void _onMessage(JavaScriptMessage message) {
-    final text = message.message;
+  void _onText(String text) {
     if (text == 'ready') {
       _timeout?.cancel();
       if (mounted) setState(() => _isReady = true);
     } else if (text.startsWith('error:')) {
       _fail(text.substring(6));
+    } else if (text.startsWith('log:')) {
+      debugPrint('TMAP 지도 페이지 스크립트 오류(무시): ${text.substring(4)}');
     } else {
       debugPrint('TMAP 지도: $text');
     }
   }
 
+  /// 이번 화면에서 지도를 다시 띄워 본 횟수 (한 번은 저절로 다시 해 본다)
+  int _retries = 0;
+
   void _fail(String reason) {
     debugPrint('TMAP 지도 오류: $reason');
     _timeout?.cancel();
-    if (mounted && !_failed) setState(() => _failed = true);
+    if (!mounted || _failed || _isReady) return;
+    // 2026-12-10: 아이폰에서 잠깐 그림 지도가 떴다가 다시 들어오면 괜찮았다 → 처음 실패는 한 번 더 띄워 본다
+    if (_retries < 1) {
+      _retries++;
+      _start();
+      return;
+    }
+    setState(() => _failed = true);
   }
 
   String _buildHtml() {
@@ -127,6 +172,9 @@ class _TmapRouteMapState extends State<TmapRouteMap> {
 
     final appKey = Uri.encodeQueryComponent(ApiKeys.tmapAppKey);
 
+    // 지도 맞춤 위 여백: 번호 핀(반지름 18)이 떠 있는 버튼보다 4 아래에서 시작하게 (버튼이 없으면 40)
+    final topPadding = widget.coveredTop + 22 > 40 ? (widget.coveredTop + 22).round() : 40;
+
     return '''
 <!DOCTYPE html>
 <html>
@@ -138,8 +186,10 @@ class _TmapRouteMapState extends State<TmapRouteMap> {
   html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #F3EFE8; }
 </style>
 <script>
+  // 2026-12-10: 예전엔 페이지 안의 어떤 스크립트 오류든 지도 실패로 보고 그림 지도로 바꿨다 (아이폰에서 지도가 이미 떴는데도
+  // TMAP 내부 오류 하나로 바뀐 적이 있다). 이제 오류는 기록만 하고, 실패는 init()이 못 끝냈을 때(아래 error:)와 시간 초과로만 정한다.
   window.onerror = function (msg, src, line) {
-    try { FlutterMap.postMessage('error:' + msg + ' (line ' + line + ')'); } catch (e) {}
+    try { FlutterMap.postMessage('log:' + msg + ' (line ' + line + ')'); } catch (e) {}
   };
 </script>
 <script src="https://apis.openapi.sk.com/tmap/jsv2?version=1&appKey=$appKey"></script>
@@ -205,7 +255,7 @@ class _TmapRouteMapState extends State<TmapRouteMap> {
     // 모든 장소와 경로가 한 화면에 들어오도록 맞춥니다.
     if (DATA.stops.length > 1) {
       try {
-        map.fitBounds(bounds, { left: 40, top: 40, right: 40, bottom: 40 });
+        map.fitBounds(bounds, { left: 40, top: $topPadding, right: 40, bottom: 40 });
       } catch (e) {
         map.fitBounds(bounds);
       }
@@ -225,15 +275,22 @@ class _TmapRouteMapState extends State<TmapRouteMap> {
 
   @override
   Widget build(BuildContext context) {
-    if (_failed || _controller == null) return widget.fallback;
+    if (_failed || (_controller == null && _frame == null)) return widget.fallback;
 
     return SizedBox(
       height: widget.height,
       width: double.infinity,
       child: Stack(
         children: [
-          Positioned.fill(
-            child: WebViewWidget(
+          const Positioned.fill(child: ColoredBox(color: _background)),
+          Positioned(
+            left: 0,
+            top: 0,
+            right: 0,
+            bottom: widget.coveredBottom,
+            child: _frame != null
+                ? _frame!.view
+                : WebViewWidget(
               controller: _controller!,
               // 화면 스크롤 안에 있어도 지도 드래그/확대가 지도에 먼저 전달되도록 합니다.
               gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{

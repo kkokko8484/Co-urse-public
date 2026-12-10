@@ -44,9 +44,11 @@ class PreferenceService {
     }
 
     // 소셜 로그인 등으로 users 문서가 없을 수도 있어서 merge로 저장
+    // 설문 모양 번호를 같이 적어 둔다: 예전 설문으로 고른 취향은 가입 마무리처럼 다시 고르게 한다 (member_profile.dart)
     await ref.set({
       'preferences': {
         ...preferences.toMap(),
+        'version': UserPreferences.currentVersion,
         'updatedAt': FieldValue.serverTimestamp(),
       },
     }, SetOptions(merge: true));
@@ -74,29 +76,8 @@ class PreferenceService {
 
   static const _saveOfferedKey = 'preference_save_offered_';
 
-  /// 로그인 직후 '취향 등록' 안내를 띄울지.
-  /// 저장된 취향이 없고, 이 기기에서 이 계정이 '나중에 할게요'를 누른 적이 없을 때만 true.
-  Future<bool> shouldShowWelcome() async {
-    final user = _auth.currentUser;
-    if (user == null || user.isAnonymous) return false;
-
-    final prefs = await SharedPreferences.getInstance();
-    if (prefs.getBool('$_welcomeDismissedKey${user.uid}') ?? false) {
-      return false;
-    }
-
-    return await load() == null;
-  }
-
-  Future<void> markWelcomeDismissed() async {
-    final user = _auth.currentUser;
-    if (user == null) return;
-
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('$_welcomeDismissedKey${user.uid}', true);
-  }
-
-  static const _welcomeDismissedKey = 'preference_welcome_dismissed_';
+  // 가입할 때 취향을 꼭 고르게 바뀌어서(2026-12-02, sign_up_flow.dart) 로그인 직후 '취향 등록' 안내
+  // (지금 등록하기 / 나중에 할게요)는 없앴다.
 
   UserPreferences? _fromUserData(Map<String, dynamic>? data) {
     final raw = data?['preferences'];

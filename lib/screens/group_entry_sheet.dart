@@ -52,6 +52,76 @@ class _GroupEntrySheet extends StatelessWidget {
     );
   }
 
+  Future<bool> _confirm(BuildContext context, String title, String message, String action, {Color? color}) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: const Text('취소')),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            style: TextButton.styleFrom(foregroundColor: color),
+            child: Text(action),
+          ),
+        ],
+      ),
+    );
+    return ok == true;
+  }
+
+  void _toast(String text) =>
+      ScaffoldMessenger.of(parentContext).showSnackBar(SnackBar(content: Text(text)));
+
+  /// 나만 나가기: 다른 사람들의 모임은 그대로 진행된다.
+  /// 2026-11-25 사용 테스트 G14: 확정된 모임도 목록에 나온다.
+  /// 2026-12-09: 전에는 나가면 내 일정에서 코스 장소를 볼 수 없었다(빈 '저장된 코스'). 이제 확정 코스에 읽는 사람
+  /// 명단(courses.memberIds)이 있어서 나가도 내 일정의 코스는 그대로 보인다 (firestore.rules canReadCourse).
+  Future<void> _leave(BuildContext context, GroupSession session) async {
+    final isHost = session.isHost(GroupService().currentUserId);
+    final confirmed = session.status == GroupStatus.confirmed;
+    final ok = await _confirm(
+      context,
+      '모임에서 나갈까요?',
+      confirmed
+          ? '"${session.title}"에서 나만 빠져요. 확정된 코스는 내 일정에 그대로 남아요.'
+          : '"${session.title}"에서 나만 빠지고, 다른 친구들의 모임은 그대로 진행돼요. 내 취향 응답도 지워져요.'
+              '${isHost ? '\n방장은 가장 먼저 들어온 친구에게 넘어가요.' : ''}',
+      '나가기',
+    );
+    if (!ok) return;
+    try {
+      await GroupService().leaveSession(session.id);
+      _toast('모임에서 나왔어요');
+    } catch (e) {
+      _toast('나가지 못했어요.\n${groupErrorMessage(e)}');
+    }
+  }
+
+  /// 방장: 모임 삭제 (모두에게서 사라진다)
+  /// 2026-11-25 사용 테스트 G14: 확정된 모임을 지워도 확정 코스와 모두의 일정은 남는다 (모임 문서만 지운다)
+  /// 2026-12-09: 서버(forgetGroupSession)가 참여 기록을 지우기 전에 코스의 읽는 사람 명단을 채워서, 정말로 남는다.
+  Future<void> _delete(BuildContext context, GroupSession session) async {
+    final confirmed = session.status == GroupStatus.confirmed;
+    final ok = await _confirm(
+      context,
+      '모임을 삭제할까요?',
+      confirmed
+          ? '"${session.title}"이(가) 모든 참여자의 모임 목록에서 사라지고 되돌릴 수 없어요. 확정된 코스는 모두의 일정에 그대로 남아요.'
+          : '"${session.title}"이(가) 모든 참여자에게서 사라지고 되돌릴 수 없어요.',
+      '삭제',
+      color: AppColors.danger,
+    );
+    if (!ok) return;
+    try {
+      await GroupService().deleteSession(session.id);
+      _toast('모임을 삭제했어요');
+    } catch (e) {
+      _toast('삭제하지 못했어요.\n${groupErrorMessage(e)}');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -75,8 +145,10 @@ class _GroupEntrySheet extends StatelessWidget {
               subtitle: '친구에게 받은 6자리 코드를 입력해요',
               onTap: () => _open(context, const GroupJoinScreen()),
             ),
+            // 2026-11-25 사용 테스트 G14: 확정된 모임도 약속 날짜가 지나기 전까지 '확정' 표시와 함께 보여 준다.
+            // (전에는 확정되면 목록에서 빠져서, 방장이 지우거나 대기실을 다시 열 곳이 없었다)
             StreamBuilder<List<GroupSession>>(
-              stream: GroupService().watchMySessions(),
+              stream: GroupService().watchMySessions(includeConfirmed: true),
               builder: (context, snapshot) {
                 final sessions = snapshot.data ?? const <GroupSession>[];
                 if (sessions.isEmpty) return const SizedBox.shrink();
@@ -88,25 +160,85 @@ class _GroupEntrySheet extends StatelessWidget {
                     const Text('참여 중인 모임', style: AppText.headline),
                     const SizedBox(height: 4),
                     for (final session in sessions.take(5))
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(session.title, style: AppText.bodyStrong),
-                        subtitle: Text(
-                          formatGroupSchedule(session.date, session.startTime, session.durationHours),
-                          style: AppText.caption,
-                        ),
-                        trailing: const Icon(Icons.chevron_right, color: AppColors.textTertiary),
-                        onTap: () => _open(
-                          context,
-                          GroupLobbyScreen(sessionId: session.id),
-                        ),
-                      ),
+                      Builder(builder: (context) {
+                        final isHost = session.isHost(GroupService().currentUserId);
+                        return ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Row(
+                            children: [
+                              Flexible(
+                                child: Text(session.title, style: AppText.bodyStrong, overflow: TextOverflow.ellipsis),
+                              ),
+                              if (isHost) ...[
+                                const SizedBox(width: 6),
+                                const _Badge(label: '방장'),
+                              ],
+                              if (session.status == GroupStatus.confirmed) ...[
+                                const SizedBox(width: 6),
+                                const _Badge(
+                                  label: '확정',
+                                  color: AppColors.success,
+                                  background: AppColors.successSoft,
+                                ),
+                              ],
+                            ],
+                          ),
+                          subtitle: Text(
+                            formatGroupSchedule(session.date, session.startTime, session.durationHours),
+                            style: AppText.caption,
+                          ),
+                          // 방장은 모임 삭제만, 참여자는 나가기만
+                          trailing: isHost
+                              ? IconButton(
+                                  tooltip: '모임 삭제',
+                                  icon: const Icon(Icons.delete_outline, color: AppColors.danger),
+                                  onPressed: () => _delete(context, session),
+                                )
+                              : IconButton(
+                                  tooltip: '모임 나가기',
+                                  icon: const Icon(Icons.logout, color: AppColors.textSecondary),
+                                  onPressed: () => _leave(context, session),
+                                ),
+                          onTap: () => _open(
+                            context,
+                            GroupLobbyScreen(sessionId: session.id),
+                          ),
+                        );
+                      }),
                   ],
                 );
               },
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 참여 중인 모임 이름 옆 '방장'·'확정' 표시 (확정은 2026-11-25 사용 테스트 G14)
+class _Badge extends StatelessWidget {
+  final String label;
+  final Color color;
+  final Color background;
+
+  const _Badge({
+    required this.label,
+    this.color = AppColors.primaryDark,
+    this.background = AppColors.primarySoft,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+      ),
+      child: Text(
+        label,
+        style: AppText.small.copyWith(color: color, fontWeight: FontWeight.w600),
       ),
     );
   }

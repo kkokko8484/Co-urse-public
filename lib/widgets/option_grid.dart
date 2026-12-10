@@ -2,137 +2,42 @@ import 'package:flutter/material.dart';
 import '../app_colors.dart';
 import 'selectable_chip.dart';
 
-/// 선택지를 그리드 형태로 보여주는 공통 위젯
-class OptionGrid extends StatelessWidget {
+/// 설문 선택지를 알약 칩으로 줄줄이 보여 주는 공통 위젯.
+/// 칩은 글자 길이만큼 넓고, 한 줄이 차면 다음 줄로 넘어간다.
+class OptionChips extends StatelessWidget {
   final List<String> options;
   final Set<String> selected;
   final ValueChanged<String> onToggle;
 
-  /// 한 줄에 몇 개를 보여줄지
-  final int crossAxisCount;
+  /// 칩에 보여 줄 글 (저장 값과 다를 때, 예: 자리 조건 '룸' → '프라이빗룸'). 없으면 값 그대로
+  final String Function(String)? labelOf;
 
-  /// 버튼 가로/세로 비율
-  ///
-  /// SituationScreen → 1.15 (큰 버튼)
-  /// PreferenceScreen → 1.75 (작고 납작한 버튼)
-  final double childAspectRatio;
-
-  const OptionGrid({
+  const OptionChips({
     super.key,
     required this.options,
     required this.selected,
     required this.onToggle,
-    this.crossAxisCount = 3,
-    this.childAspectRatio = 1.15,
+    this.labelOf,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: options.length,
-
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: crossAxisCount,
-
-        // 가로 간격
-        crossAxisSpacing: 10,
-
-        // 세로 간격
-        mainAxisSpacing: 10,
-
-        // 버튼 비율
-        childAspectRatio: childAspectRatio,
-      ),
-
-      itemBuilder: (context, index) {
-        final option = options[index];
-
-        return SelectableChip(
-          label: option,
-          selected: selected.contains(option),
-          onTap: () => onToggle(option),
-        );
-      },
-    );
-  }
-}
-
-/// 음식 취향 고르기: 정해진 음식 칩 + 끝에 '기타' 칩.
-/// '기타'를 누르면 아래에 입력칸이 열리고, 적은 음식(쉼표로 여러 개)은 칩과 같은 목록([selected])에 들어간다.
-/// 예: 아시아 + "마라탕, 곱창" → {아시아, 마라탕, 곱창}. '기타'를 다시 누르면 적은 음식은 빠진다.
-class FoodChoiceGrid extends StatefulWidget {
-  final List<String> options;
-  final Set<String> selected;
-  final VoidCallback onChanged;
-
-  const FoodChoiceGrid({
-    super.key,
-    required this.options,
-    required this.selected,
-    required this.onChanged,
-  });
-
-  static const other = '기타';
-
-  @override
-  State<FoodChoiceGrid> createState() => _FoodChoiceGridState();
-}
-
-class _FoodChoiceGridState extends State<FoodChoiceGrid> {
-  /// 정해진 칩에 없는 음식 = 직접 적은 음식
-  List<String> get _typed =>
-      widget.selected.where((f) => !widget.options.contains(f)).toList();
-
-  late bool _otherOpen = _typed.isNotEmpty;
-
-  void _onTap(String option) {
-    setState(() {
-      if (option == FoodChoiceGrid.other) {
-        _otherOpen = !_otherOpen;
-        if (!_otherOpen) widget.selected.removeAll(_typed);
-      } else if (!widget.selected.remove(option)) {
-        widget.selected.add(option);
-      }
-    });
-    widget.onChanged();
-  }
-
-  void _onTyped(String text) {
-    widget.selected
-      ..removeAll(_typed)
-      ..addAll(text
-          .split(RegExp(r'[,，·]'))
-          .map((f) => f.trim())
-          .where((f) => f.isNotEmpty && f != FoodChoiceGrid.other));
-    widget.onChanged();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Wrap(
+      spacing: 8,
+      runSpacing: 10,
       children: [
-        OptionGrid(
-          options: [...widget.options, FoodChoiceGrid.other],
-          selected: {...widget.selected, if (_otherOpen) FoodChoiceGrid.other},
-          crossAxisCount: 4,
-          childAspectRatio: 1.75,
-          onToggle: _onTap,
-        ),
-        if (_otherOpen) ...[
-          const SizedBox(height: 10),
-          CustomNoteField(
-            hintText: '다른 먹고 싶은 음식이 있다면 적어 주세요\n예: 마라탕, 파스타, 곱창',
-            initialValue: _typed.join(', '),
-            onChanged: _onTyped,
+        for (final option in options)
+          SelectableChip(
+            label: labelOf?.call(option) ?? option,
+            selected: selected.contains(option),
+            onTap: () => onToggle(option),
           ),
-        ],
       ],
     );
   }
 }
+
+// 음식 취향 고르기는 FoodPicker(food_picker.dart)로 옮겼다 (2026-12-08: 1·2·3순위 + 세부 종류). 직접 적는 칸은 아래 CustomNoteField.
 
 /// 기타 항목 입력용 텍스트 필드
 class CustomNoteField extends StatefulWidget {

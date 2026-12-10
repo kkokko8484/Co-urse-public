@@ -5,6 +5,15 @@ import '../models/models.dart';
 class OptionSets {
   OptionSets._();
 
+  /// '누구와' 칩에 보이는 말: 카카오맵 장소 화면 '함께 간 사람'과 같은 말 (2026-12-10). 저장 값은 그대로
+  static String withWhomShown(String value) => const {
+        '친구': '친구·지인',
+        '연인': '연인·데이트',
+        '회사 동료': '직장 모임',
+        '아이와 함께': '어린이 동반',
+        '반려동물과': '반려견 동반',
+      }[value] ?? value;
+
   static const List<String> withWhom = [
     '연인', '가족', '친구',
     '회사 동료', '비즈니스 미팅', '혼자',
@@ -13,27 +22,37 @@ class OptionSets {
   ];
 
   // 점심/저녁/브런치는 날짜·시간 단계의 시작 시간으로 판단한다.
+  // 2026-12-03 설문 바꾸기 회의: 겹치지 않는 현실적인 목록으로. '누구와'에 있는 말(연인·데이트)은 빼고
+  // 어떤 날인지만 묻는다 (연인 + 축하할 날 = 기념일, 친구 + 축하할 날 = 생일). 예전 값은 [SurveyValues.situation]으로 옮긴다.
   static const List<String> situations = [
-    '기념일', '생일', '데이트',
-    '가벼운 모임', '특별한 날', '일상 데이트',
-    '여가 / 힐링', '활동적인 날', '기타',
+    '평소처럼 편하게', '축하할 날', '오랜만의 만남',
+    '신나게 놀기', '여유롭게 쉬기', '기타',
   ];
+
+  /// 상황 칩 한 줄 설명. 고른 칩 아래에 보여 준다. 키는 [situations] 값 그대로.
+  /// (2026-11-25 사용 테스트 S12: 비슷해 보이는 칩끼리 헷갈리지 않게)
+  static const Map<String, String> situationDescriptions = {
+    '평소처럼 편하게': '특별한 일 없이 편하게 만나는 날',
+    '축하할 날': '생일·기념일·합격처럼 축하할 일이 있는 날',
+    '오랜만의 만남': '오랜만에 만나 이야기를 많이 나누는 날',
+    '신나게 놀기': '방탈출·볼링처럼 몸을 움직이며 노는 날',
+    '여유롭게 쉬기': '산책하며 여유롭게 쉬는 날',
+    '기타': '아래 칸에 어떤 상황인지 적어 주세요',
+  };
 
   static const List<String> foodTypes = [
     '한식', '양식', '일식', '중식',
     '분식', '아시아', '샐러드',
-    // 화면에서는 끝에 '기타' 칩이 붙고, 누르면 다른 음식을 직접 적는다. (FoodChoiceGrid)
+    // 화면은 FoodPicker: 누른 순서가 1·2·3순위, 고른 갈래 아래 세부 종류(lib/data/food_catalog.dart), 칩 아래 직접 적는 칸
   ];
 
-  static const List<String> moods = [
-    '조용한', '활기찬', '아늑한', '이국적인',
-    '고급스러운', '캐주얼한', '힙한', '자연 친화적',
-  ];
+  // 2026-12-03 설문 바꾸기 3단계: '분위기'(moods) 선택지는 없앴다. 칸별 자리 조건은 PlaceConditions(lib/services/place_conditions.dart).
 
-  /// 하고 싶은 활동 (활동 칸 검색어로 바뀐다. course_api_service의 _activityByChoice)
+  /// 하고 싶은 활동의 대분류 11개 (2026-12-03 활동 세분화 A안). 하위 항목·검색어는 lib/data/activity_catalog.dart,
+  /// 설문 칩은 ActivityPicker(대분류를 누르면 하위가 펼쳐진다). 공연은 예매가 따로 필요해서 뺐다 ('공연·영화' → '영화').
   static const List<String> activities = [
-    '전시', '산책', '쇼핑', '체험·공방',
-    '게임·오락', '야경', '독서', '공연·영화',
+    '놀이', '운동', '만들기', '전시', '영화', '구경·쇼핑',
+    '산책·명소', '책·음악', '동물', '이색 체험', '쉼',
   ];
 
   static const List<String> priorities = [
@@ -41,8 +60,11 @@ class OptionSets {
     '사진 명소', '특별한 경험', '접근성',
   ];
 
+  /// 1인 예산. Google 가격 정보가 1만원 단위 구간(1~2만원, 2~3만원 …)이라 그 구간에 맞춘다.
+  /// (예전에는 2~3만원이 없어서 그 사이 예산을 고를 수 없었다. 2026-11-24)
+  /// 2026-12-03: '~1만원'은 뺐다 (예전에 고른 값은 '1~2만원'으로 옮긴다)
   static const List<String> budgets = [
-    '~1만원', '1~2만원', '3~5만원', '5만원~',
+    '1~2만원', '2~3만원', '3~5만원', '5만원~',
   ];
 
   /// 알레르기 · 못 먹는 음식
@@ -51,7 +73,24 @@ class OptionSets {
     '유제품', '밀가루', '매운 음식', '고수',
   ];
 
+  /// 고른 못 먹는 음식을 얼마나 피할지 (칩을 하나라도 고르면 묻는다, 2026-12-07 바뀐 설문 반영 확인 8절).
+  /// 알레르기면 그 재료를 많이 쓰는 업종(분식·중식·디저트 등)까지 빼고, 아니면 지금처럼 주메뉴인 가게만 뺀다 (기본).
+  static const String dietaryStrictLevel = '조금도 안 돼요(알레르기)';
+  static const String dietaryMainOnlyLevel = '주메뉴만 피하면 돼요';
+  static const List<String> dietaryLevels = [dietaryStrictLevel, dietaryMainOnlyLevel];
+
+  /// 피하고 싶은 것 (설문 화면).
+  /// 2026-12-03: 다른 질문과 겹치는 셋을 뺐다. 사람이 많은 곳 → 웨이팅과 합침, 걷는 거리가 먼 곳 → 첫 화면 걷는 시간,
+  /// 너무 비싼 곳 → 예산. 예전에 고른 값은 [SurveyValues.avoidFactors]로 옮긴다.
   static const List<String> avoidFactors = [
+    '웨이팅이 긴 곳',
+    '시끄러운 곳',
+    '술자리',
+  ];
+
+  /// 모임 한 줄 메모를 AI가 읽을 때 고를 수 있는 '피하고 싶은 것'.
+  /// 설문에서는 뺐지만 메모의 "많이 걷기 싫어요"·"비싼 데 말고"는 그대로 알아듣는다 (엔진도 이 값들을 지킨다).
+  static const List<String> memoAvoidFactors = [
     '웨이팅이 긴 곳',
     '걷는 거리가 먼 곳',
     '시끄러운 곳',

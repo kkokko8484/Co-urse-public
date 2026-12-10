@@ -1,0 +1,893 @@
+[
+ {
+  "id": "P01",
+  "desc": "홍대 · 토 14시 4시간 · 한식 겹침 · 방탈출 겹침",
+  "location": {
+   "name": "홍대입구역",
+   "x": 126.9237,
+   "y": 37.5563
+  },
+  "date": "2026-12-12",
+  "start": "14:00",
+  "hours": 4,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "양식"
+     ],
+     "activities": [
+      "방탈출",
+      "셀프사진관"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "일식"
+     ],
+     "activities": [
+      "방탈출",
+      "보드게임"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식",
+      "한식"
+     ],
+     "activities": [
+      "방탈출",
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ],
+  "request": {
+   "user": "b",
+   "text": "카페는 디저트가 맛있는 곳으로 바꾸고 싶어",
+   "slot": "카페"
+  }
+ },
+ {
+  "id": "P02",
+  "desc": "성수 · 토 13시 4시간 · 양식 겹침 · 소품샵·팝업",
+  "location": {
+   "name": "성수역",
+   "x": 127.0557,
+   "y": 37.5446
+  },
+  "date": "2026-12-12",
+  "start": "13:00",
+  "hours": 4,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식",
+      "일식"
+     ],
+     "activities": [
+      "소품샵",
+      "팝업"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식",
+      "한식"
+     ],
+     "activities": [
+      "팝업",
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "소품샵"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ],
+  "request": {
+   "user": "b",
+   "text": "카페는 디저트가 맛있는 곳으로 바꾸고 싶어",
+   "slot": "카페"
+  }
+ },
+ {
+  "id": "P03",
+  "desc": "망원 · 토 12시 4시간 · 한식 · 한강공원 · 동네 카페",
+  "location": {
+   "name": "망원역",
+   "x": 126.9105,
+   "y": 37.556
+  },
+  "date": "2026-12-12",
+  "start": "12:00",
+  "hours": 4,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 20,
+  "honoree": null,
+  "cafeKind": "동네",
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "분식"
+     ],
+     "activities": [
+      "한강·큰 공원"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "한강·큰 공원",
+      "소품샵"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "양식"
+     ],
+     "activities": [
+      "한강·큰 공원"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ],
+  "request": {
+   "user": "b",
+   "text": "카페는 디저트가 맛있는 곳으로 바꾸고 싶어",
+   "slot": "카페"
+  }
+ },
+ {
+  "id": "P04",
+  "desc": "강남 · 토 17시 4시간 · 일식 겹침 · 방탈출",
+  "location": {
+   "name": "강남역",
+   "x": 127.0276,
+   "y": 37.4979
+  },
+  "date": "2026-12-12",
+  "start": "17:00",
+  "hours": 4,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식",
+      "양식"
+     ],
+     "activities": [
+      "방탈출"
+     ],
+     "conditions": [
+      "카페:넓은 자리"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식",
+      "한식"
+     ],
+     "activities": [
+      "방탈출",
+      "보드게임"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식"
+     ],
+     "activities": [
+      "방탈출",
+      "노래방"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ],
+  "request": {
+   "user": "b",
+   "text": "카페는 디저트가 맛있는 곳으로 바꾸고 싶어",
+   "slot": "카페"
+  }
+ },
+ {
+  "id": "P05",
+  "desc": "건대 · 토 17시 4시간 · 한식 · 놀이(보드게임·노래방)",
+  "location": {
+   "name": "건대입구역",
+   "x": 127.0703,
+   "y": 37.5404
+  },
+  "date": "2026-12-12",
+  "start": "17:00",
+  "hours": 4,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "activities": [
+      "보드게임",
+      "노래방"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "보드게임"
+     ],
+     "conditions": [
+      "카페:콘센트·카공"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "분식"
+     ],
+     "activities": [
+      "노래방",
+      "보드게임"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ],
+  "request": {
+   "user": "b",
+   "text": "카페는 디저트가 맛있는 곳으로 바꾸고 싶어",
+   "slot": "카페"
+  }
+ },
+ {
+  "id": "P06",
+  "desc": "잠실 · 토 13시 4시간 · 한식 · 아쿠아리움",
+  "location": {
+   "name": "잠실역",
+   "x": 127.1,
+   "y": 37.5133
+  },
+  "date": "2026-12-12",
+  "start": "13:00",
+  "hours": 4,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "양식"
+     ],
+     "activities": [
+      "아쿠아리움"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "activities": [
+      "아쿠아리움",
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식",
+      "한식"
+     ],
+     "activities": [
+      "아쿠아리움"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ],
+  "request": {
+   "user": "b",
+   "text": "카페는 디저트가 맛있는 곳으로 바꾸고 싶어",
+   "slot": "카페"
+  }
+ },
+ {
+  "id": "P07",
+  "desc": "종로3가 · 토 13시 4시간 · 한식 · 궁·한옥",
+  "location": {
+   "name": "종로3가역",
+   "x": 126.9918,
+   "y": 37.5714
+  },
+  "date": "2026-12-12",
+  "start": "13:00",
+  "hours": 4,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 20,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "궁·한옥·성곽"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "중식"
+     ],
+     "activities": [
+      "궁·한옥·성곽",
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "일식"
+     ],
+     "activities": [
+      "이름난 거리",
+      "궁·한옥·성곽"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ],
+  "request": {
+   "user": "b",
+   "text": "카페는 디저트가 맛있는 곳으로 바꾸고 싶어",
+   "slot": "카페"
+  }
+ },
+ {
+  "id": "P08",
+  "desc": "홍대 · 토 18시 3시간 · 생일(주인공 서연) · 양식 · 셀프사진관",
+  "location": {
+   "name": "홍대입구역",
+   "x": 126.9237,
+   "y": 37.5563
+  },
+  "date": "2026-12-12",
+  "start": "18:00",
+  "hours": 3,
+  "situation": "축하할 날",
+  "slots": [],
+  "walk": 15,
+  "honoree": "c",
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식",
+      "한식"
+     ],
+     "activities": [
+      "셀프사진관",
+      "방탈출"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식",
+      "일식"
+     ],
+     "activities": [
+      "셀프사진관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "양식"
+     ],
+     "activities": [
+      "셀프사진관",
+      "소품샵"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ],
+  "request": {
+   "user": "b",
+   "text": "카페는 디저트가 맛있는 곳으로 바꾸고 싶어",
+   "slot": "카페"
+  }
+ },
+ {
+  "id": "P09",
+  "desc": "신촌 · 금 19시 3시간 · 분식·한식 · 노래방",
+  "location": {
+   "name": "신촌역",
+   "x": 126.9368,
+   "y": 37.5551
+  },
+  "date": "2026-12-11",
+  "start": "19:00",
+  "hours": 3,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "분식",
+      "한식"
+     ],
+     "activities": [
+      "노래방",
+      "오락실"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "분식"
+     ],
+     "activities": [
+      "노래방"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "분식"
+     ],
+     "activities": [
+      "노래방",
+      "보드게임"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ],
+  "request": {
+   "user": "b",
+   "text": "카페는 디저트가 맛있는 곳으로 바꾸고 싶어",
+   "slot": "카페"
+  }
+ },
+ {
+  "id": "P10",
+  "desc": "을지로3가 · 토 15시 4시간 · 한식·일식 · 전시",
+  "location": {
+   "name": "을지로3가역",
+   "x": 126.99254,
+   "y": 37.56636
+  },
+  "date": "2026-12-12",
+  "start": "15:00",
+  "hours": 4,
+  "situation": "평소처럼 편하게",
+  "slots": [],
+  "walk": 15,
+  "honoree": null,
+  "cafeKind": null,
+  "transport": "walk",
+  "reach": 20,
+  "members": [
+   {
+    "id": "a",
+    "nick": "민지",
+    "host": true,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식",
+      "일식"
+     ],
+     "activities": [
+      "전시·미술관"
+     ],
+     "conditions": [
+      "카페:디저트 맛집"
+     ],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "b",
+    "nick": "준호",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "일식",
+      "한식"
+     ],
+     "activities": [
+      "전시·미술관",
+      "갤러리"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   },
+   {
+    "id": "c",
+    "nick": "서연",
+    "host": false,
+    "note": "",
+    "prefs": {
+     "foods": [
+      "한식"
+     ],
+     "activities": [
+      "갤러리",
+      "전시·미술관"
+     ],
+     "conditions": [],
+     "budget": null,
+     "avoid": [],
+     "dietary": [],
+     "strict": false
+    }
+   }
+  ],
+  "request": {
+   "user": "b",
+   "text": "카페는 디저트가 맛있는 곳으로 바꾸고 싶어",
+   "slot": "카페"
+  }
+ }
+]

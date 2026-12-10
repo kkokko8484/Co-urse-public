@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import '../app_colors.dart';
+import '../data/dummy_data.dart';
+import '../data/food_catalog.dart';
+import '../data/survey_values.dart';
 import '../models/models.dart';
+import '../services/place_conditions.dart';
 import '../services/preference_service.dart';
 import '../widgets/primary_button.dart';
 import 'preference_screen.dart';
@@ -62,8 +66,16 @@ class MyPreferencesScreen extends StatelessWidget {
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _PreferenceRow(label: '음식', values: saved.foodTypes),
-                          _PreferenceRow(label: '분위기', values: saved.moods),
+                          // 2026-12-08: '1순위 한식(국물요리)', '2순위 일식', 직접 적은 음식
+                          _PreferenceRow(label: '음식', values: FoodCatalog.displayList(saved.foodTypes)),
+                          _PreferenceRow(
+                            label: '자리 조건',
+                            values: [
+                              for (final v in saved.conditions) PlaceConditions.describeShown([v]),
+                              // 카페 종류 (2026-12-08 자리 조건 카페 줄 옆으로 옮김). 상관없음이면 쓰지 않는다
+                              if (saved.cafeKind != null) SurveyValues.cafeSlotLabel(saved.cafeKind),
+                            ],
+                          ),
                           _PreferenceRow(label: '활동', values: saved.activities),
                           _PreferenceRow(label: '우선순위', values: saved.priorities),
                           _PreferenceRow(
@@ -74,7 +86,11 @@ class MyPreferencesScreen extends StatelessWidget {
                           _PreferenceRow(
                             label: '못 먹는 음식',
                             values: [
-                              ...saved.dietaryRestrictions,
+                              // 고른 음식을 얼마나 피할지는 고른 칩에만 붙인다 (2026-12-07. 직접 적은 음식에는 쓰지 않는 답이라
+                              // '고수, 매운 음식 · 주메뉴만 피하면 돼요, 오이'처럼 칩 바로 뒤에)
+                              if (saved.dietaryRestrictions.isNotEmpty)
+                                '${saved.dietaryRestrictions.join(', ')} · '
+                                    '${saved.dietaryStrict ? OptionSets.dietaryStrictLevel : OptionSets.dietaryMainOnlyLevel}',
                               if (saved.dietaryNote.trim().isNotEmpty) saved.dietaryNote.trim(),
                             ],
                           ),

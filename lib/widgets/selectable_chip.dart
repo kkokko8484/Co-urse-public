@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import '../app_colors.dart';
 
-/// 취향 선택 화면에서 쓰이는 토글 가능한 선택지 버튼
+/// 설문에서 쓰는 토글 선택지: 알약 모양 칩.
+/// - 줄바꿈 배치(OptionChips) 안에서는 글자 길이에 맞춰 줄어든다.
+/// - 칸이 정해진 곳(시간·인원 버튼 줄)에서는 그 칸을 채우고 글자를 가운데 둔다.
+/// 선택 안 함: 흰 바탕 + 연한 테두리, 선택: 연한 주황 바탕 + 주황 테두리 (굵기는 같게)
 class SelectableChip extends StatelessWidget {
   final String label;
   final bool selected;
@@ -14,111 +17,48 @@ class SelectableChip extends StatelessWidget {
     required this.onTap,
   });
 
+  static const _radius = BorderRadius.all(Radius.circular(999));
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-
+      borderRadius: _radius,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
-
-        // Grid가 정해준 버튼 크기를 그대로 사용
-        alignment: Alignment.center,
-
-        // 선택 안 함: 흰 바탕 + 연한 테두리, 선택: 연한 주황 바탕 + 주황 테두리 (굵기는 같게)
         decoration: BoxDecoration(
           color: selected ? AppColors.primarySoft : AppColors.background,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: _radius,
           border: Border.all(
             color: selected ? AppColors.primary : AppColors.divider,
           ),
         ),
-
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 4,
-          ),
-
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-
-            // 버튼 높이에 영향을 주지 않도록 한 줄
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-
-            // 고르기 전에도 잘 읽히게 본문 글자(15, 진한 글자색). 고르면 주황 + 굵게
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: selected
-                  ? FontWeight.w600
-                  : FontWeight.w500,
-              color: selected
-                  ? AppColors.primaryDark
-                  : AppColors.textPrimary,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// 체크박스형 리스트 아이템
-/// (피하고 싶은 요소 화면에서 사용)
-class SelectableCheckRow extends StatelessWidget {
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const SelectableCheckRow({
-    super.key,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-
-        padding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 16,
-        ),
-
-        decoration: BoxDecoration(
-          color: selected ? AppColors.primarySoft : AppColors.surfaceSubtle,
-          borderRadius: BorderRadius.circular(AppRadius.lg),
-        ),
-
-        child: Row(
-          children: [
-            Icon(
-              Icons.check_circle_rounded,
-              color: selected ? AppColors.primary : AppColors.divider,
-              size: 24,
-            ),
-
-            const SizedBox(width: 12),
-
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: selected
-                    ? FontWeight.w600
-                    : FontWeight.w500,
-                color: AppColors.textPrimary,
+        // 넓이·높이 배수 1: 자리가 남으면 글자 크기만큼, 칸이 정해지면 칸을 채우고 가운데.
+        // 칸이 정해진 줄(예: 2시간·3시간·4시간·직접 선택)에서는 글자가 잘리지 않게 옆 여백을 줄인다.
+        child: LayoutBuilder(
+          builder: (context, constraints) => Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: constraints.hasTightWidth ? 6 : 16,
+                vertical: 10,
+              ),
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                // 고르기 전에도 잘 읽히게 본문 글자(15, 진한 글자색). 고르면 주황 + 굵게
+                style: TextStyle(
+                  fontSize: 15,
+                  height: 1.3,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  color: selected ? AppColors.primaryDark : AppColors.textPrimary,
+                ),
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

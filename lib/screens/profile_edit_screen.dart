@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 
 import '../app_colors.dart';
 import '../services/auth_service.dart';
+import '../services/member_profile.dart';
 
-/// 마이페이지 > 개인정보 수정: 닉네임 변경 / 비밀번호 변경 / 회원 탈퇴
+/// 마이페이지 > 개인정보 수정: 이름(실명) 변경 / 비밀번호 변경 / 회원 탈퇴
 class ProfileEditScreen extends StatefulWidget {
   const ProfileEditScreen({super.key});
 
@@ -15,24 +16,24 @@ class ProfileEditScreen extends StatefulWidget {
 
 class _ProfileEditScreenState extends State<ProfileEditScreen> {
   final AuthService _authService = AuthService();
-  final _nicknameController = TextEditingController();
+  final _nameController = TextEditingController();
 
-  bool _loadingNickname = true;
+  bool _loadingName = true;
   bool _busy = false;
 
   @override
   void initState() {
     super.initState();
-    _loadNickname();
+    _loadName();
   }
 
   @override
   void dispose() {
-    _nicknameController.dispose();
+    _nameController.dispose();
     super.dispose();
   }
 
-  Future<void> _loadNickname() async {
+  Future<void> _loadName() async {
     final user = _authService.currentUser;
     if (user == null) return;
 
@@ -41,13 +42,12 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
           .collection('users')
           .doc(user.uid)
           .get();
-      _nicknameController.text =
-          doc.data()?['nickname']?.toString() ?? user.displayName ?? '';
+      _nameController.text = displayNameOf(doc.data()) ?? user.displayName ?? '';
     } catch (e) {
-      _nicknameController.text = user.displayName ?? '';
+      _nameController.text = user.displayName ?? '';
     }
 
-    if (mounted) setState(() => _loadingNickname = false);
+    if (mounted) setState(() => _loadingName = false);
   }
 
   void _showMessage(String message) {
@@ -69,27 +69,30 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
         case 'too-many-requests':
           return '시도가 너무 많아요. 잠시 후 다시 시도해 주세요.';
       }
-      return e.message ?? e.code;
     }
-    return e.toString();
+    // 그 밖의 오류는 원문(영어)을 보여 주지 않고 로그로만 남긴다.
+    debugPrint('개인정보 수정 실패: $e');
+    return '바꾸지 못했어요. 잠시 후 다시 시도해 주세요.';
   }
 
-  Future<void> _saveNickname() async {
-    final nickname = _nicknameController.text.trim();
-    if (nickname.isEmpty) {
-      _showMessage('닉네임을 입력해 주세요.');
+  /// 이름은 실명만 받는다 (가입할 때와 같은 확인, member_profile.dart)
+  Future<void> _saveName() async {
+    final problem = validateRealName(_nameController.text);
+    if (problem != null) {
+      _showMessage(problem);
       return;
     }
 
     FocusScope.of(context).unfocus();
     setState(() => _busy = true);
     try {
-      await _authService.updateNickname(nickname);
+      await _authService.updateName(_nameController.text);
       if (!mounted) return;
-      _showMessage('닉네임을 변경했어요.');
+      _nameController.text = normalizeRealName(_nameController.text);
+      _showMessage('이름을 변경했어요.');
     } catch (e) {
       if (!mounted) return;
-      _showMessage('닉네임을 변경하지 못했어요.\n${_authErrorMessage(e)}');
+      _showMessage('이름을 변경하지 못했어요.\n${_authErrorMessage(e)}');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -256,24 +259,24 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
               style: AppText.bodyStrong,
             ),
             const SizedBox(height: 24),
-            const Text('닉네임', style: AppText.caption),
+            const Text('이름 (실명)', style: AppText.caption),
             const SizedBox(height: 6),
             Row(
               children: [
                 Expanded(
                   child: TextField(
-                    controller: _nicknameController,
-                    enabled: !_loadingNickname,
-                    maxLength: 12,
+                    controller: _nameController,
+                    enabled: !_loadingName,
+                    maxLength: realNameMaxLength,
                     decoration: const InputDecoration(
-                      hintText: '닉네임을 입력해 주세요',
+                      hintText: '실명을 입력해 주세요',
                       counterText: '',
                     ),
                   ),
                 ),
                 const SizedBox(width: 12),
                 ElevatedButton(
-                  onPressed: _loadingNickname ? null : _saveNickname,
+                  onPressed: _loadingName ? null : _saveName,
                   child: const Text('저장'),
                 ),
               ],

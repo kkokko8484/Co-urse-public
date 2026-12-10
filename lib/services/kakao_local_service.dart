@@ -113,6 +113,10 @@ class KakaoLocalService {
   static const String _baseUrl =
       'https://dapi.kakao.com/v2/local';
 
+  /// 요청 하나를 기다리는 최대 시간. 넘으면 TimeoutException(예외)으로 부르는 쪽의 오류 처리를 탄다.
+  /// (2026-11-24 버그 점검 H11: 와이파이가 끊기면 코스 만드는 화면·검색이 끝없이 멈췄다)
+  static const Duration timeout = Duration(seconds: 10);
+
   Map<String, String> get _headers => {
     'Authorization':
     'KakaoAK ${ApiKeys.kakaoRestApiKey}',
@@ -153,7 +157,7 @@ class KakaoLocalService {
     final response = await http.get(
       uri,
       headers: _headers,
-    );
+    ).timeout(timeout);
 
     debugPrint(
       '상태코드: ${response.statusCode}',
@@ -208,6 +212,113 @@ class KakaoLocalService {
     return results;
   }
 
+  /// 탐색 검색의 '다른 동네' (2026-12-09): [x]·[y](경도·위도)에서 [minMeters] 밖, [maxMeters] 안인 곳을 가까운 순으로.
+  /// 카카오는 한 검색어에 가까운 순으로 45곳(15곳씩 3쪽)까지만 준다. 그 안에서 고른다.
+  /// 3쪽 첫 곳도 [minMeters] 안이면 앞쪽은 모두 근처라 3쪽만 본다 ('파스타'처럼 흔한 검색어는 요청 1번으로 끝난다).
+  Future<List<KakaoPlace>> searchFarther(
+    String query, {
+    required double x,
+    required double y,
+    int minMeters = 5000,
+    int maxMeters = 30000,
+  }) async {
+    Future<List<KakaoPlace>> page(int n) async {
+      final uri = Uri.parse('$_baseUrl/search/keyword.json').replace(queryParameters: {
+        'query': query,
+        'x': x.toString(),
+        'y': y.toString(),
+        'sort': 'distance',
+        'size': '15',
+        'page': '$n',
+      });
+      final response = await http.get(uri, headers: _headers).timeout(timeout);
+      if (response.statusCode != 200) {
+        throw Exception('Kakao Local API error: ${response.statusCode} ${response.body}');
+      }
+      final decoded = jsonDecode(response.body);
+      final documents = decoded is Map<String, dynamic> ? decoded['documents'] : null;
+      if (documents is! List) return [];
+      return documents.whereType<Map<String, dynamic>>().map(KakaoPlace.fromJson).toList();
+    }
+
+    final last = await page(3);
+    final pages = last.isNotEmpty && last.first.distance <= minMeters
+        ? [last]
+        : [...await Future.wait([page(1), page(2)]), last];
+    final seen = <String>{};
+    return [
+      for (final list in pages)
+        for (final p in list)
+          if (p.distance > minMeters && p.distance <= maxMeters && seen.add(p.id)) p,
+    ]..sort((a, b) => a.distance.compareTo(b.distance));
+  }
+
+  /// 업종 묶음([code], 예: PK6 주차장)으로 [x]·[y](경도·위도) 둘레 [radius]m 안을 가까운 순으로 찾는다.
+  /// (2026-12-05 자차 코스의 주차장 찾기, ParkingService)
+  Future<List<KakaoPlace>> searchCategory(
+    String code, {
+    required double x,
+    required double y,
+    int radius = 500,
+    int size = 15,
+  }) async {
+    final uri = Uri.parse('$_baseUrl/search/category.json').replace(
+      queryParameters: {
+        'category_group_code': code,
+        'x': '$x',
+        'y': '$y',
+        'radius': '$radius',
+        'sort': 'distance',
+        'size': '$size',
+      },
+    );
+    final response = await http.get(uri, headers: _headers).timeout(timeout);
+    if (response.statusCode != 200) {
+      throw Exception('Kakao Local API error: ${response.statusCode}');
+    }
+    final decoded = jsonDecode(response.body);
+    final documents = decoded is Map<String, dynamic> ? decoded['documents'] : null;
+    if (documents is! List) return [];
+    return documents.whereType<Map<String, dynamic>>().map(KakaoPlace.fromJson).toList();
+  }
+
+  /// 브랜드 매장이 전국에 몇 곳인지: 그 업종 묶음(FD6 음식점·CE7 카페)에서 이름이 [brand]로 시작하는 곳을
+  /// [pages]쪽(쪽마다 15곳)까지 센다. 다 차면 그 수 이상이라는 뜻 (카카오는 한 검색에 최대 45곳).
+  /// 매장이 몇 곳뿐인 브랜드를 체인으로 보지 않으려고 쓴다 (ChainStore, 2026-12-02).
+  Future<int> countStoresNamed(
+    String brand, {
+    required String categoryGroupCode,
+    int pages = 2,
+  }) async {
+    String squash(String s) => s.replaceAll(RegExp(r'\s+'), '').toLowerCase();
+    final head = squash(brand);
+    var count = 0;
+    for (var page = 1; page <= pages; page++) {
+      final uri = Uri.parse('$_baseUrl/search/keyword.json').replace(
+        queryParameters: {
+          'query': brand,
+          'category_group_code': categoryGroupCode,
+          'page': '$page',
+          'size': '15',
+        },
+      );
+      final response = await http.get(uri, headers: _headers).timeout(timeout);
+      if (response.statusCode != 200) {
+        throw Exception('Kakao Local API error: ${response.statusCode}');
+      }
+      final decoded = jsonDecode(response.body);
+      if (decoded is! Map<String, dynamic>) break;
+      final docs = (decoded['documents'] as List?) ?? const [];
+      count += docs
+          .whereType<Map>()
+          .where((d) => squash(d['place_name']?.toString() ?? '').startsWith(head))
+          .length;
+      final isEnd = (decoded['meta'] as Map?)?['is_end'] == true;
+      if (isEnd || docs.length < 15) break;
+    }
+    return count;
+  }
+
   /// 좌표를 주소로 변환한다. (현재 위치 표시용)
   Future<KakaoAddress?> coordToAddress({
     required double x,
@@ -225,7 +336,7 @@ class KakaoLocalService {
     final response = await http.get(
       uri,
       headers: _headers,
-    );
+    ).timeout(timeout);
 
     if (response.statusCode != 200) {
       throw Exception(
@@ -282,7 +393,7 @@ class KakaoLocalService {
     final response = await http.get(
       uri,
       headers: _headers,
-    );
+    ).timeout(timeout);
 
     debugPrint(
       '상태코드: ${response.statusCode}',

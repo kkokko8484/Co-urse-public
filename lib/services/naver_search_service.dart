@@ -28,6 +28,9 @@ class NaverSearchService {
   static const _endpoint =
       'https://openapi.naver.com/v1/search/local.json';
 
+  /// 요청 하나를 기다리는 최대 시간. 넘으면 TimeoutException(예외)으로 부르는 쪽의 오류 처리를 탄다. (2026-11-24 버그 점검 H11)
+  static const Duration timeout = Duration(seconds: 10);
+
   Future<List<NaverLocalPlace>> searchLocal(
     String query, {
     int display = 5,
@@ -50,7 +53,7 @@ class NaverSearchService {
         'X-Naver-Client-Id': ApiKeys.naverClientId,
         'X-Naver-Client-Secret': ApiKeys.naverClientSecret,
       },
-    );
+    ).timeout(timeout);
 
     if (response.statusCode != 200) {
       throw Exception(

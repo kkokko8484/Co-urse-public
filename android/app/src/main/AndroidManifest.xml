@@ -4,11 +4,18 @@
     <!-- 현재 위치로 설정 / 첫 실행 기준 위치 -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- 모임 푸시 알림 (안드로이드 13 이상은 앱에서 권한을 묻는다. services/push_service.dart) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- enableOnBackInvokedCallback="false": 안드로이드 16(targetSdk 36)부터 기본으로 켜지는 '예측 뒤로'를 끈다.
+         켜져 있으면 앱이 "뒤로를 내가 처리한다"고 시스템에 알린 상태에 따라 시스템이 먼저 앱을 닫아 버릴 수 있다.
+         끄면 안드로이드 15 이하처럼 뒤로를 누를 때마다 앱(Flutter)이 먼저 받는다. (2026-12-07 피드백: 뒤로에 앱이 꺼짐,
+         lib/widgets/home_back_guard.dart) -->
     <application
-        android:label="course_app"
+        android:label="Co:urse"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="false">
 
         <activity
             android:name=".MainActivity"
@@ -27,6 +34,17 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- 카카오톡 초대 카드의 "Co:urse에서 참여하기" 버튼: kakao{네이티브 앱 키}://kakaolink?invite=초대코드
+                 (services/invite_link_service.dart, MainActivity가 주소를 받아 앱에 넘긴다) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="kakao7467af2b7c834391621fe76eb00db34d"
+                    android:host="kakaolink" />
             </intent-filter>
         </activity>
 
@@ -47,6 +65,17 @@
         </activity>
 
 
+        <!-- 푸시 알림: 상단바 아이콘(흰색 한 가지 색이어야 한다)·색·알림 채널 (MainActivity가 채널을 만든다) -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_color" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="group" />
+
         <!-- Flutter embedding -->
         <meta-data
             android:name="flutterEmbedding"
@@ -62,6 +91,22 @@
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />
+        </intent>
+        <!-- 모임 대기실: 카카오톡이 있으면 카카오톡으로 바로 초대 (MainActivity course_app/share) -->
+        <package android:name="com.kakao.talk" />
+        <!-- 모임 대기실: 문자로 초대 메시지 보내기 (url_launcher sms:) -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="sms" />
+        </intent>
+        <!-- 2026-12-07 네이버 지도 앱으로 가게 찾기·예약 (MapLinks.openNaver, nmap://) -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="nmap" />
         </intent>
     </queries>
 </manifest>
